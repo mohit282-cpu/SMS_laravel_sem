@@ -47,6 +47,11 @@ class HomeController extends Controller
             $d['total_sections'] = \App\Models\Section::count();
             $d['total_books'] = \App\Models\Book::count();
             $d['total_exams'] = \App\Models\Exam::count();
+            $d['total_programs'] = \App\Models\Program::where('is_active', true)->count();
+            $d['total_departments'] = \App\Models\Department::where('is_active', true)->count();
+            $d['total_courses'] = \App\Models\Subject::count();
+            $d['pending_backlogs_count'] = \App\Models\StudentBacklog::whereIn('status', ['pending', 'registered'])->count();
+            $d['programs_summary'] = \App\Models\Program::withCount(['semesters', 'studentRecords'])->where('is_active', true)->orderBy('name')->take(6)->get();
         } elseif (Qs::userIsTeacher()) {
             $d['my_sections'] = \App\Models\Section::where('teacher_id', $user->id)->with('my_class')->get();
             $d['my_subjects'] = \App\Models\Subject::where('teacher_id', $user->id)->with('my_class')->get();
@@ -63,10 +68,16 @@ class HomeController extends Controller
             $d['pending_requests'] = \App\Models\BookRequest::where('status', 'pending')->count();
             $d['total_categories'] = \App\Models\BookCategory::count();
         } elseif (Qs::userIsStudent()) {
-            $d['student_record'] = \App\Models\StudentRecord::where('user_id', $user->id)->with(['my_class', 'section'])->first();
+            $d['student_record'] = \App\Models\StudentRecord::where('user_id', $user->id)->with(['my_class', 'program', 'section'])->first();
             $d['my_payments'] = \App\Models\PaymentRecord::where('student_id', $user->id)->get();
             $d['my_books'] = \App\Models\BookRequest::where('user_id', $user->id)->where('returned', 0)->with('book')->get();
             $d['my_materials_count'] = \App\Models\StudyMaterial::visibleTo($user)->count();
+            $semService = app(\App\Services\SemesterAcademicService::class);
+            $d['my_cgpa_summary'] = $semService->calculateCumulativeCgpa($user->id);
+            $d['my_pending_backlogs'] = \App\Models\StudentBacklog::where('student_id', $user->id)->whereIn('status', ['pending', 'registered'])->count();
+            $d['my_courses_count'] = $d['student_record']
+                ? $semService->getSemesterCoursesForStudent($user->id, (int) $d['student_record']->my_class_id)->count()
+                : 0;
         } elseif (Qs::userIsParent()) {
             $children = \App\Models\StudentRecord::where('my_parent_id', $user->id)
                 ->with(['user', 'my_class', 'section'])

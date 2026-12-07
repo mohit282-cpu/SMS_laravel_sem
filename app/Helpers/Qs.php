@@ -135,8 +135,10 @@ class Qs
     public static function getStudentData($remove = [])
     {
         $data = [
-            'my_class_id', 'section_id', 'my_parent_id', 'parent_relationship',
-            'dorm_id', 'dorm_room_no', 'year_admitted', 'roll_no', 'house', 'age',
+            'my_class_id', 'program_id', 'batch_year', 'current_semester',
+            'section_id', 'my_parent_id', 'parent_relationship',
+            'dorm_id', 'dorm_room_no', 'year_admitted', 'roll_no', 'university_reg_no', 'symbol_no',
+            'house', 'age',
             'province_id', 'district_id', 'local_level_id', 'municipality', 'ward_no', 'tole', 'street',
         ];
 

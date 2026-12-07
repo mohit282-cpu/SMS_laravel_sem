@@ -225,9 +225,33 @@
                     <div class="collapse mt-3" id="sms-more-tools">
                         <div class="row text-center">
                             <div class="col-6 col-sm-3 col-lg mb-2">
+                                <a href="{{ route('programs.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
+                                    <i class="icon-graduation2 text-primary mb-1" aria-hidden="true"></i>
+                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Programs') }} ({{ $total_programs ?? 0 }})</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-3 col-lg mb-2">
+                                <a href="{{ route('backlogs.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
+                                    <i class="icon-history text-danger mb-1" aria-hidden="true"></i>
+                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Backlogs') }} ({{ $pending_backlogs_count ?? 0 }})</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-3 col-lg mb-2">
+                                <a href="{{ route('payments.semester_billing') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
+                                    <i class="icon-cash3 text-success mb-1" aria-hidden="true"></i>
+                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Semester Billing') }}</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-3 col-lg mb-2">
+                                <a href="{{ route('enrollments.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
+                                    <i class="icon-list-numbered text-info mb-1" aria-hidden="true"></i>
+                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Electives') }}</span>
+                                </a>
+                            </div>
+                            <div class="col-6 col-sm-3 col-lg mb-2">
                                 <a href="{{ route('classes.index') }}" class="btn btn-light border w-100 py-2 d-flex flex-column align-items-center justify-content-center h-100">
                                     <i class="icon-windows2 text-success mb-1" aria-hidden="true"></i>
-                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Classes') }}</span>
+                                    <span class="font-size-xs font-weight-semibold text-dark">{{ __('Semesters') }}</span>
                                 </a>
                             </div>
                             <div class="col-6 col-sm-3 col-lg mb-2">
@@ -288,6 +312,50 @@
                     </div>
                 </div>
             </div>
+        </div>
+
+        {{-- College Semester Programs Pulse --}}
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between" style="gap: 0.5rem;">
+                <div>
+                    <h5 class="font-weight-bold mb-0 text-dark">
+                        <i class="icon-graduation2 mr-2 text-primary" aria-hidden="true"></i>{{ __('College Programs & Semester Overview') }}
+                    </h5>
+                    <small class="text-muted">
+                        {{ __('Programs:') }} <strong class="sms-tabular">{{ $total_programs ?? 0 }}</strong> &bull;
+                        {{ __('Departments:') }} <strong class="sms-tabular">{{ $total_departments ?? 0 }}</strong> &bull;
+                        {{ __('Courses:') }} <strong class="sms-tabular">{{ $total_courses ?? 0 }}</strong> &bull;
+                        {{ __('Pending Backlogs:') }} <strong class="sms-tabular text-danger">{{ $pending_backlogs_count ?? 0 }}</strong>
+                    </small>
+                </div>
+                <div class="d-flex flex-wrap" style="gap: 0.4rem;">
+                    <a href="{{ route('programs.index') }}" class="btn btn-outline-primary btn-sm font-weight-semibold">{{ __('Manage Programs') }}</a>
+                    <a href="{{ route('payments.semester_billing') }}" class="btn btn-outline-success btn-sm font-weight-semibold">{{ __('Semester Billing') }}</a>
+                    <a href="{{ route('backlogs.index') }}" class="btn btn-outline-danger btn-sm font-weight-semibold">{{ __('Backlog Tracker') }}</a>
+                </div>
+            </div>
+            @if(!empty($programs_summary) && $programs_summary->isNotEmpty())
+                <div class="card-body p-3">
+                    <div class="row">
+                        @foreach($programs_summary as $prog)
+                            <div class="col-md-6 col-xl-4 mb-3">
+                                <div class="sms-program-card h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="sms-code-pill">{{ $prog->code }}</span>
+                                        <span class="font-size-xs text-muted">{{ ucfirst($prog->degree_level) }}</span>
+                                    </div>
+                                    <div class="font-weight-bold text-dark mb-1">{{ $prog->name }}</div>
+                                    <div class="font-size-xs text-secondary sms-tabular">
+                                        {{ $prog->semesters_count }}/{{ $prog->total_semesters }} {{ __('Semesters') }} &bull;
+                                        {{ number_format($prog->total_credits, 0) }} {{ __('Credits') }} &bull;
+                                        {{ $prog->student_records_count }} {{ __('Students') }}
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </div>
     @endif
 
@@ -568,7 +636,10 @@
                 <i class="icon-alarm mr-1" aria-hidden="true"></i>{{ __('My Attendance') }}
             </a>
             <a href="{{ route('marks.year_selector', Qs::hash(Auth::user()->id)) }}" class="btn btn-outline-success btn-sm mr-2 mb-2">
-                <i class="icon-file-text mr-1" aria-hidden="true"></i>{{ __('View Marksheets') }}
+                <i class="icon-file-text mr-1" aria-hidden="true"></i>{{ __('Semester Marksheet') }}
+            </a>
+            <a href="{{ route('marks.transcript', Qs::hash(Auth::user()->id)) }}" class="btn btn-primary btn-sm mr-2 mb-2">
+                <i class="icon-graduation2 mr-1" aria-hidden="true"></i>{{ __('Academic Transcript (CGPA:') }} {{ number_format($my_cgpa_summary['cgpa'] ?? 0, 2) }})
             </a>
             <a href="{{ route('homework.index') }}" class="btn btn-outline-primary btn-sm mr-2 mb-2">
                 <i class="icon-notebook mr-1" aria-hidden="true"></i>{{ __('Homework') }}

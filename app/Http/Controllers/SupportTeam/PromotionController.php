@@ -42,6 +42,20 @@ class PromotionController extends Controller
             if($sts->count() < 1){
                 return redirect()->route('students.promotion')->with('flash_success', __('msg.nstp'));
             }
+
+            $studentUserIds = $sts->pluck('user_id')->all();
+            $d['pending_backlogs_by_student'] = \App\Models\StudentBacklog::whereIn('student_id', $studentUserIds)
+                ->whereIn('status', ['pending', 'registered'])
+                ->select('student_id', DB::raw('COUNT(*) as total'))
+                ->groupBy('student_id')
+                ->pluck('total', 'student_id');
+
+            $d['latest_exam_records'] = \App\Models\ExamRecord::whereIn('student_id', $studentUserIds)
+                ->where('my_class_id', $fc)
+                ->orderByDesc('id')
+                ->get()
+                ->unique('student_id')
+                ->keyBy('student_id');
         }
 
         return view('pages.support_team.students.promotion.index', $d);
@@ -55,28 +69,39 @@ class PromotionController extends Controller
     public function promote(Request $req, $fc, $fs, $tc, $ts)
     {
         $oy = Qs::getCurrentSession();
-        $ny = Qs::getNextSession($oy);
+        $sameSession = $req->input('session_mode') === 'same_session';
+        $ny = $sameSession ? $oy : Qs::getNextSession($oy);
         $students = $this->student->getRecord(['my_class_id' => $fc, 'section_id' => $fs, 'session' => $oy ])->get()->sortBy('user.name');
 
         if($students->count() < 1){
             return redirect()->route('students.promotion')->with('flash_danger', __('msg.srnf'));
         }
 
-        DB::transaction(function () use ($students, $req, $fc, $fs, $tc, $ts, $oy, $ny) {
+        $targetClass = \App\Models\MyClass::find($tc);
+
+        DB::transaction(function () use ($students, $req, $fc, $fs, $tc, $ts, $oy, $ny, $targetClass) {
             foreach($students as $st){
                 $pKey = 'p-'.$st->id;
                 $p = $req->$pKey;
-                if(!in_array($p, ['P', 'D', 'G'], true)){
+                if(!in_array($p, ['P', 'PB', 'D', 'G'], true)){
                     continue;
                 }
 
                 $d = [];
-                if($p === 'P'){ // Promote
+                if($p === 'P' || $p === 'PB'){ // Promote (or Promoted with Backlog)
                     $d['my_class_id'] = $tc;
                     $d['section_id'] = $ts;
                     $d['session'] = $ny;
+                    if ($targetClass) {
+                        if ($targetClass->program_id) {
+                            $d['program_id'] = $targetClass->program_id;
+                        }
+                        if ($targetClass->semester_number) {
+                            $d['current_semester'] = $targetClass->semester_number;
+                        }
+                    }
                 }
-                if($p === 'D'){ // Don't Promote
+                if($p === 'D'){ // Don't Promote / Detained
                     $d['my_class_id'] = $fc;
                     $d['section_id'] = $fs;
                     $d['session'] = $ny;

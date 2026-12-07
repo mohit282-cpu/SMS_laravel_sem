@@ -29,8 +29,9 @@ class MyClassController extends Controller
 
     public function index()
     {
-        $d['my_classes'] = $this->my_class->all()->loadMissing(['class_type', 'sections'])->loadCount(['sections', 'student_record']);
+        $d['my_classes'] = $this->my_class->all()->loadMissing(['class_type', 'program', 'sections'])->loadCount(['sections', 'student_record', 'subjects']);
         $d['class_types'] = ClassType::withCount(['classes', 'grades'])->orderBy('name', 'asc')->get();
+        $d['programs'] = \App\Models\Program::where('is_active', true)->orderBy('name')->get();
         $d['total_classes'] = MyClass::count();
         $d['total_sections'] = \App\Models\Section::count();
         $d['total_students'] = \App\Models\StudentRecord::count();
@@ -41,7 +42,14 @@ class MyClassController extends Controller
 
     public function store(ClassCreate $req)
     {
-        $data = $req->only(['name', 'code', 'class_type_id']);
+        $data = $req->only(['name', 'code', 'class_type_id', 'program_id', 'semester_number', 'academic_term_type']);
+        if (empty($data['program_id'])) {
+            $data['program_id'] = null;
+        }
+        if (empty($data['semester_number'])) {
+            $data['semester_number'] = null;
+        }
+        $data['academic_term_type'] = $data['academic_term_type'] ?? 'semester';
         $rawCode = isset($data['code']) ? trim((string) $data['code']) : '';
         if ($rawCode !== '') {
             $data['code'] = ctype_digit($rawCode) && strlen($rawCode) < 3
@@ -67,13 +75,20 @@ class MyClassController extends Controller
     public function edit($id)
     {
         $d['c'] = $c = $this->my_class->find($id);
+        $d['programs'] = \App\Models\Program::orderBy('name')->get();
 
         return is_null($c) ? Qs::goWithDanger('classes.index') : view('pages.support_team.classes.edit', $d) ;
     }
 
     public function update(ClassUpdate $req, $id)
     {
-        $data = $req->only(['name', 'code']);
+        $data = $req->only(['name', 'code', 'program_id', 'semester_number', 'academic_term_type']);
+        if (array_key_exists('program_id', $data) && empty($data['program_id'])) {
+            $data['program_id'] = null;
+        }
+        if (array_key_exists('semester_number', $data) && empty($data['semester_number'])) {
+            $data['semester_number'] = null;
+        }
         if (array_key_exists('code', $data)) {
             $trimmed = trim((string) $data['code']);
             if ($trimmed !== '') {

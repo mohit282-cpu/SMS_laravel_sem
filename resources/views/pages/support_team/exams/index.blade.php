@@ -317,23 +317,44 @@
                                             <div class="col-md-6 form-group mb-3">
                                                 <label class="font-weight-semibold">{{ __('Evaluation Type') }}: <span class="text-danger">*</span></label>
                                                 <select class="form-control select" name="exam_type">
-                                                    <option value="first_terminal">{{ __('First Terminal Examination (प्रथम त्रैमासिक)') }}</option>
-                                                    <option value="second_terminal">{{ __('Second Terminal Examination (दोस्रो त्रैमासिक)') }}</option>
-                                                    <option value="third_terminal">{{ __('Third Terminal Examination (तेस्रो त्रैमासिक)') }}</option>
-                                                    <option value="mid_term">{{ __('Mid-Term Examination (मध्यसत्र)') }}</option>
-                                                    <option value="annual">{{ __('Annual Examination (वार्षिक परीक्षा)') }}</option>
-                                                    <option value="unit_test">{{ __('Unit Test / Continuous Assessment (एकाइ परीक्षा)') }}</option>
-                                                    <option value="practical">{{ __('Practical / Project Evaluation (प्रयोगात्मक परीक्षा)') }}</option>
+                                                    <option value="final">{{ __('End-Semester Final Examination (सत्रान्त परीक्षा)') }}</option>
+                                                    <option value="internal">{{ __('Internal Assessment / Mid-Term (आन्तरिक मूल्याङ्कन)') }}</option>
+                                                    <option value="practical">{{ __('Practical / Lab Viva (प्रयोगात्मक परीक्षा)') }}</option>
+                                                    <option value="pre_board">{{ __('Pre-Board / Model Exam') }}</option>
+                                                    <option value="back_exam">{{ __('Backlog / Make-up Exam (पूरक / ब्याक परीक्षा)') }}</option>
+                                                    <option value="first_terminal">{{ __('First Terminal Examination') }}</option>
+                                                    <option value="second_terminal">{{ __('Second Terminal Examination') }}</option>
+                                                    <option value="annual">{{ __('Annual Examination') }}</option>
                                                 </select>
                                             </div>
 
                                             <div class="col-md-6 form-group mb-3">
-                                                <label for="term" class="font-weight-semibold">{{ __('Academic Term') }}: <span class="text-danger">*</span></label>
+                                                <label for="term" class="font-weight-semibold">{{ __('Semester / Term Cycle') }}: <span class="text-danger">*</span></label>
                                                 <select class="form-control select" name="term" id="term" required>
-                                                    <option {{ old('term') == 1 ? 'selected' : '' }} value="1">{{ __('Term 1 (प्रथम सत्र)') }}</option>
-                                                    <option {{ old('term') == 2 ? 'selected' : '' }} value="2">{{ __('Term 2 (दोस्रो सत्र)') }}</option>
-                                                    <option {{ old('term') == 3 ? 'selected' : '' }} value="3">{{ __('Term 3 (तेस्रो सत्र)') }}</option>
-                                                    <option {{ old('term') == 4 ? 'selected' : '' }} value="4">{{ __('Term 4 (चौथो सत्र)') }}</option>
+                                                    @for($t = 1; $t <= 8; $t++)
+                                                        <option {{ old('term') == $t ? 'selected' : '' }} value="{{ $t }}">{{ __('Semester / Term') }} {{ $t }}</option>
+                                                    @endfor
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="font-weight-semibold">{{ __('Program Scope (Optional)') }}:</label>
+                                                <select class="form-control select-search" name="program_id">
+                                                    <option value="">{{ __('All Programs (College-wide)') }}</option>
+                                                    @foreach(($programs ?? collect()) as $prog)
+                                                        <option value="{{ $prog->id }}">{{ $prog->code }} - {{ $prog->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="font-weight-semibold">{{ __('Target Semester Cohort (Optional)') }}:</label>
+                                                <select class="form-control select-search" name="my_class_id">
+                                                    <option value="">{{ __('All Semesters') }}</option>
+                                                    @foreach(($my_classes ?? collect()) as $mc)
+                                                        <option value="{{ $mc->id }}">{{ $mc->name }}</option>
+                                                    @endforeach
                                                 </select>
                                             </div>
                                         </div>

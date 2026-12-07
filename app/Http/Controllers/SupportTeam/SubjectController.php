@@ -26,6 +26,7 @@ class SubjectController extends Controller
     {
         $d['my_classes'] = $this->my_class->all();
         $d['teachers'] = $this->user->getUserByType('teacher');
+        $d['departments'] = \App\Models\Department::where('is_active', true)->orderBy('name')->get();
         $d['subjects'] = $this->my_class->getAllSubjects();
         $d['total_subjects'] = \App\Models\Subject::count();
         $d['total_classes'] = \App\Models\MyClass::count();
@@ -182,10 +183,16 @@ class SubjectController extends Controller
     public function store(SubjectCreate $req)
     {
         $data = array_merge(
-            $req->only(['name', 'slug', 'teacher_id']),
+            $req->only(['name', 'course_code', 'slug', 'teacher_id', 'department_id', 'course_type', 'is_elective', 'elective_group']),
             $this->buildMarkingSchemePayload($req)
         );
         $data['name'] = trim((string) $data['name']);
+        $data['course_code'] = !empty($data['course_code']) ? strtoupper(trim((string) $data['course_code'])) : null;
+        $data['course_type'] = $data['course_type'] ?? ($req->boolean('is_elective') ? 'elective' : 'core');
+        $data['is_elective'] = $req->boolean('is_elective') || ($data['course_type'] === 'elective');
+        if (empty($data['department_id'])) {
+            $data['department_id'] = null;
+        }
         $data['slug'] = trim((string) ($data['slug'] ?? ''));
         if ($data['slug'] === '') {
             $clean = preg_replace('/[^A-Za-z0-9]/', '', $data['name']);
@@ -237,6 +244,7 @@ class SubjectController extends Controller
         $d['s'] = $sub = $this->my_class->findSubject($id);
         $d['my_classes'] = $this->my_class->all();
         $d['teachers'] = $this->user->getUserByType('teacher');
+        $d['departments'] = \App\Models\Department::where('is_active', true)->orderBy('name')->get();
 
         return is_null($sub) ? Qs::goWithDanger('subjects.index') : view('pages.support_team.subjects.edit', $d);
     }
@@ -244,10 +252,16 @@ class SubjectController extends Controller
     public function update(SubjectUpdate $req, $id)
     {
         $data = array_merge(
-            $req->only(['name', 'slug', 'my_class_id', 'teacher_id']),
+            $req->only(['name', 'course_code', 'slug', 'my_class_id', 'teacher_id', 'department_id', 'course_type', 'is_elective', 'elective_group']),
             $this->buildMarkingSchemePayload($req)
         );
         $data['name'] = trim((string) $data['name']);
+        $data['course_code'] = !empty($data['course_code']) ? strtoupper(trim((string) $data['course_code'])) : null;
+        $data['course_type'] = $data['course_type'] ?? ($req->boolean('is_elective') ? 'elective' : 'core');
+        $data['is_elective'] = $req->boolean('is_elective') || ($data['course_type'] === 'elective');
+        if (empty($data['department_id'])) {
+            $data['department_id'] = null;
+        }
         $data['slug'] = trim((string) ($data['slug'] ?? ''));
         if ($data['slug'] === '') {
             $clean = preg_replace('/[^A-Za-z0-9]/', '', $data['name']);

@@ -221,8 +221,34 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="my_class_id" class="font-weight-semibold">{{ __('Class / Grade') }} <span class="text-danger">*</span></label>
-                                    <select onchange="getClassSections(this.value)" data-placeholder="{{ __('Select Class...') }}" required name="my_class_id" id="my_class_id" class="select-search form-control">
+                                    <label for="program_id" class="font-weight-semibold">{{ __('Academic Program (College)') }}</label>
+                                    <select name="program_id" id="program_id" class="select-search form-control">
+                                        <option value="">{{ __('Auto from Semester / Standalone') }}</option>
+                                        @foreach(($programs ?? collect()) as $prog)
+                                            <option {{ (old('program_id') == $prog->id ? 'selected' : '') }} value="{{ $prog->id }}">{{ $prog->code }} - {{ $prog->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="university_reg_no" class="font-weight-semibold">{{ __('University Reg. No.') }}</label>
+                                    <input id="university_reg_no" type="text" name="university_reg_no" placeholder="{{ __('e.g. 6-2-0045-12-2025') }}" class="form-control" value="{{ old('university_reg_no') }}">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="symbol_no" class="font-weight-semibold">{{ __('Exam Symbol No.') }}</label>
+                                    <input id="symbol_no" type="text" name="symbol_no" placeholder="{{ __('e.g. 83010045') }}" class="form-control" value="{{ old('symbol_no') }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="my_class_id" class="font-weight-semibold">{{ __('Semester / Class') }} <span class="text-danger">*</span></label>
+                                    <select onchange="getClassSections(this.value)" data-placeholder="{{ __('Select Semester / Class...') }}" required name="my_class_id" id="my_class_id" class="select-search form-control">
                                         <option value=""></option>
                                         @foreach($my_classes as $c)
                                             <option {{ (old('my_class_id') == $c->id ? 'selected' : '') }} value="{{ $c->id }}">{{ $c->name }}</option>

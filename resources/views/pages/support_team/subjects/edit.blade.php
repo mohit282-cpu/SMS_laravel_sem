@@ -44,16 +44,43 @@
                         @csrf
                         @method('PUT')
 
-                        <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Subject Title') }}: <span class="text-danger">*</span></label>
-                            <input name="name" value="{{ $s->name }}" required type="text" class="form-control" placeholder="{{ __('Name of Subject') }}">
-                            <span class="form-text text-muted font-size-xs">{{ __('Course name as printed on report cards.') }}</span>
+                        <div class="row">
+                            <div class="col-md-5 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Course / Subject Title') }}: <span class="text-danger">*</span></label>
+                                <input name="name" value="{{ $s->name }}" required type="text" class="form-control" placeholder="{{ __('Name of Subject') }}">
+                            </div>
+                            <div class="col-md-4 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Course Code') }}:</label>
+                                <input name="course_code" value="{{ $s->course_code }}" type="text" class="form-control text-uppercase" placeholder="e.g. CACS-101">
+                            </div>
+                            <div class="col-md-3 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Short Code') }}:</label>
+                                <input name="slug" value="{{ $s->slug }}" type="text" class="form-control" placeholder="{{ __('e.g. MATH') }}">
+                            </div>
                         </div>
 
-                        <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Short Code / Abbreviation') }}:</label>
-                            <input name="slug" value="{{ $s->slug }}" type="text" class="form-control" placeholder="{{ __('e.g. MATH, ENG') }}">
-                            <span class="form-text text-muted font-size-xs">{{ __('Short abbreviation for timetable displays.') }}</span>
+                        <div class="row">
+                            <div class="col-md-4 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Department') }}:</label>
+                                <select class="form-control select-search" name="department_id">
+                                    <option value="">{{ __('General / None') }}</option>
+                                    @foreach(($departments ?? collect()) as $dept)
+                                        <option value="{{ $dept->id }}" {{ (int)$s->department_id === (int)$dept->id ? 'selected' : '' }}>{{ $dept->code }} - {{ $dept->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-4 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Course Type') }}:</label>
+                                <select class="form-control" name="course_type">
+                                    @foreach(['core' => 'Core / Compulsory', 'elective' => 'Elective / Optional', 'lab' => 'Laboratory / Practical', 'project' => 'Project Work', 'internship' => 'Internship / Seminar'] as $ctk => $ctl)
+                                        <option value="{{ $ctk }}" {{ ($s->course_type ?? 'core') === $ctk ? 'selected' : '' }}>{{ __($ctl) }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-4 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Elective Group') }}:</label>
+                                <input name="elective_group" value="{{ $s->elective_group }}" type="text" class="form-control" placeholder="e.g. Elective I">
+                            </div>
                         </div>
 
                         <div class="form-group mb-3">

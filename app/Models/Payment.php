@@ -17,6 +17,9 @@ class Payment extends Eloquent
         'title',
         'amount',
         'my_class_id',
+        'program_id',
+        'semester_number',
+        'semester_label',
         'target_scope',
         'description',
         'year',
@@ -32,11 +35,17 @@ class Payment extends Eloquent
 
     protected $casts = [
         'amount' => 'float',
+        'semester_number' => 'integer',
     ];
 
     public function my_class()
     {
         return $this->belongsTo(MyClass::class);
+    }
+
+    public function program()
+    {
+        return $this->belongsTo(Program::class, 'program_id');
     }
 
     public function payment_records()

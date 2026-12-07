@@ -11,11 +11,17 @@ class StudentRecord extends Eloquent
     use HasFactory;
 
     protected $fillable = [
-        'session', 'user_id', 'my_class_id', 'section_id', 'my_parent_id', 'parent_relationship',
-        'dorm_id', 'dorm_room_no', 'adm_no', 'roll_no', 'year_admitted', 'wd', 'wd_date', 'grad', 'grad_date',
+        'session', 'batch_year', 'current_semester', 'user_id', 'my_class_id', 'program_id', 'section_id',
+        'my_parent_id', 'parent_relationship',
+        'dorm_id', 'dorm_room_no', 'adm_no', 'roll_no', 'university_reg_no', 'symbol_no',
+        'year_admitted', 'wd', 'wd_date', 'grad', 'grad_date',
         'house', 'age', 'name_ne', 'dob_bs', 'admission_date_bs', 'father_name', 'mother_name',
         'province_id', 'district_id', 'local_level_id',
         'municipality', 'ward_no', 'tole', 'street', 'scholarship_category', 'previous_school', 'enrollment_status',
+    ];
+
+    protected $casts = [
+        'current_semester' => 'integer',
     ];
 
     public function user()
@@ -31,6 +37,21 @@ class StudentRecord extends Eloquent
     public function my_class()
     {
         return $this->belongsTo(MyClass::class);
+    }
+
+    public function program()
+    {
+        return $this->belongsTo(Program::class, 'program_id');
+    }
+
+    public function courseEnrollments()
+    {
+        return $this->hasMany(StudentCourseEnrollment::class, 'student_record_id');
+    }
+
+    public function backlogs()
+    {
+        return $this->hasMany(StudentBacklog::class, 'student_record_id');
     }
 
     public function section()

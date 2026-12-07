@@ -23,6 +23,9 @@ class ClassCreate extends FormRequest
             'name' => 'required|string|min:3',
             'code' => 'nullable|string|max:20|unique:my_classes,code',
             'class_type_id' => 'required|exists:class_types,id',
+            'program_id' => 'nullable|exists:programs,id',
+            'semester_number' => 'nullable|integer|min:1|max:12',
+            'academic_term_type' => 'nullable|in:semester,annual',
         ];
     }
 

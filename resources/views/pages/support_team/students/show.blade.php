@@ -24,6 +24,7 @@
                 <a href="{{ route('attendance.student_history', $sr->id) }}" class="btn btn-outline-info btn-sm"><i class="icon-user-check mr-1"></i>{{ __('Attendance') }}</a>
                 @if($sr->user)
                     <a target="_blank" href="{{ route('marks.year_selector', Qs::hash($sr->user->id)) }}" class="btn btn-outline-success btn-sm"><i class="icon-check mr-1"></i>{{ __('Marksheet') }}</a>
+                    <a href="{{ route('marks.transcript', Qs::hash($sr->user->id)) }}" class="btn btn-primary btn-sm"><i class="icon-graduation2 mr-1"></i>{{ __('Academic Transcript (CGPA)') }}</a>
                 @endif
                 @if($sr->my_class_id)
                     <a href="{{ route('students.list', $sr->my_class_id) }}" class="btn btn-light border btn-sm">{{ __('Back to List') }}</a>
@@ -45,7 +46,13 @@
                             <tbody>
                             <tr><td class="font-weight-bold" style="width: 28%;">{{ __('Full Name') }}</td><td>{{ optional($sr->user)->name ?: '-' }} @if($sr->name_ne) ({{ $sr->name_ne }}) @endif</td></tr>
                             <tr><td class="font-weight-bold">{{ __('ADM_NO') }}</td><td><code>{{ $sr->adm_no }}</code></td></tr>
-                            <tr><td class="font-weight-bold">{{ __('Class & Section') }}</td><td>{{ optional($sr->my_class)->name . ' ' . optional($sr->section)->name }}</td></tr>
+                            @if($sr->program)
+                                <tr><td class="font-weight-bold">{{ __('Academic Program') }}</td><td><span class="sms-code-pill mr-1">{{ $sr->program->code }}</span> {{ $sr->program->name }}</td></tr>
+                            @endif
+                            <tr><td class="font-weight-bold">{{ __('Semester / Class & Section') }}</td><td>{{ optional($sr->my_class)->name . ' ' . optional($sr->section)->name }}</td></tr>
+                            @if($sr->university_reg_no || $sr->symbol_no)
+                                <tr><td class="font-weight-bold">{{ __('University Reg / Symbol No.') }}</td><td>{{ $sr->university_reg_no ?: '-' }} / {{ $sr->symbol_no ?: '-' }}</td></tr>
+                            @endif
                             @if($sr->my_parent_id && $sr->my_parent)
                                 <tr><td class="font-weight-bold">{{ __('Linked Parent Account') }}</td><td><a href="{{ route('users.show', Qs::hash($sr->my_parent_id)) }}">{{ $sr->my_parent->name }}</a></td></tr>
                             @endif

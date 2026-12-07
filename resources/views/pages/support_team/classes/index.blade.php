@@ -153,7 +153,15 @@
                                             <div class="d-inline-flex align-items-center justify-content-center mr-2 text-primary bg-light rounded" style="width: 32px; height: 32px;">
                                                 <i class="icon-windows2"></i>
                                             </div>
-                                            <span class="font-weight-bold text-dark font-size-sm">{{ $c->name }}</span>
+                                            <div>
+                                                <span class="font-weight-bold text-dark font-size-sm">{{ $c->name }}</span>
+                                                @if($c->program || $c->semester_number)
+                                                    <div class="font-size-xs text-muted">
+                                                        @if($c->program) <span class="sms-code-pill">{{ $c->program->code }}</span> @endif
+                                                        @if($c->semester_number) <span class="sms-sem-badge ml-1">{{ __('Sem') }} {{ $c->semester_number }}</span> @endif
+                                                    </div>
+                                                @endif
+                                            </div>
                                         </div>
                                     </td>
                                     <td>
@@ -270,9 +278,25 @@
                                     <form class="ajax-store" method="post" action="{{ route('classes.store') }}">
                                         @csrf
                                         <div class="form-group mb-3">
-                                            <label class="font-weight-semibold">{{ __('Class Name') }}: <span class="text-danger">*</span></label>
-                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Class 1, Grade 10, Nursery') }}">
-                                            <span class="form-text text-muted font-size-xs">{{ __('The official academic label displayed across marksheets, report cards, and fee receipts.') }}</span>
+                                            <label class="font-weight-semibold">{{ __('Class / Semester Name') }}: <span class="text-danger">*</span></label>
+                                            <input name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. BCA Semester I, BBA Semester II') }}">
+                                            <span class="form-text text-muted font-size-xs">{{ __('The official academic label displayed across marksheets, transcripts, and fee receipts.') }}</span>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="font-weight-semibold">{{ __('Academic Program') }}:</label>
+                                                <select class="form-control select-search" name="program_id">
+                                                    <option value="">{{ __('Standalone / General') }}</option>
+                                                    @foreach(($programs ?? collect()) as $prog)
+                                                        <option value="{{ $prog->id }}" {{ old('program_id') == $prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 form-group mb-3">
+                                                <label class="font-weight-semibold">{{ __('Semester Number (1-12)') }}:</label>
+                                                <input name="semester_number" value="{{ old('semester_number') }}" min="1" max="12" type="number" class="form-control" placeholder="{{ __('e.g. 1') }}">
+                                            </div>
                                         </div>
 
                                         <div class="form-group mb-3">

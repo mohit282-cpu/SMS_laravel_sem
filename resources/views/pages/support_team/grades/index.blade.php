@@ -31,9 +31,10 @@
                             <thead>
                             <tr>
                                 <th>{{ __('S/N') }}</th>
-                                <th>{{ __('Name') }}</th>
-                                <th>{{ __('Grade Type') }}</th>
-                                <th>{{ __('Range') }}</th>
+                                <th>{{ __('Letter Grade') }}</th>
+                                <th>{{ __('Faculty / Grading Tier') }}</th>
+                                <th>{{ __('Percentage Range') }}</th>
+                                <th>{{ __('Grade Point (GPA)') }}</th>
                                 <th>{{ __('Remark') }}</th>
                                 <th>{{ __('Action') }}</th>
                             </tr>
@@ -42,9 +43,10 @@
                             @foreach($grades as $gr)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $gr->name }}</td>
-                                    <td>{{ $gr->class_type_id ? optional($class_types->where('id', $gr->class_type_id)->first())->name : __('All Levels') }}</td>
-                                    <td>{{ $gr->mark_from.' - '.$gr->mark_to }}</td>
+                                    <td><span class="sms-code-pill">{{ $gr->name }}</span></td>
+                                    <td>{{ $gr->class_type_id ? optional($class_types->where('id', $gr->class_type_id)->first())->name : __('All Faculties / Programs') }}</td>
+                                    <td class="sms-tabular">{{ $gr->mark_from.'% - '.$gr->mark_to.'%' }}</td>
+                                    <td class="sms-tabular font-weight-bold">{{ number_format((float) ($gr->grade_point ?? 0), 2) }}</td>
                                     <td>{{ $gr->remark }}</td>
                                     <td class="text-center">
                                         <div class="list-icons">

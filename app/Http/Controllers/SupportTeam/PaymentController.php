@@ -559,6 +559,168 @@ class PaymentController extends Controller
         return view('pages.support_team.payments.reports', $d);
     }
 
+    public function semester_billing(Request $req)
+    {
+        $year = $this->getYear();
+        $d['year'] = $year;
+        $d['programs'] = \App\Models\Program::where('is_active', true)->orderBy('name')->get();
+        $d['my_classes'] = \App\Models\MyClass::with('program')->orderBy('program_id')->orderBy('semester_number')->orderBy('name')->get();
+        $d['selected_program_id'] = $req->query('program_id');
+        $d['selected_class_id'] = $req->query('my_class_id');
+
+        $d['semester_payments'] = \App\Models\Payment::with(['my_class', 'program'])
+            ->where('year', $year)
+            ->where('period_type', 'semester')
+            ->orderByDesc('id')
+            ->get();
+
+        $d['pending_backlog_students'] = \App\Models\StudentBacklog::whereIn('status', ['pending', 'registered'])
+            ->distinct('student_id')
+            ->count('student_id');
+
+        return view('pages.support_team.payments.semester_billing', $d);
+    }
+
+    public function generate_semester_invoices(Request $req)
+    {
+        $validated = $req->validate([
+            'program_id' => 'nullable|exists:programs,id',
+            'my_class_id' => 'nullable|exists:my_classes,id',
+            'semester_label' => 'required|string|max:60',
+            'fee_category' => 'required|in:semester_tuition,exam_form,lab_fee,backlog_fee,library_fee,admission_fee,project_fee,misc',
+            'billing_mode' => 'required|in:flat,per_backlog',
+            'amount' => 'required|numeric|min:1|max:1000000',
+            'due_date_bs' => 'nullable|string|max:20',
+            'description' => 'nullable|string|max:500',
+        ]);
+
+        if (empty($validated['program_id']) && empty($validated['my_class_id'])) {
+            return back()->withInput()->with('flash_danger', __('Please select a Program or Semester Cohort.'));
+        }
+
+        $year = $this->getYear();
+        if (!$year) {
+            return back()->withInput()->with('flash_danger', __('No active academic session found.'));
+        }
+
+        $dueDateAd = null;
+        if (!empty($validated['due_date_bs'])) {
+            try {
+                $dueDateAd = app(\App\Services\NepaliDateService::class)->toAdDateString($validated['due_date_bs']);
+            } catch (\Throwable $e) {
+                return back()->withInput()->with('flash_danger', __('Invalid Bikram Sambat due date.'));
+            }
+        }
+
+        $targetClass = !empty($validated['my_class_id']) ? \App\Models\MyClass::find($validated['my_class_id']) : null;
+        $programId = $validated['program_id'] ?? optional($targetClass)->program_id;
+        $semesterNum = optional($targetClass)->semester_number;
+
+        $categoryLabels = [
+            'semester_tuition' => __('Semester Tuition Fee'),
+            'exam_form' => __('Semester Exam Form Fee'),
+            'lab_fee' => __('Laboratory & Computing Fee'),
+            'backlog_fee' => __('Backlog / Re-exam Fee'),
+            'library_fee' => __('Library & Journal Fee'),
+            'admission_fee' => __('Semester Registration Fee'),
+            'project_fee' => __('Project / Thesis Fee'),
+            'misc' => __('Other Semester Fee'),
+        ];
+
+        $baseTitle = $validated['semester_label'] . ' - ' . ($categoryLabels[$validated['fee_category']] ?? ucwords(str_replace('_', ' ', $validated['fee_category'])));
+
+        $studentsQuery = \App\Models\StudentRecord::where('grad', 0)->where('session', $year);
+        if ($targetClass) {
+            $studentsQuery->where('my_class_id', $targetClass->id);
+        } elseif ($programId) {
+            $studentsQuery->where('program_id', $programId);
+        }
+        $students = $studentsQuery->get();
+
+        if ($students->isEmpty()) {
+            return back()->withInput()->with('flash_danger', __('No active students found matching the selected Program / Semester in session :year.', ['year' => $year]));
+        }
+
+        $stats = \Illuminate\Support\Facades\DB::transaction(function () use ($validated, $year, $targetClass, $programId, $semesterNum, $baseTitle, $dueDateAd, $students) {
+            $payment = \App\Models\Payment::firstOrCreate(
+                [
+                    'year' => $year,
+                    'my_class_id' => $targetClass ? $targetClass->id : null,
+                    'program_id' => $programId,
+                    'semester_label' => $validated['semester_label'],
+                    'fee_category' => $validated['fee_category'],
+                    'period_type' => 'semester',
+                ],
+                [
+                    'title' => $baseTitle,
+                    'amount' => (float) $validated['amount'],
+                    'semester_number' => $semesterNum,
+                    'target_scope' => \App\Models\Payment::TARGET_ALL,
+                    'ref_no' => Pay::genRefCode(),
+                    'method' => 'Cash',
+                    'due_date' => $dueDateAd,
+                    'due_date_bs' => $validated['due_date_bs'] ?? null,
+                    'description' => $validated['description'] ?? $baseTitle,
+                ]
+            );
+
+            $created = 0;
+            $skipped = 0;
+            $billingMode = $validated['billing_mode'];
+            $unitAmount = (float) $validated['amount'];
+
+            foreach ($students as $sr) {
+                $existing = \App\Models\PaymentRecord::where('payment_id', $payment->id)
+                    ->where('student_id', $sr->user_id)
+                    ->where('year', $year)
+                    ->whereNull('voided_at')
+                    ->exists();
+                if ($existing) {
+                    $skipped++;
+                    continue;
+                }
+
+                $gross = $unitAmount;
+                if ($billingMode === 'per_backlog') {
+                    $pendingCount = \App\Models\StudentBacklog::where('student_id', $sr->user_id)
+                        ->whereIn('status', ['pending', 'registered'])
+                        ->count();
+                    if ($pendingCount < 1) {
+                        $skipped++;
+                        continue;
+                    }
+                    $gross = round($unitAmount * $pendingCount, 2);
+                }
+
+                $discount = $billingMode === 'per_backlog' ? 0.0 : $this->computeStudentConcession($sr->id, $gross);
+                $netDue = max(0.0, round($gross - $discount, 2));
+
+                \App\Models\PaymentRecord::create([
+                    'payment_id' => $payment->id,
+                    'student_id' => $sr->user_id,
+                    'ref_no' => Pay::genRefCode(),
+                    'year' => $year,
+                    'amount_override' => $billingMode === 'per_backlog' ? $gross : null,
+                    'amt_paid' => 0.00,
+                    'discount_amt' => $discount,
+                    'balance' => $netDue,
+                    'paid' => $netDue <= 0 ? 1 : 0,
+                    'due_date' => $dueDateAd,
+                    'due_date_bs' => $validated['due_date_bs'] ?? null,
+                    'remarks' => $billingMode === 'per_backlog' ? __('Auto-calculated per pending backlog paper') : null,
+                ]);
+                $created++;
+            }
+
+            return ['created' => $created, 'skipped' => $skipped];
+        });
+
+        return redirect()->route('payments.semester_billing', [
+            'program_id' => $programId,
+            'my_class_id' => optional($targetClass)->id,
+        ])->with('flash_success', __('Generated :created semester invoice(s). (:skipped skipped)', $stats));
+    }
+
     /**
      * Calculate total active scholarship/fee concession discount for a student invoice.
      */

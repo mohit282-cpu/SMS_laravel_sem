@@ -155,6 +155,8 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
 
         /*************** Pre-Billing Fee Setup & Reports *****************/
         Route::group(['prefix' => 'payments'], function(){
+            Route::get('semester_billing', 'PaymentController@semester_billing')->name('payments.semester_billing');
+            Route::post('generate_semester_invoices', 'PaymentController@generate_semester_invoices')->name('payments.generate_semester_invoices');
             Route::get('monthly_billing', 'PaymentController@monthly_billing')->name('payments.monthly_billing');
             Route::post('generate_monthly_invoices', 'PaymentController@generate_monthly_invoices')->name('payments.generate_monthly_invoices');
             Route::get('reports', 'PaymentController@reports')->name('payments.reports');
@@ -225,6 +227,8 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
 
             Route::get('select_year/{id}', 'MarkController@year_selector')->name('marks.year_selector');
             Route::post('select_year/{id}', 'MarkController@year_selected')->name('marks.year_select');
+            Route::get('transcript/{id}', 'MarkController@transcript')->name('marks.transcript');
+            Route::get('transcript/{id}/pdf', 'MarkController@transcriptPdf')->name('marks.transcript.pdf');
             Route::get('show/{id}/{year}', 'MarkController@show')->name('marks.show')->where('year', '.*');
             Route::get('print/{id}/{exam_id}/{year}', 'MarkController@print_view')->name('marks.print')->where('year', '.*');
             Route::get('pdf/{id}/{exam_id}/{year}', 'MarkController@pdf_download')->name('marks.pdf')->where('year', '.*');
@@ -233,6 +237,16 @@ Route::group(['middleware' => ['auth', 'no_store']], function () {
 
         Route::resource('students', 'StudentRecordController');
         Route::resource('users', 'UserController');
+        Route::resource('programs', 'ProgramController', ['except' => ['create', 'show']]);
+        Route::post('programs/{id}/generate-semesters', 'ProgramController@generateSemesters')->name('programs.generate_semesters');
+        Route::resource('departments', 'DepartmentController', ['except' => ['create', 'show']]);
+        Route::get('enrollments', 'CourseEnrollmentController@index')->name('enrollments.index');
+        Route::post('enrollments', 'CourseEnrollmentController@store')->name('enrollments.store');
+        Route::delete('enrollments/{id}', 'CourseEnrollmentController@destroy')->name('enrollments.destroy');
+        Route::get('backlogs', 'BacklogController@index')->name('backlogs.index');
+        Route::post('backlogs/{id}/register-retake', 'BacklogController@registerRetake')->name('backlogs.register_retake');
+        Route::post('backlogs/{id}/record-result', 'BacklogController@recordResult')->name('backlogs.record_result');
+        Route::post('backlogs/sync', 'BacklogController@syncFromExams')->name('backlogs.sync');
         Route::resource('classes', 'MyClassController', ['except' => ['create', 'show']]);
         Route::post('class-types', 'MyClassController@storeType')->name('class_types.store');
         Route::put('class-types/{id}', 'MyClassController@updateType')->name('class_types.update');

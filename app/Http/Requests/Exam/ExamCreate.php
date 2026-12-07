@@ -17,8 +17,11 @@ class ExamCreate extends FormRequest
     {
         return [
             'name' => 'required|string|max:100',
-            'term' => 'required|numeric|min:1|max:10',
+            'term' => 'required|numeric|min:1|max:12',
             'exam_type' => 'nullable|string|max:50',
+            'program_id' => 'nullable|exists:programs,id',
+            'my_class_id' => 'nullable|exists:my_classes,id',
+            'semester_number' => 'nullable|integer|min:1|max:12',
             'start_date_bs' => ['nullable', 'string', new ValidBikramSambatDate()],
             'end_date_bs' => ['nullable', 'string', new ValidBikramSambatDate()],
             'status' => 'nullable|in:draft,scheduled,ongoing,completed,published',

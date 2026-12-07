@@ -2147,3 +2147,89 @@ a:hover {
     box-shadow: none !important;
   }
 }
+
+/* ==========================================================================
+   14. Semester College System Components & Transcript Typography
+   ========================================================================== */
+.sms-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sms-code-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  font-family: var(--sms-font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: var(--color-slate-100);
+  color: var(--color-navy-800);
+  border: 1px solid var(--color-slate-200);
+}
+
+.sms-sem-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--sms-radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  background-color: var(--color-info-soft);
+  color: var(--color-navy-800);
+  border: 1px solid var(--color-mist-300);
+}
+
+.sms-gpa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--sms-radius-sm);
+  font-family: var(--sms-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.sms-program-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-left: 4px solid var(--color-navy-800);
+  border-radius: var(--sms-radius-md);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--sms-shadow-sm);
+  transition: border-color var(--sms-transition), box-shadow var(--sms-transition);
+}
+
+.sms-program-card:hover {
+  border-color: var(--color-steel-500);
+  box-shadow: var(--sms-shadow-md);
+}
+
+.sms-transcript-sheet {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--sms-radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--sms-shadow-sm);
+}
+
+.sms-transcript-sheet .table th {
+  background-color: var(--color-slate-100);
+  color: var(--color-ink-950);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-color: var(--color-slate-200);
+}
+
+.sms-transcript-sheet .table td {
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+  border-color: var(--color-slate-200);
+}

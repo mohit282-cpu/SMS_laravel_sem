@@ -12,7 +12,7 @@ class MyClassRepo
 
     public function all()
     {
-        return MyClass::orderBy('name', 'asc')->with('class_type')->get();
+        return MyClass::orderBy('name', 'asc')->with(['class_type', 'program'])->get();
     }
 
     public function getMC($data)
@@ -136,7 +136,7 @@ class MyClassRepo
 
     public function getAllSubjects()
     {
-        return Subject::orderBy('name', 'asc')->with(['my_class', 'teacher'])->get();
+        return Subject::orderBy('name', 'asc')->with(['my_class.program', 'teacher', 'department'])->get();
     }
 
 }

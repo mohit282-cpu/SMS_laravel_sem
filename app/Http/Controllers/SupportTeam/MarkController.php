@@ -26,7 +26,7 @@ class MarkController extends Controller
         $this->student =  $student;
         $this->my_class =  $my_class;
 
-        $this->middleware('teamSAT', ['except' => ['show', 'year_selected', 'year_selector', 'print_view', 'pdf_download'] ]);
+        $this->middleware('teamSAT', ['except' => ['show', 'year_selected', 'year_selector', 'print_view', 'pdf_download', 'transcript', 'transcriptPdf'] ]);
         $this->middleware(function ($request, $next) {
             $this->year = $this->getYear();
             return $next($request);
@@ -275,6 +275,19 @@ class MarkController extends Controller
 
         if($students->count() < 1){
             return back()->with('pop_error', __('msg.rnf'));
+        }
+
+        // Respect elective course enrollments if any enrollments exist for this elective course
+        if ($sub->is_elective || $sub->course_type === 'elective') {
+            $enrolledStudentIds = \App\Models\StudentCourseEnrollment::where('my_class_id', $req->my_class_id)
+                ->where('subject_id', $sub->id)
+                ->where('session', $examYear)
+                ->where('status', 'enrolled')
+                ->pluck('student_id')
+                ->all();
+            if (!empty($enrolledStudentIds)) {
+                $students = $students->whereIn('user_id', $enrolledStudentIds)->values();
+            }
         }
 
         foreach ($students as $s){
@@ -625,26 +638,17 @@ class MarkController extends Controller
                 $d3['class_ave'] = $this->mark->getClassAvg($exam, $class_id, $examYear);
                 $d3['pos'] = $this->mark->getPos($st_id, $exam, $class_id, $section_id, $examYear);
 
-                // Calculate cumulative GPA across all subjects for this student in this exam
-                $allStudentMarks = \App\Models\Mark::with('subject')
-                    ->where(['exam_id' => $exam_id, 'student_id' => $st_id, 'year' => $examYear])
-                    ->get();
+                $semService = app(\App\Services\SemesterAcademicService::class);
+                $semMetrics = $semService->syncStudentExamMetrics($exam, (int) $class_id, (int) $st_id, $examYear);
 
-                $subjectRecords = [];
-                foreach ($allStudentMarks as $sm) {
-                    $subjectRecords[] = [
-                        'gpa' => $sm->gpa_point ?? 0.0,
-                        'credit_hour' => $sm->subject ? $sm->subject->credit_hour : 4.0,
-                        'is_absent' => $sm->is_absent,
-                        'is_exempt' => $sm->is_exempt,
-                        'is_passed' => $sm->is_passed,
-                    ];
-                }
-
-                $overall = $gradingService->calculateOverallResult($subjectRecords);
-                $d3['gpa'] = $overall['gpa'];
-                $d3['grade'] = $overall['overall_grade'];
-                $d3['result_status'] = $overall['result_status'];
+                $d3['gpa'] = $semMetrics['sgpa'];
+                $d3['sgpa'] = $semMetrics['sgpa'];
+                $d3['cgpa'] = $semMetrics['cgpa'];
+                $d3['total_credits'] = $semMetrics['total_credits'];
+                $d3['earned_credits'] = $semMetrics['earned_credits'];
+                $d3['backlog_count'] = $semMetrics['backlog_count'];
+                $d3['grade'] = $semMetrics['grade'];
+                $d3['result_status'] = $semMetrics['result_status'];
 
                 $this->exam->updateRecord($p, $d3);
             }
@@ -1136,6 +1140,51 @@ class MarkController extends Controller
         }
 
         return $years->contains('year', $year);
+    }
+
+    public function transcript($student_id)
+    {
+        $st_id = $this->decodeStudentId($student_id);
+
+        if (!$this->canAccessStudentRecord($st_id)) {
+            if (Qs::userIsParent() || request()->expectsJson()) {
+                abort(403, __('msg.denied'));
+            }
+            return redirect(route('dashboard'))->with('pop_error', __('msg.denied'));
+        }
+
+        $publishedOnly = !Qs::userIsTeamSAT();
+        $data = app(\App\Services\SemesterAcademicService::class)->getStudentTranscriptData($st_id, $publishedOnly);
+        if (!$data['student_record']) {
+            return $this->noStudentRecord();
+        }
+
+        $data['student_id'] = $st_id;
+        $data['s'] = Setting::all()->flatMap(fn ($s) => [$s->type => $s->description]);
+
+        return view('pages.support_team.marks.transcript', $data);
+    }
+
+    public function transcriptPdf($student_id)
+    {
+        $st_id = $this->decodeStudentId($student_id);
+
+        if (!$this->canAccessStudentRecord($st_id)) {
+            abort(403, __('msg.denied'));
+        }
+
+        $publishedOnly = !Qs::userIsTeamSAT();
+        $data = app(\App\Services\SemesterAcademicService::class)->getStudentTranscriptData($st_id, $publishedOnly);
+        if (!$data['student_record']) {
+            return $this->noStudentRecord();
+        }
+
+        $data['student_id'] = $st_id;
+        $data['s'] = Setting::all()->flatMap(fn ($s) => [$s->type => $s->description]);
+        $studentName = optional($data['student_record']->user)->name ?: 'Student';
+
+        return \PDF::loadView('pages.support_team.marks.transcript_pdf', $data)
+            ->download('Academic_Transcript_' . preg_replace('/\s+/', '_', $studentName) . '.pdf');
     }
 
     protected function noStudentRecord()

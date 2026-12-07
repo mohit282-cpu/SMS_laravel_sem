@@ -163,6 +163,19 @@
                                             </div>
                                             <div>
                                                 <span class="font-weight-bold text-dark font-size-sm">{{ $s->name }}</span>
+                                                <div class="font-size-xs mt-1">
+                                                    @if($s->course_code)
+                                                        <span class="sms-code-pill mr-1">{{ $s->course_code }}</span>
+                                                    @endif
+                                                    @if($s->is_elective || $s->course_type === 'elective')
+                                                        <span class="badge badge-warning">{{ __('Elective') }}</span>
+                                                    @elseif($s->course_type && $s->course_type !== 'core')
+                                                        <span class="badge badge-info">{{ ucfirst($s->course_type) }}</span>
+                                                    @endif
+                                                    @if($s->department)
+                                                        <span class="text-muted ml-1">{{ $s->department->code }}</span>
+                                                    @endif
+                                                </div>
                                             </div>
                                         </div>
                                     </td>
@@ -414,14 +427,45 @@
                                     <form data-reload="page" class="ajax-store" method="post" action="{{ route('subjects.store') }}">
                                         @csrf
                                         <div class="row">
-                                            <div class="col-md-8 form-group mb-3">
-                                                <label for="subject_name_input" class="font-weight-semibold">{{ __('Subject Title') }} <span class="text-danger">*</span></label>
-                                                <input id="subject_name_input" name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Mathematics, English, Science') }}">
+                                            <div class="col-md-5 form-group mb-3">
+                                                <label for="subject_name_input" class="font-weight-semibold">{{ __('Course / Subject Title') }} <span class="text-danger">*</span></label>
+                                                <input id="subject_name_input" name="name" value="{{ old('name') }}" required type="text" class="form-control" placeholder="{{ __('e.g. Data Structures & Algorithms') }}">
                                             </div>
 
                                             <div class="col-md-4 form-group mb-3">
+                                                <label for="course_code_input" class="font-weight-semibold">{{ __('Course Code') }}</label>
+                                                <input id="course_code_input" name="course_code" value="{{ old('course_code') }}" type="text" class="form-control text-uppercase" placeholder="{{ __('e.g. CACS-201') }}">
+                                            </div>
+
+                                            <div class="col-md-3 form-group mb-3">
                                                 <label for="subject_slug_input" class="font-weight-semibold">{{ __('Short Code') }} <small class="text-muted">({{ __('Auto') }})</small></label>
-                                                <input id="subject_slug_input" name="slug" value="{{ old('slug') }}" type="text" class="form-control" placeholder="{{ __('e.g. MATH') }}">
+                                                <input id="subject_slug_input" name="slug" value="{{ old('slug') }}" type="text" class="form-control" placeholder="{{ __('e.g. DSA') }}">
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-4 form-group mb-3">
+                                                <label class="font-weight-semibold">{{ __('Department') }}</label>
+                                                <select name="department_id" class="form-control select-search">
+                                                    <option value="">{{ __('General / None') }}</option>
+                                                    @foreach(($departments ?? collect()) as $dept)
+                                                        <option value="{{ $dept->id }}">{{ $dept->code }} - {{ $dept->name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4 form-group mb-3">
+                                                <label class="font-weight-semibold">{{ __('Course Type') }}</label>
+                                                <select name="course_type" class="form-control">
+                                                    <option value="core">{{ __('Core / Compulsory') }}</option>
+                                                    <option value="elective">{{ __('Elective / Optional') }}</option>
+                                                    <option value="lab">{{ __('Laboratory / Practical') }}</option>
+                                                    <option value="project">{{ __('Project Work') }}</option>
+                                                    <option value="internship">{{ __('Internship / Seminar') }}</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4 form-group mb-3">
+                                                <label class="font-weight-semibold">{{ __('Elective Group (Optional)') }}</label>
+                                                <input name="elective_group" value="{{ old('elective_group') }}" type="text" class="form-control" placeholder="{{ __('e.g. Elective I') }}">
                                             </div>
                                         </div>
 

@@ -1,16 +1,16 @@
 @extends('layouts.landing')
 
-@section('title', ($settings['system_name'] ?? 'Apex Model Secondary School') . ' - Official Campus Portal')
-@section('meta_description', 'Official portal of Apex Model Secondary School. Excellence in Early Childhood, Primary, Lower Secondary, Secondary, and 10+2 Education in Koshi Province, Nepal.')
+@section('title', ($settings['system_name'] ?? 'Apex College of Management & Technology') . ' - Official Campus Portal')
+@section('meta_description', 'Official portal of Apex College of Management & Technology. Semester-system undergraduate and graduate programs in BCA, BBA, and B.Sc. CSIT.')
 
 @section('content')
-    <!-- Dynamic Hero Section with Real Campus Drone Video (Exact School-Demo) -->
+    <!-- Dynamic Hero Section -->
     @php
         $heroVideoPath = !empty($settings['hero_video_url']) ? $settings['hero_video_url'] : 'landing_assets/videos/hero-drone.mp4';
         $heroPosterPath = !empty($settings['hero_poster_url']) ? $settings['hero_poster_url'] : 'landing_assets/images/facilities/robotics_lab.jpg';
         $heroVideoSrc = str_starts_with($heroVideoPath, 'http') ? $heroVideoPath : asset($heroVideoPath);
         $heroPosterSrc = str_starts_with($heroPosterPath, 'http') ? $heroPosterPath : asset($heroPosterPath);
-        $heroBadgeText = !empty($settings['hero_badge_text']) ? $settings['hero_badge_text'] : 'Admissions open for academic session 2083/84 B.S.';
+        $heroBadgeText = !empty($settings['hero_badge_text']) ? $settings['hero_badge_text'] : 'Admissions open for semester session 2083 B.S.';
         $heroCtaPrimary = !empty($settings['hero_cta_primary_text']) ? $settings['hero_cta_primary_text'] : 'Explore campus life & events';
         $heroCtaSecondary = !empty($settings['hero_cta_secondary_text']) ? $settings['hero_cta_secondary_text'] : 'Admissions inquiry';
     @endphp
@@ -28,8 +28,8 @@
                 @endif
 
                 @php
-                    $heroTitle = !empty($settings['hero_title']) ? $settings['hero_title'] : 'Inspiring Academic Excellence, Leadership & Character.';
-                    $heroSubtitle = !empty($settings['hero_subtitle']) ? $settings['hero_subtitle'] : 'Nurturing young minds from Early Childhood through Grade 12 with forward-thinking STEM laboratories, comprehensive humanities, and dedicated character discipline in Koshi Province.';
+                    $heroTitle = !empty($settings['hero_title']) ? $settings['hero_title'] : 'Inspiring Academic Excellence, Research & Leadership.';
+                    $heroSubtitle = !empty($settings['hero_subtitle']) ? $settings['hero_subtitle'] : 'Empowering undergraduate and graduate scholars across BCA, BBA, and B.Sc. CSIT semester programs with modern computing labs, applied research, and career mentorship.';
                 @endphp
 
                 <h1 class="hero-h1">
@@ -104,22 +104,22 @@
     </div>
     @endif
 
-    <!-- Academic Streams & Levels Section with Real Image Cards (Exact School-Demo) -->
+    <!-- Semester Degree Programs Section -->
     @if(($settings['show_programs_section'] ?? '1') === '1')
     @php
         $programDefaults = [
-            1 => ['title' => 'Pre-Primary & Primary', 'desc' => 'Playgroup to Grade 5 focusing on foundational literacy, numeracy, creative arts, and joyful inquiry-based learning environments.', 'grade' => 'Grades PG – 5', 'image' => 'landing_assets/images/events/assembly.jpg', 'anim' => 'left'],
-            2 => ['title' => 'Lower Secondary (BLE)', 'desc' => 'Grades 6 to 8 building strong analytical skills in mathematics, environmental science, digital literacy, and languages.', 'grade' => 'Grades 6 – 8', 'image' => 'landing_assets/images/facilities/computer_lab.jpg', 'anim' => 'up'],
-            3 => ['title' => 'Secondary (SEE Prep)', 'desc' => 'Grades 9 & 10 preparing scholars for Secondary Education Examination (SEE) with intensive laboratory experiments and tutorials.', 'grade' => 'Grades 9 – 10', 'image' => 'landing_assets/images/facilities/robotics_lab.jpg', 'anim' => 'up'],
-            4 => ['title' => 'Senior Secondary 10+2', 'desc' => 'NEB affiliated streams in Science, Management, and Humanities equipping students for university admissions and career leadership.', 'grade' => 'Grades 11 – 12', 'image' => 'landing_assets/images/facilities/library.jpg', 'anim' => 'right'],
+            1 => ['title' => 'BCA (Computer Application)', 'desc' => '8-semester undergraduate computing degree focused on software development, web systems, cloud architecture, and real-world industry projects.', 'grade' => '8 Semesters • 126 Credits', 'image' => 'landing_assets/images/facilities/computer_lab.jpg', 'anim' => 'left'],
+            2 => ['title' => 'BBA (Business Administration)', 'desc' => '8-semester management degree building strong foundations in corporate finance, marketing analytics, entrepreneurship, and leadership.', 'grade' => '8 Semesters • 120 Credits', 'image' => 'landing_assets/images/events/assembly.jpg', 'anim' => 'up'],
+            3 => ['title' => 'B.Sc. CSIT (Computer Science)', 'desc' => 'Research-driven IT and computer science degree covering algorithms, AI, networking, embedded labs, and capstone engineering.', 'grade' => '8 Semesters • 126 Credits', 'image' => 'landing_assets/images/facilities/robotics_lab.jpg', 'anim' => 'up'],
+            4 => ['title' => 'Postgraduate & Executive', 'desc' => '4-semester graduate programs (MBS / MCA) equipping scholars for senior leadership, research, and technology management.', 'grade' => '4 Semesters • 60 Credits', 'image' => 'landing_assets/images/facilities/library.jpg', 'anim' => 'right'],
         ];
     @endphp
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">{{ !empty($settings['programs_tag']) ? $settings['programs_tag'] : 'Academic Pathways' }}</span>
-                <h2 class="section-h2">{{ !empty($settings['programs_title']) ? $settings['programs_title'] : 'Comprehensive Academic Programs' }}</h2>
-                <p class="section-desc prose-constrained">{{ !empty($settings['programs_subtitle']) ? $settings['programs_subtitle'] : 'Structured curriculum approved by the Ministry of Education & National Examination Board (NEB) fostering intellectual curiosity at every age.' }}</p>
+                <span class="section-tag">{{ !empty($settings['programs_tag']) ? $settings['programs_tag'] : 'Semester Degree Programs' }}</span>
+                <h2 class="section-h2">{{ !empty($settings['programs_title']) ? $settings['programs_title'] : 'University-Affiliated Semester Programs' }}</h2>
+                <p class="section-desc prose-constrained">{{ !empty($settings['programs_subtitle']) ? $settings['programs_subtitle'] : 'Credit-based semester curricula with continuous internal assessment, practical laboratories, and industry capstone projects.' }}</p>
             </div>
 
             <div class="streams-grid">

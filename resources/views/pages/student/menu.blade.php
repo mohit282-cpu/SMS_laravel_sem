@@ -1,6 +1,11 @@
 {{--Marksheet--}}
 <li class="nav-item">
-    <a href="{{ route('marks.year_selector', Qs::hash(Auth::user()->id)) }}" class="nav-link {{ in_array(Route::currentRouteName(), ['marks.show', 'marks.year_selector', 'pins.enter']) ? 'active' : '' }}"><i class="icon-book"></i> <span>{{ __('Marksheet') }}</span></a>
+    <a href="{{ route('marks.year_selector', Qs::hash(Auth::user()->id)) }}" class="nav-link {{ in_array(Route::currentRouteName(), ['marks.show', 'marks.year_selector', 'pins.enter']) ? 'active' : '' }}"><i class="icon-book"></i> <span>{{ __('Semester Marksheet') }}</span></a>
+</li>
+
+{{--Cumulative Academic Transcript--}}
+<li class="nav-item">
+    <a href="{{ route('marks.transcript', Qs::hash(Auth::user()->id)) }}" class="nav-link {{ Route::is('marks.transcript*') ? 'active' : '' }}"><i class="icon-graduation2"></i> <span>{{ __('Academic Transcript (CGPA)') }}</span></a>
 </li>
 
 {{--Class Timetable--}}

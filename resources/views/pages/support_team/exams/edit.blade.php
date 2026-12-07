@@ -52,23 +52,44 @@
                             <div class="col-md-6 form-group mb-3">
                                 <label class="font-weight-semibold">{{ __('Evaluation Type') }}:</label>
                                 <select class="form-control select" name="exam_type">
-                                    <option {{ old('exam_type', $ex->exam_type) == 'first_terminal' ? 'selected' : '' }} value="first_terminal">{{ __('First Terminal Examination (प्रथम त्रैमासिक)') }}</option>
-                                    <option {{ old('exam_type', $ex->exam_type) == 'second_terminal' ? 'selected' : '' }} value="second_terminal">{{ __('Second Terminal Examination (दोस्रो त्रैमासिक)') }}</option>
-                                    <option {{ old('exam_type', $ex->exam_type) == 'third_terminal' ? 'selected' : '' }} value="third_terminal">{{ __('Third Terminal Examination (तेस्रो त्रैमासिक)') }}</option>
-                                    <option {{ old('exam_type', $ex->exam_type) == 'mid_term' ? 'selected' : '' }} value="mid_term">{{ __('Mid-Term Examination (मध्यसत्र)') }}</option>
-                                    <option {{ old('exam_type', $ex->exam_type) == 'annual' ? 'selected' : '' }} value="annual">{{ __('Annual Examination (वार्षिक परीक्षा)') }}</option>
-                                    <option {{ old('exam_type', $ex->exam_type) == 'unit_test' ? 'selected' : '' }} value="unit_test">{{ __('Unit Test / Continuous Assessment (एकाइ परीक्षा)') }}</option>
-                                    <option {{ old('exam_type', $ex->exam_type) == 'practical' ? 'selected' : '' }} value="practical">{{ __('Practical / Project Evaluation (प्रयोगात्मक परीक्षा)') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'final' ? 'selected' : '' }} value="final">{{ __('End-Semester Final Examination') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'internal' ? 'selected' : '' }} value="internal">{{ __('Internal Assessment / Mid-Term') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'practical' ? 'selected' : '' }} value="practical">{{ __('Practical / Lab Viva') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'pre_board' ? 'selected' : '' }} value="pre_board">{{ __('Pre-Board / Model Exam') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'back_exam' ? 'selected' : '' }} value="back_exam">{{ __('Backlog / Make-up Exam') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'first_terminal' ? 'selected' : '' }} value="first_terminal">{{ __('First Terminal Examination') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'second_terminal' ? 'selected' : '' }} value="second_terminal">{{ __('Second Terminal Examination') }}</option>
+                                    <option {{ old('exam_type', $ex->exam_type) == 'annual' ? 'selected' : '' }} value="annual">{{ __('Annual Examination') }}</option>
                                 </select>
                             </div>
 
                             <div class="col-md-6 form-group mb-3">
-                                <label for="term" class="font-weight-semibold">{{ __('Academic Term') }}: <span class="text-danger">*</span></label>
+                                <label for="term" class="font-weight-semibold">{{ __('Semester / Term Cycle') }}: <span class="text-danger">*</span></label>
                                 <select class="form-control select" name="term" id="term" required>
-                                    <option {{ old('term', $ex->term) == 1 ? 'selected' : '' }} value="1">{{ __('Term 1 (प्रथम सत्र)') }}</option>
-                                    <option {{ old('term', $ex->term) == 2 ? 'selected' : '' }} value="2">{{ __('Term 2 (दोस्रो सत्र)') }}</option>
-                                    <option {{ old('term', $ex->term) == 3 ? 'selected' : '' }} value="3">{{ __('Term 3 (तेस्रो सत्र)') }}</option>
-                                    <option {{ old('term', $ex->term) == 4 ? 'selected' : '' }} value="4">{{ __('Term 4 (चौथो सत्र)') }}</option>
+                                    @for($t = 1; $t <= 8; $t++)
+                                        <option {{ old('term', $ex->term) == $t ? 'selected' : '' }} value="{{ $t }}">{{ __('Semester / Term') }} {{ $t }}</option>
+                                    @endfor
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Program Scope') }}:</label>
+                                <select class="form-control select-search" name="program_id">
+                                    <option value="">{{ __('All Programs (College-wide)') }}</option>
+                                    @foreach(($programs ?? collect()) as $prog)
+                                        <option value="{{ $prog->id }}" {{ (int)$ex->program_id === (int)$prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-6 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Target Semester Cohort') }}:</label>
+                                <select class="form-control select-search" name="my_class_id">
+                                    <option value="">{{ __('All Semesters') }}</option>
+                                    @foreach(($my_classes ?? collect()) as $mc)
+                                        <option value="{{ $mc->id }}" {{ (int)$ex->my_class_id === (int)$mc->id ? 'selected' : '' }}>{{ $mc->name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>

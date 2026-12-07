@@ -86,6 +86,7 @@ class StudentRecordController extends Controller
     public function create()
     {
         $data['my_classes'] = $this->my_class->all();
+        $data['programs'] = \App\Models\Program::where('is_active', true)->orderBy('name')->get();
         $data['parents'] = $this->user->getUserByType('parent');
         $data['dorms'] = $this->student->getAllDorms();
         $data['states'] = $this->loc->getStates();
@@ -302,6 +303,18 @@ class StudentRecordController extends Controller
             }
             $sr['user_id'] = $user->id;
             $sr['session'] = trim((string) (Qs::getCurrentSession() ?: optional(\App\Models\AcademicYear::current())->name ?: $resolvedBatchYear));
+            $selectedClass = \App\Models\MyClass::find($sr['my_class_id']);
+            if ($selectedClass) {
+                if (empty($sr['program_id']) && $selectedClass->program_id) {
+                    $sr['program_id'] = $selectedClass->program_id;
+                }
+                if (empty($sr['current_semester']) && $selectedClass->semester_number) {
+                    $sr['current_semester'] = $selectedClass->semester_number;
+                }
+            }
+            if (empty($sr['batch_year'])) {
+                $sr['batch_year'] = $resolvedBatchYear;
+            }
             $sr['my_parent_id'] = $parentId;
             if ($req->filled('parent_relationship')) {
                 $sr['parent_relationship'] = ucwords(strtolower(trim($req->parent_relationship)));
@@ -475,6 +488,7 @@ class StudentRecordController extends Controller
         $data['sr'] = $this->student->getRecord(['id' => $sr_id])->first();
         if(!$data['sr']){return Qs::goWithDanger();}
         $data['my_classes'] = $this->my_class->all();
+        $data['programs'] = \App\Models\Program::where('is_active', true)->orderBy('name')->get();
         $data['sections'] = $this->my_class->getClassSections($data['sr']->my_class_id);
         $data['parents'] = $this->user->getUserByType('parent');
         $data['dorms'] = $this->student->getAllDorms();
@@ -509,6 +523,18 @@ class StudentRecordController extends Controller
         }
 
         $srec = $req->only(Qs::getStudentData());
+
+        if (!empty($srec['my_class_id'])) {
+            $selectedClass = \App\Models\MyClass::find($srec['my_class_id']);
+            if ($selectedClass) {
+                if (empty($srec['program_id']) && $selectedClass->program_id) {
+                    $srec['program_id'] = $selectedClass->program_id;
+                }
+                if (empty($srec['current_semester']) && $selectedClass->semester_number) {
+                    $srec['current_semester'] = $selectedClass->semester_number;
+                }
+            }
+        }
 
         if (!empty($srec['section_id']) && !empty($srec['my_class_id'])) {
             $validSection = \App\Models\Section::where('id', $srec['section_id'])->where('my_class_id', $srec['my_class_id'])->exists();

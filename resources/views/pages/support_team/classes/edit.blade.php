@@ -42,9 +42,25 @@
                         @method('PUT')
 
                         <div class="form-group mb-3">
-                            <label class="font-weight-semibold">{{ __('Class Name') }}: <span class="text-danger">*</span></label>
-                            <input name="name" value="{{ $c->name }}" required type="text" class="form-control" placeholder="{{ __('Name of Class') }}">
-                            <span class="form-text text-muted font-size-xs">{{ __('The official academic title for this grade.') }}</span>
+                            <label class="font-weight-semibold">{{ __('Class / Semester Name') }}: <span class="text-danger">*</span></label>
+                            <input name="name" value="{{ $c->name }}" required type="text" class="form-control" placeholder="{{ __('Name of Class / Semester') }}">
+                            <span class="form-text text-muted font-size-xs">{{ __('The official academic title for this semester or class.') }}</span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-7 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Academic Program') }}:</label>
+                                <select class="form-control select-search" name="program_id">
+                                    <option value="">{{ __('Standalone / General') }}</option>
+                                    @foreach(($programs ?? collect()) as $prog)
+                                        <option value="{{ $prog->id }}" {{ (int)$c->program_id === (int)$prog->id ? 'selected' : '' }}>{{ $prog->code }} - {{ $prog->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-5 form-group mb-3">
+                                <label class="font-weight-semibold">{{ __('Semester Number') }}:</label>
+                                <input name="semester_number" value="{{ $c->semester_number }}" min="1" max="12" type="number" class="form-control" placeholder="1-12">
+                            </div>
                         </div>
 
                         <div class="form-group mb-3">

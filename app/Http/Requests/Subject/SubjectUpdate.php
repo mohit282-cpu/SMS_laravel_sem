@@ -22,6 +22,11 @@ class SubjectUpdate extends FormRequest
     {
         return [
             'name' => 'required|string|min:3',
+            'course_code' => 'nullable|string|max:30',
+            'department_id' => 'nullable|exists:departments,id',
+            'course_type' => 'nullable|in:core,elective,lab,project,internship',
+            'is_elective' => 'sometimes|boolean',
+            'elective_group' => 'nullable|string|max:60',
             'my_class_id' => 'required',
             'teacher_id' => 'sometimes|nullable|exists:users,id',
             'slug' => 'nullable|string|min:2|max:20',
@@ -70,6 +75,7 @@ class SubjectUpdate extends FormRequest
             $input['has_theory'] = filter_var($input['has_theory'], FILTER_VALIDATE_BOOLEAN);
         }
         $input['has_practical'] = filter_var($input['has_practical'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $input['is_elective'] = filter_var($input['is_elective'] ?? false, FILTER_VALIDATE_BOOLEAN);
         if (array_key_exists('use_internal_final', $input)) {
             $input['use_internal_final'] = filter_var($input['use_internal_final'], FILTER_VALIDATE_BOOLEAN);
         }

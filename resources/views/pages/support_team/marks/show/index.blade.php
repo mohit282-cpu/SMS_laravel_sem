@@ -3,8 +3,11 @@
 @section('content')
 
     <div class="card">
-        <div class="card-header text-center">
-            <h2 class="card-title font-weight-bold">Student Marksheet: {{ $sr->user->name.' ('.$my_class->name.' '.$my_class->section->first()->name.')' }}</h2>
+        <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <h2 class="card-title font-weight-bold mb-2 mb-md-0">{{ __('Semester Marksheet') }}: {{ $sr->user->name.' ('.$my_class->name.' '.optional($my_class->section->first())->name.')' }}</h2>
+            <a href="{{ route('marks.transcript', Qs::hash($student_id)) }}" class="btn btn-primary btn-sm font-weight-semibold">
+                <i class="icon-graduation2 mr-1"></i>{{ __('View Full Cumulative Transcript (CGPA)') }}
+            </a>
         </div>
     </div>
 

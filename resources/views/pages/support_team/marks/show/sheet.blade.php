@@ -21,7 +21,10 @@
         @endphp
         <tr>
             <td>{{ $loop->iteration }}</td>
-            <td class="text-left font-weight-semibold">{{ $sub->name }}</td>
+            <td class="text-left font-weight-semibold">
+                @if($sub->course_code) <span class="sms-code-pill mr-1">{{ $sub->course_code }}</span> @endif
+                {{ $sub->name }}
+            </td>
             <td>{{ number_format($sub->credit_hour ?: 4.0, 2) }}</td>
             <td>
                 @if($sch['has_theory'])

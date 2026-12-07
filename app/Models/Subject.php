@@ -8,7 +8,8 @@ use Eloquent;
 class Subject extends Eloquent
 {
     protected $fillable = [
-        'name', 'my_class_id', 'teacher_id', 'slug',
+        'name', 'course_code', 'my_class_id', 'teacher_id', 'department_id', 'slug',
+        'course_type', 'is_elective', 'elective_group',
         'theory_max', 'theory_pass', 'practical_max', 'practical_pass',
         'total_max', 'total_pass', 'credit_hour', 'has_practical', 'has_theory', 'use_internal_final',
         'theory_internal_max', 'theory_internal_pass', 'theory_final_max', 'theory_final_pass',
@@ -19,6 +20,7 @@ class Subject extends Eloquent
         'has_practical' => 'boolean',
         'has_theory' => 'boolean',
         'use_internal_final' => 'boolean',
+        'is_elective' => 'boolean',
         'credit_hour' => 'float',
         'theory_max' => 'float',
         'theory_pass' => 'float',
@@ -132,5 +134,15 @@ class Subject extends Eloquent
     public function teacher()
     {
         return $this->belongsTo(User::class, 'teacher_id');
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class, 'department_id');
+    }
+
+    public function enrollments()
+    {
+        return $this->hasMany(StudentCourseEnrollment::class, 'subject_id');
     }
 }

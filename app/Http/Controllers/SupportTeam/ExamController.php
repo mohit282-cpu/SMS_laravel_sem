@@ -22,6 +22,8 @@ class ExamController extends Controller
     public function index()
     {
         $d['exams'] = $this->exam->all();
+        $d['programs'] = \App\Models\Program::where('is_active', true)->orderBy('name')->get();
+        $d['my_classes'] = \App\Models\MyClass::with('program')->orderBy('name')->get();
         $d['total_exams'] = \App\Models\Exam::count();
         $d['published_exams'] = \App\Models\Exam::where('status', 'published')->count();
         $d['ongoing_exams'] = \App\Models\Exam::whereIn('status', ['ongoing', 'scheduled'])->count();
@@ -81,6 +83,8 @@ class ExamController extends Controller
     public function edit($id)
     {
         $d['ex'] = $this->exam->find($id);
+        $d['programs'] = \App\Models\Program::where('is_active', true)->orderBy('name')->get();
+        $d['my_classes'] = \App\Models\MyClass::with('program')->orderBy('name')->get();
         return is_null($d['ex']) ? Qs::goWithDanger('exams.index') : view('pages.support_team.exams.edit', $d);
     }
 
@@ -258,10 +262,20 @@ class ExamController extends Controller
      */
     protected function prepareExamPayload($req, ?string $year = null)
     {
-        $data = $req->only(['name', 'term', 'exam_type', 'start_date_bs', 'end_date_bs', 'status', 'description']);
+        $data = $req->only(['name', 'term', 'exam_type', 'program_id', 'my_class_id', 'semester_number', 'start_date_bs', 'end_date_bs', 'status', 'description']);
         $data['name'] = trim((string) ($data['name'] ?? ''));
         $data['term'] = (int) ($data['term'] ?? 1);
-        $data['exam_type'] = !empty($data['exam_type']) ? trim((string) $data['exam_type']) : 'terminal';
+        $data['exam_type'] = !empty($data['exam_type']) ? trim((string) $data['exam_type']) : 'final';
+        $data['program_id'] = !empty($data['program_id']) ? (int) $data['program_id'] : null;
+        $data['my_class_id'] = !empty($data['my_class_id']) ? (int) $data['my_class_id'] : null;
+        $data['semester_number'] = !empty($data['semester_number']) ? (int) $data['semester_number'] : null;
+        if ($data['my_class_id'] && !$data['program_id']) {
+            $semClass = \App\Models\MyClass::find($data['my_class_id']);
+            if ($semClass) {
+                $data['program_id'] = $semClass->program_id;
+                $data['semester_number'] = $data['semester_number'] ?: $semClass->semester_number;
+            }
+        }
         $data['status'] = !empty($data['status']) ? trim((string) $data['status']) : 'published';
 
         if ($year !== null) {

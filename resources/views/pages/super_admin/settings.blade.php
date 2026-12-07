@@ -14,9 +14,9 @@
             <div class="row">
                 <div class="col-md-6 border-right-2 border-right-blue-400">
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Name of School') }} <span class="text-danger">*</span></label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('College / Institution Name') }} <span class="text-danger">*</span></label>
                             <div class="col-lg-9">
-                                <input name="system_name" value="{{ $s['system_name'] ?? '' }}" required type="text" class="form-control" placeholder="{{ __('Name of School') }}">
+                                <input name="system_name" value="{{ $s['system_name'] ?? '' }}" required type="text" class="form-control" placeholder="{{ __('College / Institution Name') }}">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -40,9 +40,9 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('School Acronym') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('College Acronym') }}</label>
                             <div class="col-lg-9">
-                                <input name="system_title" value="{{ $s['system_title'] ?? '' }}" type="text" class="form-control" placeholder="{{ __('School Acronym') }}">
+                                <input name="system_title" value="{{ $s['system_title'] ?? '' }}" type="text" class="form-control" placeholder="{{ __('College Acronym') }}">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -52,28 +52,28 @@
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('School Email') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('College Email') }}</label>
                             <div class="col-lg-9">
-                                <input name="system_email" value="{{ $s['system_email'] ?? '' }}" type="email" class="form-control" placeholder="{{ __('School Email') }}">
+                                <input name="system_email" value="{{ $s['system_email'] ?? '' }}" type="email" class="form-control" placeholder="{{ __('College Email') }}">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('School Address') }} <span class="text-danger">*</span></label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Campus Address') }} <span class="text-danger">*</span></label>
                             <div class="col-lg-9">
-                                <input required name="address" value="{{ $s['address'] ?? '' }}" type="text" class="form-control" placeholder="{{ __('School Address') }}">
+                                <input required name="address" value="{{ $s['address'] ?? '' }}" type="text" class="form-control" placeholder="{{ __('Campus Address') }}">
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('This Term Ends') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Current Semester Ends') }}</label>
                             <div class="col-lg-6">
-                                <input name="term_ends" value="{{ $s['term_ends'] ?? '' }}" type="text" class="form-control date-pick" placeholder="{{ __('Date Term Ends') }}">
+                                <input name="term_ends" value="{{ $s['term_ends'] ?? '' }}" type="text" class="form-control date-pick" placeholder="{{ __('Date Semester Ends') }}">
                             </div>
                             <div class="col-lg-3 mt-2">
                                 <span class="font-weight-bold font-italic">M-D-Y or M/D/Y </span>
                             </div>
                         </div>
                         <div class="form-group row">
-                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Next Term Begins') }}</label>
+                            <label class="col-lg-3 col-form-label font-weight-semibold">{{ __('Next Semester Begins') }}</label>
                             <div class="col-lg-6">
                                 <input name="term_begins" value="{{ $s['term_begins'] ?? '' }}" type="text" class="form-control date-pick" placeholder="{{ __('Date Term Begins') }}">
                             </div>
@@ -110,7 +110,7 @@
                 <div class="col-md-6">
                     {{--Fees--}}
                <fieldset>
-                   <legend><strong>{{ __('Next Term Fees') }}</strong></legend>
+                   <legend><strong>{{ __('Next Semester Tuition Fees (by Faculty)') }}</strong></legend>
                    @foreach($class_types as $ct)
                    <div class="form-group row">
                        <label class="col-lg-3 col-form-label font-weight-semibold">{{ $ct->name }}</label>

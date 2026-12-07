@@ -7,7 +7,11 @@ use Illuminate\Support\Facades\Schema;
 
 class MyClass extends Eloquent
 {
-    protected $fillable = ['name', 'code', 'class_type_id'];
+    protected $fillable = ['name', 'code', 'class_type_id', 'program_id', 'semester_number', 'academic_term_type'];
+
+    protected $casts = [
+        'semester_number' => 'integer',
+    ];
 
     protected static function booted(): void
     {
@@ -52,6 +56,16 @@ class MyClass extends Eloquent
     public function class_type()
     {
         return $this->belongsTo(ClassType::class);
+    }
+
+    public function program()
+    {
+        return $this->belongsTo(Program::class, 'program_id');
+    }
+
+    public function subjects()
+    {
+        return $this->hasMany(Subject::class, 'my_class_id');
     }
 
     public function student_record()
