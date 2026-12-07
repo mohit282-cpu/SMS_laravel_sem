@@ -317,11 +317,11 @@ class CollegeSemesterSystemTest extends TestCase
     {
         $this->seed(CollegeSemesterSeeder::class);
 
-        $bca = Program::where('code', 'BCA')->first();
-        $this->assertNotNull($bca);
-        $this->assertEquals(8, MyClass::where('program_id', $bca->id)->count());
-        $this->assertTrue(Subject::where('course_code', 'CACS-101')->exists());
-        $this->assertTrue(Department::where('code', 'CSIT')->exists());
+        $dcom = Program::where('code', 'DCOM')->first();
+        $this->assertNotNull($dcom);
+        $this->assertEquals(6, MyClass::where('program_id', $dcom->id)->count());
+        $this->assertTrue(Subject::where('course_code', 'EG1101CT')->exists());
+        $this->assertTrue(Department::where('code', 'COMP')->exists());
     }
 
     public function test_new_college_pages_render_for_super_admin()

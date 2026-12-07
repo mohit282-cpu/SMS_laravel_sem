@@ -104,22 +104,22 @@
     </div>
     @endif
 
-    <!-- Semester Degree Programs Section -->
+    <!-- CTEVT Diploma Semester Programs Section -->
     @if(($settings['show_programs_section'] ?? '1') === '1')
     @php
         $programDefaults = [
-            1 => ['title' => 'BCA (Computer Application)', 'desc' => '8-semester undergraduate computing degree focused on software development, web systems, cloud architecture, and real-world industry projects.', 'grade' => '8 Semesters • 126 Credits', 'image' => 'landing_assets/images/facilities/computer_lab.jpg', 'anim' => 'left'],
-            2 => ['title' => 'BBA (Business Administration)', 'desc' => '8-semester management degree building strong foundations in corporate finance, marketing analytics, entrepreneurship, and leadership.', 'grade' => '8 Semesters • 120 Credits', 'image' => 'landing_assets/images/events/assembly.jpg', 'anim' => 'up'],
-            3 => ['title' => 'B.Sc. CSIT (Computer Science)', 'desc' => 'Research-driven IT and computer science degree covering algorithms, AI, networking, embedded labs, and capstone engineering.', 'grade' => '8 Semesters • 126 Credits', 'image' => 'landing_assets/images/facilities/robotics_lab.jpg', 'anim' => 'up'],
-            4 => ['title' => 'Postgraduate & Executive', 'desc' => '4-semester graduate programs (MBS / MCA) equipping scholars for senior leadership, research, and technology management.', 'grade' => '4 Semesters • 60 Credits', 'image' => 'landing_assets/images/facilities/library.jpg', 'anim' => 'right'],
+            1 => ['title' => 'Diploma in Information Technology (DIT)', 'desc' => '6-semester CTEVT technical diploma covering programming, web systems, database management, networking, and IT project work.', 'grade' => '6 Semesters • CTEVT Diploma', 'image' => 'landing_assets/images/facilities/computer_lab.jpg', 'anim' => 'left'],
+            2 => ['title' => 'Diploma in Computer Engineering (DCOM)', 'desc' => '6-semester engineering diploma in digital electronics, microprocessors, software engineering, and hardware maintenance.', 'grade' => '6 Semesters • CTEVT Diploma', 'image' => 'landing_assets/images/facilities/robotics_lab.jpg', 'anim' => 'up'],
+            3 => ['title' => 'Diploma in Civil Engineering (DCE)', 'desc' => '6-semester practical engineering diploma in surveying, structural drafting, construction materials, hydraulics, and estimation.', 'grade' => '6 Semesters • CTEVT Diploma', 'image' => 'landing_assets/images/events/assembly.jpg', 'anim' => 'up'],
+            4 => ['title' => 'Diploma in Electrical Engineering (DEE)', 'desc' => '6-semester technical diploma in power systems, electrical machines, industrial automation, and laboratory workshops.', 'grade' => '6 Semesters • CTEVT Diploma', 'image' => 'landing_assets/images/facilities/library.jpg', 'anim' => 'right'],
         ];
     @endphp
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">{{ !empty($settings['programs_tag']) ? $settings['programs_tag'] : 'Semester Degree Programs' }}</span>
-                <h2 class="section-h2">{{ !empty($settings['programs_title']) ? $settings['programs_title'] : 'University-Affiliated Semester Programs' }}</h2>
-                <p class="section-desc prose-constrained">{{ !empty($settings['programs_subtitle']) ? $settings['programs_subtitle'] : 'Credit-based semester curricula with continuous internal assessment, practical laboratories, and industry capstone projects.' }}</p>
+                <span class="section-tag">{{ !empty($settings['programs_tag']) ? $settings['programs_tag'] : 'CTEVT Diploma Programs' }}</span>
+                <h2 class="section-h2">{{ !empty($settings['programs_title']) ? $settings['programs_title'] : 'CTEVT 6-Semester Technical Diploma Programs' }}</h2>
+                <p class="section-desc prose-constrained">{{ !empty($settings['programs_subtitle']) ? $settings['programs_subtitle'] : '3-year (6-semester) CTEVT curricula combining continuous internal assessment, intensive workshops, practical labs, and industrial training.' }}</p>
             </div>
 
             <div class="streams-grid">

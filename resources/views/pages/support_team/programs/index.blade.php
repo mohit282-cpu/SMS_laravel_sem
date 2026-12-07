@@ -15,7 +15,7 @@
                             {{ __('Academic Programs & Degrees') }}
                         </h3>
                         <p class="text-muted mb-0 font-size-sm">
-                            {{ __('Degree programs (BCA, BBA, BSc CSIT), credit requirements & automated semester cohort provisioning') }}
+                            {{ __('CTEVT Diploma & Degree Programs (DIT, DCOM, DCE, DEE), 6-semester credit structure & automated cohort provisioning') }}
                         </p>
                     </div>
                 </div>
@@ -155,23 +155,23 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="font-weight-semibold">{{ __('Program Name') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="name" class="form-control" required placeholder="e.g. Bachelor of Computer Application" value="{{ old('name') }}">
+                                    <input type="text" name="name" class="form-control" required placeholder="e.g. Diploma in Computer Engineering" value="{{ old('name') }}">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="font-weight-semibold">{{ __('Program Code') }} <span class="text-danger">*</span></label>
-                                    <input type="text" name="code" class="form-control text-uppercase" required placeholder="e.g. BCA" value="{{ old('code') }}">
+                                    <input type="text" name="code" class="form-control text-uppercase" required placeholder="e.g. DCOM" value="{{ old('code') }}">
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Degree Level') }} <span class="text-danger">*</span></label>
+                                    <label class="font-weight-semibold">{{ __('Degree / Diploma Level') }} <span class="text-danger">*</span></label>
                                     <select name="degree_level" class="form-control select" required>
+                                        <option value="diploma" selected>{{ __('CTEVT Diploma (3-Year / 6-Semester)') }}</option>
                                         <option value="bachelor">{{ __('Bachelor (Undergraduate)') }}</option>
                                         <option value="master">{{ __('Master (Postgraduate)') }}</option>
-                                        <option value="diploma">{{ __('Diploma / Technical') }}</option>
-                                        <option value="plus_two">{{ __('Higher Secondary (+2)') }}</option>
+                                        <option value="plus_two">{{ __('Pre-Diploma / Technical (+2)') }}</option>
                                     </select>
                                 </div>
                             </div>
@@ -203,13 +203,13 @@
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label class="font-weight-semibold">{{ __('Total Semesters') }} <span class="text-danger">*</span></label>
-                                    <input type="number" name="total_semesters" min="1" max="12" value="{{ old('total_semesters', 8) }}" class="form-control" required>
+                                    <input type="number" name="total_semesters" min="1" max="12" value="{{ old('total_semesters', 6) }}" class="form-control" required>
                                 </div>
                             </div>
                             <div class="col-md-2">
                                 <div class="form-group">
                                     <label class="font-weight-semibold">{{ __('Total Credits') }} <span class="text-danger">*</span></label>
-                                    <input type="number" step="0.5" name="total_credits" min="10" max="300" value="{{ old('total_credits', 126) }}" class="form-control" required>
+                                    <input type="number" step="0.5" name="total_credits" min="10" max="300" value="{{ old('total_credits', 120) }}" class="form-control" required>
                                 </div>
                             </div>
                         </div>
@@ -217,8 +217,8 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="font-weight-semibold">{{ __('Affiliated University / Board') }}</label>
-                                    <input type="text" name="university_affiliation" class="form-control" placeholder="e.g. Tribhuvan University (FOHSS)" value="{{ old('university_affiliation') }}">
+                                    <label class="font-weight-semibold">{{ __('Affiliated Council / University') }}</label>
+                                    <input type="text" name="university_affiliation" class="form-control" placeholder="e.g. CTEVT (Council for Technical Education and Vocational Training)" value="{{ old('university_affiliation', 'CTEVT') }}">
                                 </div>
                             </div>
                             <div class="col-md-6">

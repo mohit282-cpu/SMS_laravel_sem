@@ -51,7 +51,7 @@
                             @endif
                             <tr><td class="font-weight-bold">{{ __('Semester / Class & Section') }}</td><td>{{ optional($sr->my_class)->name . ' ' . optional($sr->section)->name }}</td></tr>
                             @if($sr->university_reg_no || $sr->symbol_no)
-                                <tr><td class="font-weight-bold">{{ __('University Reg / Symbol No.') }}</td><td>{{ $sr->university_reg_no ?: '-' }} / {{ $sr->symbol_no ?: '-' }}</td></tr>
+                                <tr><td class="font-weight-bold">{{ __('CTEVT Reg / Symbol No.') }}</td><td>{{ $sr->university_reg_no ?: '-' }} / {{ $sr->symbol_no ?: '-' }}</td></tr>
                             @endif
                             @if($sr->my_parent_id && $sr->my_parent)
                                 <tr><td class="font-weight-bold">{{ __('Linked Parent Account') }}</td><td><a href="{{ route('users.show', Qs::hash($sr->my_parent_id)) }}">{{ $sr->my_parent->name }}</a></td></tr>

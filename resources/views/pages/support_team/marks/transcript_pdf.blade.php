@@ -34,21 +34,22 @@
         </tr>
         <tr>
             <td><strong>Program:</strong> {{ optional($student_record->program)->name ?? optional($student_record->my_class)->name }}</td>
-            <td><strong>Batch / Univ. Reg No:</strong> {{ $student_record->batch_year ?: '-' }} / {{ $student_record->university_reg_no ?: '-' }}</td>
+            <td><strong>Batch / CTEVT Reg No:</strong> {{ $student_record->batch_year ?: '-' }} / {{ $student_record->university_reg_no ?: '-' }}</td>
         </tr>
     </table>
 
     <div class="summary-box">
-        <strong>Cumulative GPA (CGPA):</strong> {{ number_format($cgpa, 2) }} / 4.00 ({{ $overall_grade }}) &nbsp;|&nbsp;
-        <strong>Credits Earned:</strong> {{ number_format($total_credits_earned, 1) }} / {{ number_format($total_credits_attempted, 1) }} &nbsp;|&nbsp;
-        <strong>Pending Backlogs:</strong> {{ $pending_backlogs_count }} &nbsp;|&nbsp;
-        <strong>Standing:</strong> {{ $standing }}
+        <strong>CGPA:</strong> {{ number_format($cgpa, 2) }} / 4.00 ({{ $overall_grade }}) &nbsp;|&nbsp;
+        <strong>Aggregate %:</strong> {{ number_format($overall_percentage ?? 0, 2) }}% &nbsp;|&nbsp;
+        <strong>Division:</strong> {{ $division ?? $standing }} &nbsp;|&nbsp;
+        <strong>Credits:</strong> {{ number_format($total_credits_earned, 1) }}/{{ number_format($total_credits_attempted, 1) }} &nbsp;|&nbsp;
+        <strong>Pending Back Papers:</strong> {{ $pending_backlogs_count }}
     </div>
 
     @foreach($semesters as $sem)
         <div class="sem-header">
             {{ $sem['semester_name'] }} (Session: {{ $sem['session'] }}) &mdash;
-            SGPA: {{ number_format($sem['sgpa'], 2) }} | Grade: {{ $sem['grade'] }} | Credits: {{ number_format($sem['credits_earned'], 1) }}/{{ number_format($sem['credits_attempted'], 1) }}
+            SGPA: {{ number_format($sem['sgpa'], 2) }} | {{ number_format($sem['percentage'] ?? 0, 2) }}% | {{ $sem['division'] ?? $sem['grade'] }} | Credits: {{ number_format($sem['credits_earned'], 1) }}/{{ number_format($sem['credits_attempted'], 1) }}
         </div>
         <table class="sem-table">
             <thead>

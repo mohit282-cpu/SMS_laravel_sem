@@ -232,13 +232,13 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="university_reg_no" class="font-weight-semibold">{{ __('University Reg. No.') }}</label>
-                                    <input id="university_reg_no" type="text" name="university_reg_no" placeholder="{{ __('e.g. 6-2-0045-12-2025') }}" class="form-control" value="{{ old('university_reg_no') }}">
+                                    <label for="university_reg_no" class="font-weight-semibold">{{ __('CTEVT / Univ. Reg. No.') }}</label>
+                                    <input id="university_reg_no" type="text" name="university_reg_no" placeholder="{{ __('e.g. CTEVT-83-0412-001') }}" class="form-control" value="{{ old('university_reg_no') }}">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="symbol_no" class="font-weight-semibold">{{ __('Exam Symbol No.') }}</label>
+                                    <label for="symbol_no" class="font-weight-semibold">{{ __('CTEVT Exam Symbol No.') }}</label>
                                     <input id="symbol_no" type="text" name="symbol_no" placeholder="{{ __('e.g. 83010045') }}" class="form-control" value="{{ old('symbol_no') }}">
                                 </div>
                             </div>

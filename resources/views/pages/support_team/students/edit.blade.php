@@ -162,13 +162,13 @@
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="university_reg_no">{{ __('University Reg. No.') }}:</label>
-                                <input id="university_reg_no" name="university_reg_no" value="{{ old('university_reg_no', $sr->university_reg_no) }}" type="text" class="form-control" placeholder="e.g. 6-2-0045-12-2025">
+                                <label for="university_reg_no">{{ __('CTEVT / Univ. Reg. No.') }}:</label>
+                                <input id="university_reg_no" name="university_reg_no" value="{{ old('university_reg_no', $sr->university_reg_no) }}" type="text" class="form-control" placeholder="e.g. CTEVT-83-0412-001">
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label for="symbol_no">{{ __('Exam Symbol No.') }}:</label>
+                                <label for="symbol_no">{{ __('CTEVT Exam Symbol No.') }}:</label>
                                 <input id="symbol_no" name="symbol_no" value="{{ old('symbol_no', $sr->symbol_no) }}" type="text" class="form-control" placeholder="e.g. 83010045">
                             </div>
                         </div>

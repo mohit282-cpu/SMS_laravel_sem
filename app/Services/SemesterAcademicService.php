@@ -331,6 +331,7 @@ class SemesterAcademicService
 
                 $subject = $effectiveMark->subject ?: $chosen->subject;
                 $credit = (float) ($subject ? ($subject->credit_hour ?: 3.0) : 3.0);
+                $fullMark = (float) ($subject ? ($subject->total_max ?: (($subject->theory_max ?? 0) + ($subject->practical_max ?? 0)) ?: 100) : 100);
                 $isPassed = (bool) $effectiveMark->is_passed && !$effectiveMark->is_absent && ($effectiveMark->grade_name !== 'NG');
 
                 $courseRows->push([
@@ -339,6 +340,7 @@ class SemesterAcademicService
                     'course_title' => $subject->name ?? __('Course'),
                     'course_type' => $subject->course_type ?? 'core',
                     'credit_hour' => $credit,
+                    'full_mark' => $fullMark,
                     'theory_internal' => $effectiveMark->theory_internal_mark,
                     'theory_final' => $effectiveMark->theory_final_mark,
                     'theory_mark' => $effectiveMark->theory_mark,
@@ -366,6 +368,9 @@ class SemesterAcademicService
             $semCreditsAttempted = $courseRows->where('is_exempt', false)->sum('credit_hour');
             $semCreditsEarned = $courseRows->where('is_exempt', false)->where('is_passed', true)->sum('credit_hour');
             $semFailedCount = $courseRows->where('is_exempt', false)->where('is_passed', false)->count();
+            $semFullMarks = $courseRows->where('is_exempt', false)->sum('full_mark');
+            $semObtainedMarks = $courseRows->where('is_exempt', false)->sum(fn ($r) => (float) ($r['total_mark'] ?? 0));
+            $semPercentage = $semFullMarks > 0 ? round(($semObtainedMarks / $semFullMarks) * 100, 2) : 0.0;
 
             $semesters->push([
                 'semester' => $semester,
@@ -377,6 +382,10 @@ class SemesterAcademicService
                 'courses' => $courseRows->values(),
                 'sgpa' => $semOverall['gpa'],
                 'grade' => $semOverall['overall_grade'],
+                'full_marks' => round($semFullMarks, 2),
+                'obtained_marks' => round($semObtainedMarks, 2),
+                'percentage' => $semPercentage,
+                'division' => $this->resolveCtevtDivision($semPercentage, $semFailedCount > 0),
                 'result_status' => $semFailedCount > 0 ? 'BACKLOG (' . $semFailedCount . ')' : $semOverall['result_status'],
                 'credits_attempted' => round($semCreditsAttempted, 2),
                 'credits_earned' => round($semCreditsEarned, 2),
@@ -394,12 +403,17 @@ class SemesterAcademicService
 
         $pendingBacklogsCount = $backlogs->whereIn('status', ['pending', 'registered'])->count();
         $clearedBacklogsCount = $backlogs->where('status', 'cleared')->count();
+        $grandFullMarks = $semesters->sum('full_marks');
+        $grandObtainedMarks = $semesters->sum('obtained_marks');
+        $overallPercentage = $grandFullMarks > 0 ? round(($grandObtainedMarks / $grandFullMarks) * 100, 2) : 0.0;
 
         return [
             'student_record' => $sr,
             'semesters' => $semesters,
             'cgpa' => $cgpaSummary['cgpa'],
             'overall_grade' => $cgpaSummary['overall_grade'],
+            'overall_percentage' => $overallPercentage,
+            'division' => $this->resolveCtevtDivision($overallPercentage, $pendingBacklogsCount > 0),
             'total_credits_attempted' => $cgpaSummary['total_credits_attempted'],
             'total_credits_earned' => $cgpaSummary['total_credits_earned'],
             'backlogs' => $backlogs,
@@ -407,6 +421,26 @@ class SemesterAcademicService
             'cleared_backlogs_count' => $clearedBacklogsCount,
             'standing' => $this->resolveAcademicStanding($cgpaSummary['cgpa'], $pendingBacklogsCount),
         ];
+    }
+
+    public function resolveCtevtDivision(float $percentage, bool $hasBacklog = false): string
+    {
+        if ($hasBacklog) {
+            return __('Withheld / Pending Back Paper');
+        }
+        if ($percentage >= 80.0) {
+            return __('Distinction');
+        }
+        if ($percentage >= 65.0) {
+            return __('First Division');
+        }
+        if ($percentage >= 50.0) {
+            return __('Second Division');
+        }
+        if ($percentage >= 40.0) {
+            return __('Pass Division');
+        }
+        return $percentage > 0 ? __('Fail / Back') : __('In Progress');
     }
 
     public function resolveAcademicStanding(float $cgpa, int $pendingBacklogs): string

@@ -35,7 +35,11 @@
                     <span>CGPA:</span>
                     <span>{{ number_format($cgpa, 2) }} / 4.00</span>
                     <span>({{ $overall_grade }})</span>
+                    @if(isset($overall_percentage) && $overall_percentage > 0)
+                        <span>&bull; {{ number_format($overall_percentage, 2) }}%</span>
+                    @endif
                 </div>
+                <div class="font-size-xs font-weight-semibold text-dark">{{ $division ?? $standing }}</div>
                 <div class="font-size-xs text-muted">{{ $standing }}</div>
             </div>
         </div>
@@ -58,7 +62,7 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="font-size-xs text-muted">{{ __('University Reg / Symbol No.') }}</div>
+                <div class="font-size-xs text-muted">{{ __('CTEVT Reg / Exam Symbol No.') }}</div>
                 <div class="sms-tabular font-weight-semibold">
                     {{ $student_record->university_reg_no ?: '-' }} / {{ $student_record->symbol_no ?: '-' }}
                 </div>
@@ -109,8 +113,12 @@
                         </div>
                         <div class="font-size-sm sms-tabular">
                             <strong>SGPA:</strong> <span class="font-weight-bold text-primary">{{ number_format($sem['sgpa'], 2) }}</span>
+                            @if(isset($sem['percentage']))
+                                <span class="mx-2">|</span>
+                                <strong>{{ __('Percentage') }}:</strong> {{ number_format($sem['percentage'], 2) }}%
+                            @endif
                             <span class="mx-2">|</span>
-                            <strong>{{ __('Grade') }}:</strong> {{ $sem['grade'] }}
+                            <strong>{{ __('Division / Result') }}:</strong> {{ $sem['division'] ?? $sem['grade'] }}
                             <span class="mx-2">|</span>
                             <strong>{{ __('Credits') }}:</strong> {{ number_format($sem['credits_earned'], 1) }}/{{ number_format($sem['credits_attempted'], 1) }}
                         </div>
