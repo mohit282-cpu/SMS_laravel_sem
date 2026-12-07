@@ -36,30 +36,68 @@ class Qs
 
     public static function getSchoolLogo(?string $logo = null): string
     {
-        $value = $logo ?? self::getSetting('logo');
+        $candidates = array_filter([
+            $logo,
+            self::getSetting('logo'),
+            self::getSetting('landing_logo'),
+        ]);
         $default = asset('landing_assets/images/logo.png');
 
-        if (empty($value)) {
-            return $default;
-        }
-
-        if (str_contains($value, 'storage/')) {
-            $subPath = substr($value, strpos($value, 'storage/') + 8);
-            if (file_exists(storage_path('app/public/' . $subPath))) {
-                return asset('storage/' . $subPath);
+        foreach ($candidates as $value) {
+            if (str_contains($value, 'storage/')) {
+                $subPath = substr($value, strpos($value, 'storage/') + 8);
+                if (file_exists(storage_path('app/public/' . $subPath))) {
+                    return asset('storage/' . $subPath);
+                }
+                continue;
             }
-            return $default;
+
+            if (file_exists(public_path(ltrim($value, '/')))) {
+                return self::versionedAsset(ltrim($value, '/'));
+            }
+
+            if (filter_var($value, FILTER_VALIDATE_URL)) {
+                return $value;
+            }
         }
 
-        if (file_exists(public_path(ltrim($value, '/')))) {
-            return asset(ltrim($value, '/'));
+        return self::versionedAsset('landing_assets/images/logo.png');
+    }
+
+    public static function getSiteFavicon(): string
+    {
+        $value = self::getSetting('landing_favicon');
+
+        if (!empty($value)) {
+            if (str_contains($value, 'storage/')) {
+                $subPath = substr($value, strpos($value, 'storage/') + 8);
+                if (file_exists(storage_path('app/public/' . $subPath))) {
+                    return asset('storage/' . $subPath);
+                }
+            } elseif (file_exists(public_path(ltrim($value, '/')))) {
+                return self::versionedAsset(ltrim($value, '/'));
+            } elseif (filter_var($value, FILTER_VALIDATE_URL)) {
+                return $value;
+            }
         }
 
-        if (filter_var($value, FILTER_VALIDATE_URL)) {
-            return $value;
+        return self::versionedAsset('assets/images/icons/icon-192x192.png');
+    }
+
+    public static function versionedAsset(string $relativePath): string
+    {
+        $clean = ltrim($relativePath, '/');
+        $fullPath = public_path($clean);
+        $url = asset($clean);
+
+        if (is_file($fullPath)) {
+            $mtime = @filemtime($fullPath);
+            if ($mtime) {
+                return $url . '?v=' . $mtime;
+            }
         }
 
-        return $default;
+        return $url;
     }
 
     public static function getPanelOptions()

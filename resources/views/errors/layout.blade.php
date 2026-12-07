@@ -4,6 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>@yield('code') — @yield('title') | {{ config('app.name', 'SMS Academy') }}</title>
+    @php
+        $errorFaviconUrl = asset('global_assets/images/favicon.png');
+        try {
+            $errorFaviconUrl = \App\Helpers\Qs::getSiteFavicon();
+        } catch (\Throwable $e) {
+            // fallback when DB is unavailable
+        }
+    @endphp
+    <link rel="icon" type="image/png" href="{{ $errorFaviconUrl }}">
+    <link rel="shortcut icon" href="{{ $errorFaviconUrl }}">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/sms-design-system.css') }}" rel="stylesheet">
@@ -11,15 +21,17 @@
 <body>
 @php
     $isLoggedIn = false;
+    $brandLogoUrl = asset('landing_assets/images/logo.png');
     try {
         $isLoggedIn = auth()->check();
+        $brandLogoUrl = \App\Helpers\Qs::getSchoolLogo();
     } catch (\Throwable $e) {
         $isLoggedIn = false;
     }
 @endphp
 <main class="sms-error-page">
     <div class="sms-error-card">
-        <img src="{{ asset('landing_assets/images/logo.png') }}" alt="{{ config('app.name', 'SMS Academy') }}" class="sms-error-logo">
+        <img src="{{ $brandLogoUrl }}" alt="{{ config('app.name', 'SMS Academy') }}" class="sms-error-logo">
         <div>
             <span class="sms-error-code">{{ __('Error') }} @yield('code')</span>
         </div>

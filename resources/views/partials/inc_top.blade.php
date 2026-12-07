@@ -1,8 +1,9 @@
 {{-- Favicon and PWA Meta --}}
-<link rel="icon" type="image/png" sizes="512x512" href="{{ asset('assets/images/icons/icon-maskable-512x512.png') }}">
-<link rel="icon" type="image/png" sizes="192x192" href="{{ asset('assets/images/icons/icon-192x192.png') }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('global_assets/images/favicon.png') }}">
-<link rel="shortcut icon" href="{{ asset('assets/images/icons/icon-maskable-512x512.png') }}">
+<link rel="icon" type="image/png" href="{{ Qs::getSiteFavicon() }}">
+<link rel="icon" type="image/png" sizes="512x512" href="{{ Qs::versionedAsset('assets/images/icons/icon-maskable-512x512.png') }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ Qs::versionedAsset('assets/images/icons/icon-192x192.png') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ Qs::versionedAsset('global_assets/images/favicon.png') }}">
+<link rel="shortcut icon" href="{{ Qs::getSiteFavicon() }}">
 
 {{-- PWA Meta and Manifest --}}
 <link rel="manifest" href="{{ route('pwa.manifest') }}">
@@ -10,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="{{ Qs::getSystemTitle() ?: config('app.name', 'SMS Academy') }}">
-<link rel="apple-touch-icon" href="{{ asset('assets/images/icons/apple-touch-icon.png') }}">
+<link rel="apple-touch-icon" href="{{ Qs::versionedAsset('assets/images/icons/apple-touch-icon.png') }}">
 
 {{-- Global stylesheets --}}
 <link rel="preconnect" href="https://fonts.googleapis.com">

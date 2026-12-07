@@ -17,10 +17,6 @@ class Setting extends Eloquent
                 return $default;
             }
 
-            if (str_contains($value, 'logo.png') && !str_contains($value, 'storage/')) {
-                return $default;
-            }
-
             if (str_contains($value, 'storage/')) {
                 $storagePos = strpos($value, 'storage/');
                 $subPath = substr($value, $storagePos + 8);
@@ -28,6 +24,10 @@ class Setting extends Eloquent
                     return asset('storage/' . $subPath);
                 }
                 return $default;
+            }
+
+            if (file_exists(public_path(ltrim($value, '/')))) {
+                return asset(ltrim($value, '/'));
             }
 
             if (filter_var($value, FILTER_VALIDATE_URL)) {

@@ -23,12 +23,16 @@
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:title" content="@yield('title', 'Apex Model Secondary School - Excellence in Academics, Leadership & Integrity')">
     <meta property="og:description" content="@yield('meta_description', 'Apex Model Secondary School established 2052 B.S. in Koshi Province, Nepal. Premier academic institution offering Early Childhood to Senior Secondary 10+2 programs.')">
-    <meta property="og:image" content="{{ asset(!empty($settings['landing_logo']) ? $settings['landing_logo'] : 'landing_assets/images/logo.png') }}">
+    <meta property="og:image" content="{{ !empty($settings['landing_logo']) ? Qs::versionedAsset($settings['landing_logo']) : Qs::getSchoolLogo() }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0A1931">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="{{ asset(!empty($settings['landing_favicon']) ? $settings['landing_favicon'] : 'landing_assets/icons/icon-192.png') }}">
+    <!-- Favicon & PWA -->
+    <link rel="icon" type="image/png" href="{{ !empty($settings['landing_favicon']) ? Qs::versionedAsset($settings['landing_favicon']) : Qs::getSiteFavicon() }}">
+    <link rel="shortcut icon" href="{{ !empty($settings['landing_favicon']) ? Qs::versionedAsset($settings['landing_favicon']) : Qs::getSiteFavicon() }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ Qs::versionedAsset('global_assets/images/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ Qs::versionedAsset('assets/images/icons/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ route('pwa.manifest') }}">
 
     <!-- Official Lucide Icon Pack & Original School-Demo Stylesheet -->
     <link rel="stylesheet" href="{{ asset('assets/vendor/lucide/font/lucide.css') }}">
@@ -42,7 +46,7 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="{{ route('landing.home') }}" class="brand-block">
-                <img src="{{ asset(!empty($settings['landing_logo']) ? $settings['landing_logo'] : 'landing_assets/images/logo.png') }}" alt="{{ $settings['system_name'] ?? 'Apex Model Secondary School' }} Crest" class="brand-crest">
+                <img src="{{ !empty($settings['landing_logo']) ? Qs::versionedAsset($settings['landing_logo']) : Qs::getSchoolLogo() }}" alt="{{ $settings['system_name'] ?? 'Apex Model Secondary School' }} Crest" class="brand-crest">
                 <div class="brand-text-block">
                     <div class="brand-title">{{ $settings['system_name'] ?? 'Apex Model Secondary School' }}</div>
                     <span class="brand-subtitle">Estd. {{ !empty($settings['established_year']) ? $settings['established_year'] : '2052 B.S. (1995 A.D.)' }} • {{ !empty($settings['landing_location_tag']) ? $settings['landing_location_tag'] : 'Koshi Province' }}</span>
@@ -97,7 +101,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-brand">
-                        <img src="{{ asset(!empty($settings['landing_logo']) ? $settings['landing_logo'] : 'landing_assets/images/logo.png') }}" alt="{{ $settings['system_name'] ?? 'Apex Model School' }} Logo">
+                        <img src="{{ !empty($settings['landing_logo']) ? Qs::versionedAsset($settings['landing_logo']) : Qs::getSchoolLogo() }}" alt="{{ $settings['system_name'] ?? 'Apex Model School' }} Logo">
                         <h2>{{ $settings['system_name'] ?? 'Apex Model School' }}</h2>
                     </div>
                     <p class="footer-p prose-constrained-sm">{{ !empty($settings['landing_footer_bio']) ? $settings['landing_footer_bio'] : (($settings['system_name'] ?? 'Apex Model Secondary School') . ' (Estd. ' . (!empty($settings['established_year']) ? $settings['established_year'] : '2052 B.S.') . ') is committed to academic rigor, leadership formation, and character integrity approved by NEB and Ministry of Education, Nepal.') }}</p>

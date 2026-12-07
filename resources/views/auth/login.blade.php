@@ -4,13 +4,10 @@
 <div class="sms-auth-page">
     <div class="sms-auth-card">
         <div class="text-center mb-4">
-            @php
-                $_authLogo = Qs::getSetting('landing_logo');
-            @endphp
             <div class="sms-auth-icon" aria-hidden="true" style="background: #ffffff; border: 1px solid #e2e8f0; overflow: hidden;">
-                <img src="{{ asset($_authLogo ?: 'assets/images/brand/sovryx-icon.png') }}"
-                     alt="{{ Qs::getSystemName() ?: 'Sovryx Tech' }}"
-                     style="width: 38px; height: 38px; object-fit: contain;">
+                <img src="{{ Qs::getSchoolLogo() }}"
+                     alt="{{ Qs::getSystemName() ?: 'School Logo' }}"
+                     style="width: 42px; height: 42px; object-fit: contain;">
             </div>
             <div class="text-uppercase font-weight-bold text-muted mb-1" style="font-size: 0.72rem; letter-spacing: 0.06em;">
                 {{ Qs::getSystemName() ?: 'SMS Academy' }}

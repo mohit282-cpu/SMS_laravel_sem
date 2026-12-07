@@ -183,6 +183,23 @@ class LandingSettingsController extends Controller
             );
         }
 
+        if ($request->hasFile('landing_logo_file') || array_key_exists('landing_logo', $validated)) {
+            if (!empty($validated['landing_logo'])) {
+                Setting::updateOrCreate(
+                    ['type' => 'logo'],
+                    ['description' => $validated['landing_logo']]
+                );
+            }
+        }
+
+        if ($request->hasFile('landing_favicon_file') || !empty($validated['landing_favicon'])) {
+            $iconSync = app(\App\Services\BrandIconSyncService::class);
+            $faviconFile = $iconSync->resolveLogoFilesystemPath($validated['landing_favicon'] ?? null);
+            if ($faviconFile) {
+                $iconSync->syncFromFile($faviconFile);
+            }
+        }
+
         return back()->with('flash_success', 'Landing Page & Admissions settings updated successfully.');
     }
 
