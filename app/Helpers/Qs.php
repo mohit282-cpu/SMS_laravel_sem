@@ -104,8 +104,8 @@ class Qs
     {
         return '    <div class="header-elements">
                     <div class="list-icons">
-                        <button type="button" class="list-icons-item border-0 bg-transparent p-0" data-action="collapse" aria-label="Collapse panel"></button>
-                        <button type="button" class="list-icons-item border-0 bg-transparent p-0" data-action="remove" aria-label="Remove panel"></button>
+                        <button type="button" class="list-icons-item border-0 bg-transparent p-1" style="min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center;" data-action="collapse" aria-label="Collapse panel"></button>
+                        <button type="button" class="list-icons-item border-0 bg-transparent p-1" style="min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center;" data-action="remove" aria-label="Remove panel"></button>
                     </div>
                 </div>';
     }
