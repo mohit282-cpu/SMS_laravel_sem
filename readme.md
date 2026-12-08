@@ -1,23 +1,22 @@
 <div align="center">
 
-# 🎓 SMS Academy — Enterprise School Management System
-### *Smart School Management. Simplified.*
+# 🎓 SMS Academy — CTEVT Semester-System College Management System
+### *CTEVT 6-Semester Diploma & Collegiate ERP. Simplified.*
 
 [![Laravel](https://img.shields.io/badge/Laravel-8.40-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
-[![PHP Version](https://img.shields.io/badge/PHP-8.2%20Strict-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B%20%2F%208.4-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0%20InnoDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
+[![CTEVT Diploma](https://img.shields.io/badge/CTEVT-6_Semester_Diploma-0F4C81?style=for-the-badge)](https://ctevt.org.np)
 [![PWA Ready](https://img.shields.io/badge/PWA-Installable%20%2B%20Offline-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
 [![Nepal Localization](https://img.shields.io/badge/Nepal_Engine-Bikram_Sambat_BS%20%2B%20AD-DC143C?style=for-the-badge)](https://en.wikipedia.org/wiki/Bikram_Sambat)
 [![RBAC Security](https://img.shields.io/badge/RBAC-7%20User%20Roles-0D9488?style=for-the-badge)](https://en.wikipedia.org/wiki/Role-based_access_control)
-[![Build Status](https://img.shields.io/badge/CI%2FCD-Passing-16A34A?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/mohit282-cpu/SMS_Laravel/actions)
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](LICENSE)
-[![Security Policy](https://img.shields.io/badge/Security-Policy%20%26%20CVD-E11D48?style=for-the-badge&logo=shield&logoColor=white)](SECURITY.md)
 
 <br/>
 
-**SMS Academy** is an enterprise-grade, multi-role School Management System engineered for educational institutions, primary/secondary schools, and collegiate academies. Featuring native **dual calendar synchronization (Nepali Bikram Sambat BS & Gregorian AD)**, full **Nepal administrative hierarchy mapping (7 Provinces, 77 Districts, 753 Local Governments)**, **Progressive Web App (PWA)** offline capabilities, **VAPID Web Push notifications**, and an **idempotent financial ledger**.
+**SMS Academy (Semester Edition)** is an enterprise-grade, multi-role **College Management System** engineered specifically for **Nepal CTEVT 3-Year (6-Semester) Diploma & Technical Colleges** (`DCOM`, `DIT`, `DCE`, `DEE`). It manages the complete academic hierarchy—Faculties, Departments, Programs, Semesters, Core & Elective Courses, Internal/Final Assessments, SGPA/CGPA + CTEVT Division calculation, Backlogs/Retake clearance, Semester Billing, Official Academic Transcripts (HTML & PDF), **dual BS/AD calendars**, **Nepal 7-Province / 753-Palika localization**, **Progressive Web App (PWA)** offline readiness, and **VAPID Web Push notifications**.
 
-[📐 System Architecture](#-system-architecture) • [✨ Feature Showcase](#-comprehensive-feature-modules) • [🔄 Workflows & Lifecycles](#-core-workflows--lifecycle-diagrams) • [👥 Role Matrix](#-role-based-access-control-matrix) • [🚀 Quick Start](#-installation--quick-start) • [🛡️ Security](#-security-architecture--hardening) • [📖 Documentation](#-documentation-hub)
+[📐 System Architecture](#-system-architecture) • [✨ Feature Modules](#-comprehensive-feature-modules) • [🔄 Semester Workflows](#-core-workflows--lifecycle-diagrams) • [👥 Role Matrix](#-role-based-access-control-matrix) • [🚀 Quick Start](#-installation--quick-start) • [🛡️ Security](#-security-architecture--hardening) • [📖 Documentation](#-documentation-hub)
 
 ---
 
@@ -27,21 +26,20 @@
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                   SMS ACADEMY ECOSYSTEM                                     │
+│                         CTEVT SEMESTER-SYSTEM COLLEGE ECOSYSTEM                             │
 ├───────────────────────────────┬───────────────────────────────┬─────────────────────────────┤
-│   👨‍🎓 ACADEMIC LIFECYCLE       │   💳 FINANCIAL OPERATIONS     │   🇳🇵 NEPAL LOCALIZATION     │
-│   • Multi-term sessions       │   • Structured fee categories │   • Dual BS/AD Datepicker   │
-│   • Automated student ADM     │   • Idempotent payment engine │   • Bikram Sambat calendar  │
-│   • Class/Section rosters     │   • Row-level lock protection │   • 7 Provinces & 77 Dists  │
-│   • Exam & Continuous Assess. │   • Multi-part partial pay    │   • 753 Palikas & Wards     │
-│   • GPA / CDC letter grading  │   • Dual-dated PDF receipts   │   • NPR currency ledger     │
+│   🎓 PROGRAM & SEMESTER CORE  │   📊 CTEVT EXAM & TRANSCRIPT  │   💳 SEMESTER FEE LEDGER    │
+│   • Faculties & Departments   │   • Theory + Practical split  │   • Program & Sem billing   │
+│   • 6-Sem Diploma (DCOM/DIT/  │   • Internal + Final Board    │   • Batch semester invoices │
+│     DCE/DEE) auto-provisioning│   • SGPA, CGPA & Percentage   │   • Idempotent row-locked   │
+│   • Core & Elective courses   │   • CTEVT Division (Dist/1st) │     MySQL payment engine    │
+│   • Batch/Cohort & Symbol No. │   • Backlogs & Retake tracker │   • Dual-dated BS/AD PDFs   │
 ├───────────────────────────────┼───────────────────────────────┼─────────────────────────────┤
-│   📚 LIBRARY & RESOURCES      │   📱 PWA & NOTIFICATIONS      │   🔐 ENTERPRISE SECURITY    │
-│   • ISBN book cataloguing     │   • Add-to-homescreen PWA     │   • 7-role isolated RBAC    │
-│   • Student/staff loan engine │   • Offline service workers   │   • Anti-SSRF WebPush guard │
-│   • Automatic overdue fines   │   • VAPID Web Push alerts     │   • Private Cache-Control   │
-│   • Class-isolated syllabus   │   • Mobile bottom touch dock  │   • Super Admin audit trail │
-│   • Study material repository │   • 44px WCAG touch targets   │   • Fresh clean installer   │
+│   🇳🇵 NEPAL LOCALIZATION       │   📱 PWA & BRANDING SYNC      │   🔐 ENTERPRISE SECURITY    │
+│   • Dual BS / AD Datepicker   │   • Installable PWA app       │   • 7-role isolated RBAC    │
+│   • 7 Provinces, 77 Districts │   • Site Favicon -> PWA sync  │   • Anti-SSRF WebPush guard │
+│   • 753 Palikas & Wards       │   • VAPID Web Push alerts     │   • Private Cache-Control   │
+│   • Official PDF Transcripts  │   • Offline role page cache   │   • Super Admin audit logs  │
 └───────────────────────────────┴───────────────────────────────┴─────────────────────────────┘
 ```
 
@@ -49,7 +47,7 @@
 
 ## 📐 System Architecture
 
-SMS Academy is architected around a modular MVC layout powered by Laravel 8, strict PHP 8.2 typing, and MySQL 8.0 InnoDB transactions.
+SMS Academy (Semester Edition) is built on **Laravel 8**, **PHP 8.2+ / 8.4**, and **MySQL 8.0 InnoDB** with service-driven academic computation (`SemesterAcademicService`) and automated brand icon synchronization (`BrandIconSyncService`).
 
 ```mermaid
 flowchart TD
@@ -66,19 +64,19 @@ flowchart TD
         B5["👥 Multi-Role Authorization Gates & RBAC"]
     end
 
-    subgraph CORE["⚙️ Core Application Business Engines"]
-        C1["🏫 Academic Lifecycle Engine\n(Admissions, Classes, Sections, Promotions)"]
-        C2["📊 Exams & Assessment Engine\n(Continuous Assessment, GPA, Marksheets)"]
-        C3["💳 Financial Billing & Ledger\n(Invoicing, Receipts, Row-level Locks)"]
-        C4["🇳🇵 Nepal Localization Engine\n(Dual BS/AD Converter, Palika Hierarchy)"]
+    subgraph CORE["⚙️ Core College Semester Engines"]
+        C1["🎓 Program, Department & Semester Engine\n(6-Sem Provisioning, Batches, Electives)"]
+        C2["📊 SemesterAcademicService\n(Internal+Final, SGPA, CGPA, CTEVT Division, Backlogs)"]
+        C3["💳 Financial Billing & Ledger\n(Semester Invoices, Receipts, lockForUpdate)"]
+        C4["🇳🇵 Nepal Localization Engine\n(Dual BS/AD Converter, 753 Palika Cascade)"]
         C5["📚 Library & Circulation Engine\n(Book Loans, Reservations, Overdue Fines)"]
-        C6["🕒 Timetable & Attendance Engine\n(Slot Generator, Daily Student/Staff Logs)"]
-        C7["📢 Notice Board & PWA Push Engine\n(Role-targeted Alerts, VAPID Web Push)"]
+        C6["🕒 Timetable & Attendance Engine\n(Semester Slot Builder, Daily Attendance)"]
+        C7["📢 Notice Board, Branding & VAPID Push\n(BrandIconSyncService, PwaService)"]
     end
 
     subgraph STORAGE["💾 Data & Storage Layer"]
-        D1[("🗄️ MySQL 8.0 / MariaDB\n(ACID InnoDB Transactions)")]
-        D2["📁 Private & Public Storage\n(Protected Document Archives)"]
+        D1[("🗄️ MySQL 8.0 / MariaDB\n(SMS_Lav-Sem InnoDB)")]
+        D2["📁 Private & Public Storage\n(Transcripts, Uploads, Synced PWA Icons)"]
         D3["🔑 VAPID Cryptographic Keyring\n(Web Push Protocol RFC8292)"]
     end
 
@@ -96,30 +94,27 @@ flowchart TD
 
 ## 👥 Role-Based Access Control Matrix
 
-The system enforces strict multi-tenant boundary separation across **7 user roles**:
+The system enforces strict boundary separation across **7 user roles**:
 
 | Feature Module | Super Admin | Admin | Accountant | Librarian | Teacher | Student | Parent |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **System Settings & Clean Installer** | ✅ Full | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **System & Landing Settings** | ✅ Full | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Audit Logs & Security Trail** | ✅ Full | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **User Provisioning & Staff Records** | ✅ Full | ✅ Full | ❌ | ❌ | ❌ | ❌ | ❌ |
-| **Student Admissions & Profiles** | ✅ Full | ✅ Full | 👁️ Read | 👁️ Read | 👁️ Assigned | 👁️ Self | 👁️ Linked Children |
-| **Class, Section & Subject Setup** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Read | ❌ | ❌ |
+| **Programs, Departments & HODs** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Read | ❌ | ❌ |
+| **Semesters, Batches & Electives** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Read | 👁️ Enrolled | ❌ |
+| **Student Registration (Reg/Symbol No.)** | ✅ Full | ✅ Full | 👁️ Read | 👁️ Read | 👁️ Assigned | 👁️ Self | 👁️ Linked Children |
+| **Semester Promotion & Probation (PB)** | ✅ Full | ✅ Full | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Class & Exam Timetables** | ✅ Full | ✅ Full | 👁️ Read | 👁️ Read | 👁️ Assigned | 👁️ Enrolled | 👁️ Linked Children |
-| **Student Daily Attendance** | ✅ Full | ✅ Full | ❌ | ❌ | ✅ Mark/Edit | 👁️ Self | 👁️ Linked Children |
-| **Staff & Teacher Attendance** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Self | ❌ | ❌ |
-| **Exam Setup & Term Scheduling** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Read | 👁️ Read | 👁️ Read |
-| **Marks Entry & Assessment Grading** | ✅ Full | ✅ Full | ❌ | ❌ | ✅ Assigned Subjects | ❌ | ❌ |
-| **Official Marksheet & Tabulation** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Read | 👁️ Self (with PIN) | 👁️ Linked (with PIN) |
-| **Fee Structures & Invoices** | ✅ Full | 👁️ Read | ✅ Full | ❌ | ❌ | 👁️ Self Invoices | 👁️ Linked Children |
+| **Student & Staff Attendance** | ✅ Full | ✅ Full | ❌ | ❌ | ✅ Mark/Edit | 👁️ Self | 👁️ Linked Children |
+| **Board / Internal Exam Setup** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Read | 👁️ Read | 👁️ Read |
+| **Internal + Final Marks Entry** | ✅ Full | ✅ Full | ❌ | ❌ | ✅ Assigned Courses | ❌ | ❌ |
+| **Backlog & Re-exam Clearance Tracker** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Read | 👁️ Self Backlogs | ❌ |
+| **Official Semester Transcript & PDF** | ✅ Full | ✅ Full | ❌ | ❌ | 👁️ Read | 👁️ Self (with PIN) | 👁️ Linked (with PIN) |
+| **Semester Fee Billing & Invoices** | ✅ Full | 👁️ Read | ✅ Full | ❌ | ❌ | 👁️ Self Invoices | 👁️ Linked Children |
 | **Payment Recording & Receipts** | ✅ Full | ❌ | ✅ Full | ❌ | ❌ | 👁️ Download | 👁️ Download |
-| **Library Catalog & Book Inventory**| ✅ Full | 👁️ Read | ❌ | ✅ Full | 👁️ Read | 👁️ Read | ❌ |
-| **Book Loan Issuance & Fine Collection**| ✅ Full | ❌ | ❌ | ✅ Full | ❌ | ❌ | ❌ |
-| **Book Reservations & Requests** | ✅ Full | ❌ | ❌ | ✅ Manage | ✅ Request | ✅ Request | ❌ |
-| **Study Materials & Lecture Notes** | ✅ Full | ✅ Full | ❌ | ❌ | ✅ Upload/Edit | 👁️ Download | 👁️ Download |
-| **Dormitory & Hostel Allocation** | ✅ Full | ✅ Full | ❌ | ❌ | ❌ | 👁️ Assigned Bed | 👁️ Linked Children |
-| **School Calendar & Holidays (BS/AD)**| ✅ Full | ✅ Full | 👁️ Read | 👁️ Read | 👁️ Read | 👁️ Read | 👁️ Read |
-| **Notices & Push Announcements** | ✅ Publish | ✅ Publish | 👁️ Read | 👁️ Read | 👁️ Read | 👁️ Read | 👁️ Read |
+| **Library Catalog, Loans & Fines** | ✅ Full | 👁️ Read | ❌ | ✅ Full | 👁️ Request | 👁️ Request | ❌ |
+| **Study Materials & Syllabus** | ✅ Full | ✅ Full | ❌ | ❌ | ✅ Upload/Edit | 👁️ Download | 👁️ Download |
+| **Notices & VAPID Push Alerts** | ✅ Publish | ✅ Publish | 👁️ Read | 👁️ Read | 👁️ Read | 👁️ Read | 👁️ Read |
 
 *Legend: ✅ Full Access & Mutations • 👁️ Read-Only Scope • ❌ Access Prohibited*
 
@@ -127,51 +122,49 @@ The system enforces strict multi-tenant boundary separation across **7 user role
 
 ## 🔄 Core Workflows & Lifecycle Diagrams
 
-### 1. Student Academic Lifecycle
+### 1. CTEVT Student Semester Lifecycle
 
-From first admission inquiry to class promotion or graduation archive:
+From program admission (`Reg No.`, `Symbol No.`, `Batch Year`) through 6 semesters, backlog clearance, and graduation:
 
 ```mermaid
 flowchart LR
-    A["1. Admission\nRegistration\n(Dual BS/AD DOB)"] --> B["2. Auto ADM_No\nClass & Section\nAllocation"]
-    B --> C["3. Parent Linkage\nSelf-Activation\nToken Generation"]
-    C --> D["4. Daily Operations\nAttendance &\nTimetable"]
-    D --> E["5. Term Exams\nContinuous Assess.\nMarks Recording"]
-    E --> F["6. Tabulation &\nCDC Marksheet\nGeneration"]
-    F --> G{"Result Decision"}
-    G -->|"Passed"| H["7a. Class Promotion\n(Next Academic Session)"]
-    G -->|"Final Year"| I["7b. Alumni / Graduated\nPermanent Archive"]
-    G -->|"Repeat"| J["7c. Class Retain\n(Same Grade)"]
+    A["1. Program Admission\n(Program, Batch Year,\nCTEVT Reg & Symbol No.)"] --> B["2. Semester I Enrollment\n(Core Courses +\nElective Registration)"]
+    B --> C["3. Semester Operations\n(Attendance, Timetable,\nSemester Fee Billing)"]
+    C --> D["4. Assessments\n(Theory/Practical\nInternal + Final Board)"]
+    D --> E["5. SGPA / CGPA &\nCTEVT Division\n+ Transcript PDF"]
+    E --> F{"Semester Result"}
+    F -->|"All Passed"| G["6a. Promote to Next\nSemester (Same Session)"]
+    F -->|"Failed / NG Paper"| H["6b. Auto-Logged Backlog\n(Retake / Re-exam Clearance)"]
+    H -->|"Cleared in Re-exam"| E
+    G -->|"Sem VI Complete"| I["7. Graduated Diploma\nAlumni Archive"]
 
     style A fill:#EBF5FF,stroke:#3B82F6,stroke-width:1px
     style B fill:#EBF5FF,stroke:#3B82F6,stroke-width:1px
-    style C fill:#EBF5FF,stroke:#3B82F6,stroke-width:1px
+    style C fill:#FFF7ED,stroke:#FF5700,stroke-width:1px
     style D fill:#FFF7ED,stroke:#FF5700,stroke-width:1px
     style E fill:#FFF7ED,stroke:#FF5700,stroke-width:1px
-    style F fill:#FFF7ED,stroke:#FF5700,stroke-width:1px
-    style H fill:#F0FDF4,stroke:#16A34A,stroke-width:2px
+    style G fill:#F0FDF4,stroke:#16A34A,stroke-width:2px
+    style H fill:#FEF2F2,stroke:#EF4444,stroke-width:2px
     style I fill:#F5F3FF,stroke:#8B5CF6,stroke-width:2px
-    style J fill:#FEF2F2,stroke:#EF4444,stroke-width:2px
 ```
 
 ---
 
-### 2. Financial Ledger & Idempotent Payment Flow
-
-Prevents duplicate billing, race conditions, and parameter tampering:
+### 2. Semester Fee Billing & Idempotent Payment Flow
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Parent as Student / Parent
-    actor Accountant as School Accountant
+    actor Student as Student / Parent
+    actor Accountant as College Accountant
     participant Controller as PaymentController
     participant DB as MySQL Ledger (InnoDB)
     participant Receipt as PDF Receipt Engine
 
-    Accountant->>Controller: Create Fee Structure & Generate Term Invoices
-    Controller->>DB: Batch Insert Invoices (status: unpaid, balance: total)
-    Parent->>Accountant: Submits Payment (Cash / Bank / Portal)
+    Accountant->>Controller: Configure Program / Semester Tuition Fees
+    Accountant->>Controller: POST /payments/semester-billing (Generate Batch Invoices)
+    Controller->>DB: Batch Insert Semester Invoices (status: unpaid, balance: total)
+    Student->>Accountant: Submits Fee Payment (Cash / Bank / Portal)
     Accountant->>Controller: POST /payments/{id}/pay_now (amount, idempotency_key)
     activate Controller
     Note over Controller,DB: Open DB Transaction with row-level lock (lockForUpdate)
@@ -183,41 +176,14 @@ sequenceDiagram
         Controller->>DB: UPDATE payments SET amt_paid = amt_paid + ?, balance = ?
         Controller->>DB: COMMIT Transaction
         Controller->>Receipt: Generate Dual-Dated Official Receipt (BS & AD, NPR)
-        Receipt-->>Parent: Download / Print Secure Watermarked Receipt
+        Receipt-->>Student: Download / Print Watermarked Receipt
     end
     deactivate Controller
 ```
 
 ---
 
-### 3. Library Circulation & Fine Lifecycle
-
-Full physical lending lifecycle with automated overdue fine calculation:
-
-```mermaid
-flowchart TD
-    A["📖 Book Cataloged\n(ISBN, Copies, Rack Location)"] --> B{"Request Type"}
-    B -->|"Online Reservation"| C["Student/Teacher Submits\nBook Request via Portal"]
-    B -->|"Walk-in Desk"| D["Physical Desk Issue\nby Librarian"]
-    C --> E["Librarian Reviews &\nApproves Request"]
-    E --> D
-    D --> F["Book Issued (Active Loan)\nDue Date Computed in BS & AD"]
-    F --> G{"Returned on Time?"}
-    G -->|"Yes (Within Due Date)"| H["✅ Check-in Book\nInventory Incremented\nStatus: Returned"]
-    G -->|"No (Past Due Date)"| I["⚠️ Flagged Overdue\nReal-time Daily Fine Computed\n(Rs. X / Day)"]
-    I --> J["Fine Collected &\nRecorded in Receipts"]
-    J --> H
-
-    style A fill:#F1F5F9,stroke:#64748B,stroke-width:1px
-    style D fill:#FFF7ED,stroke:#FF5700,stroke-width:1px
-    style F fill:#EFF6FF,stroke:#3B82F6,stroke-width:1px
-    style H fill:#F0FDF4,stroke:#16A34A,stroke-width:2px
-    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:2px
-```
-
----
-
-### 4. Nepal Dual-Calendar & Administrative Cascading Engine
+### 3. Nepal Dual-Calendar & Administrative Cascading Engine
 
 ```mermaid
 flowchart TD
@@ -225,7 +191,7 @@ flowchart TD
         D1["Gregorian (AD)\nISO 8601 YYYY-MM-DD"] <-->|"NepaliDateHelper Engine\n(Bilingual English & Devanagari)"| D2["Bikram Sambat (BS)\nYYYY-MM-DD BS"]
         D2 --> D3["FullCalendar Event Visualizer"]
         D2 --> D4["Nepali Datepicker Component"]
-        D2 --> D5["Academic Term & Exam Schedules"]
+        D2 --> D5["Semester Exam & Academic Schedules"]
     end
 
     subgraph LOCATION["🇳🇵 Nepal Local Government Administrative Cascade"]
@@ -243,165 +209,113 @@ flowchart TD
 
 ## ✨ Comprehensive Feature Modules
 
-### 🏫 1. School Identity & Institutional Settings
-- **Branding & Profile**: Configure official school name, acronym, logo, crest, website, and motto.
-- **Official Credentials**: Multi-line address, contact telephone, official email, and PAN/VAT registration numbers.
-- **Academic Session Locks**: Define current active session (e.g. `2083/84 BS`) and switch historical terms without altering ledger archives.
-- **Clean First-Run Handover**: Built-in interactive installer (`php artisan sms:install`) ensures zero leftover test data on fresh school deployment.
+### 🎓 1. Programs, Departments & 6-Semester Hierarchy
+- **Departments & HODs**: Manage academic departments (`COMP`, `CIVIL`, `ELEC`, `SCI`) with Head of Department assignments.
+- **CTEVT Diploma Programs**: Pre-configured 3-Year / 6-Semester CTEVT Diploma programs (`DCOM`, `DIT`, `DCE`, `DEE`) with automated semester (`Sem I` – `Sem VI`) and section/cohort provisioning.
+- **Course & Elective Catalog**: Course codes, credit hours, lecture/tutorial/practical hours (`L-T-P`), compulsory vs. elective flags, and per-course Internal + Final marking schemes.
+- **Course Enrollments**: Manage student registrations for electives and semester course rosters.
 
-### 🇳🇵 2. Nepal Localization & Administrative System
-- **Constitutional Governance Mapping**: Pre-seeded database covering all 7 Provinces, 77 Districts, and 753 Local Levels (Metropolitan, Sub-Metropolitan, Municipalities, and Rural Municipalities/Gaunpalikas).
-- **Ward & Tole Granularity**: Captures student, parent, and staff residential addresses down to Ward number and localized Tole/Street names.
-- **Bilingual Nomenclature**: Supports simultaneous English and Devanagari script representation for official certificates and documents.
-- **National Currency**: Standardized Nepalese Rupee (`NPR` / `Rs.`) financial calculations.
+### 📊 2. CTEVT Grading, SGPA/CGPA, Division & Transcripts
+- **Internal + Final Evaluation**: Separate entry and pass-threshold checks for Theory Internal, Theory Final, Practical Internal, and Practical Final assessments.
+- **Semester & Cumulative Metrics (`SemesterAcademicService`)**: Automatic computation of **SGPA**, **CGPA**, **Aggregate Percentage**, **Earned Credits**, and official **CTEVT Division** (*Distinction ≥ 80%*, *First Division ≥ 65%*, *Second Division ≥ 50%*, *Pass Division ≥ 40%*).
+- **Backlog & Re-exam Tracker**: Automatically flags failed/`NG` papers into `student_backlogs`, supports supplementary/retake exam scheduling, and clears backlogs into updated CGPA & transcript status.
+- **Official Academic Transcripts**: Viewable and printable HTML & DomPDF official semester-by-semester transcripts (`/marks/transcript/{student_id}`).
 
-### 📅 3. Bikram Sambat (BS) Dual Calendar Engine
-- **Algorithmic BS ↔ AD Conversion**: High-performance, tested algorithmic translation covering historical and future calendar dates.
-- **Interactive Nepali Datepicker**: Intuitive calendar picker for admission dates, birthdays, fee due dates, and exam periods.
-- **Dual-Dated School Calendar**: FullCalendar interactive agenda showing public holidays, Dashain/Tihar school closures, examination windows, and sports meets with dual BS/AD tags.
+### 👨‍🎓 3. Student Lifecycle & Semester Promotion
+- **College Admission Fields**: Captures `University / CTEVT Reg. No.`, `Board Symbol No.`, `Program`, `Current Semester`, and `Batch Year (BS)` alongside standard demographic and Nepal Palika address fields.
+- **Same-Session Semester Promotion**: Supports promoting students across odd/even semesters (`Sem I -> Sem II`, etc.) within the same academic session (`same_session`) as well as Probation (`PB`) status tracking and Graduation archiving.
 
-### 👨‍🎓 4. Student Information & Lifecycle Management
-- **Automated Admission Register**: Configurable admission numbering (`ADM_No`) format, session tagging, and photo uploads.
-- **Demographic & Health Attributes**: Date of birth (BS & AD), blood group, nationality, gender, and emergency guardian details.
-- **Parent Portal Linkage**: Links multiple siblings to one unified parent account.
-- **Bulk Promotion Engine**: End-of-year promotion workflow to roll forward students class-by-class, mark repeaters, or transition final-year students into the Graduated Alumni Archive.
+### 💳 4. Semester Fee Billing & Financial Ledger
+- **Semester Billing Generator (`/payments/semester-billing`)**: Batch-generate tuition, lab, exam, and hostel invoices per Program and Semester.
+- **Idempotent Ledger**: MySQL `lockForUpdate` transactions prevent double billing and support partial payments, discounts, and dual-dated BS/AD PDF receipts.
 
-### 👩‍🏫 5. Faculty & Staff Human Resources
-- **Staff Records**: Comprehensive employee profiles across teaching, administrative, accounting, and library staff.
-- **Teacher Subject Mapping**: Assign subject specialists to specific classes and sections.
-- **Staff Daily Attendance**: Daily check-in/check-out logs, punctuality metrics, and monthly leave summaries.
+### 🏫 5. Institutional Branding, Favicons & PWA Sync
+- **School Logo vs. Site Favicon Separation (`/landing-settings`)**:
+  - **School Logo (`landing_logo`)** updates the institutional crest across the landing page, top navbar, login screen, error pages, and documents without altering favicons.
+  - **Site Favicon (`landing_favicon`)** updates all site favicons (`favicon.ico`, `global_assets/images/favicon.png`, `apple-touch-icon.png`) and automatically regenerates all PWA manifest icons (`72x72` through `512x512` + maskable) via `BrandIconSyncService`.
+- **VAPID Web Push & Offline PWA**: RFC8292 Web Push notifications (`Minishlink\WebPush`), role-scoped offline page caching, and mobile touch dock (`sw.js`).
 
-### 📚 6. Academic Classes, Sections & Subjects
-- **Class Tier System**: Nursery, Primary, Junior, and Senior secondary classifications.
-- **Flexible Section Divisions**: A, B, C section capacity management.
-- **Subject Specialization**: Core mandatory and elective subjects mapped with individual credit weights and pass thresholds.
-- **Study Materials Repository**: Secure teacher upload repository for syllabi, homework assignments, and lecture notes with strict class/section access isolation.
-
-### 🕒 7. Timetable Builder & Dynamic Slot Scheduling
-- **Automated Time-Slot Division**: Define standard class period durations, short breaks, and lunch intervals.
-- **Conflict-Free Scheduling**: Visual weekly timetable grid ensuring no teacher or room is double-booked across sections.
-- **Examination Timetable Generator**: Distinct exam timetable builder displaying paper dates, timing, and hall allocations.
-
-### 📝 8. Student Attendance & Tracking
-- **Rapid Classroom Roll Call**: Clean one-click attendance interface optimized for tablet and mobile screens.
-- **Status Classification**: Present, Absent, Late, or Excused with contextual remarks.
-- **Monthly Attendance Tabulation**: Printable attendance registers and aggregate percentages displayed on student report cards.
-
-### 📊 9. Examination, Grading & Report Cards
-- **Continuous Assessment (CA)**: Configurable multi-tier evaluation (1st CA, Mid-Term CA, 2nd CA, Final Examination).
-- **Grading Systems**: Standard 4.0 GPA scale, Nepal Curriculum Development Centre (CDC) letter grading (A+, A, B+, B, C+, C, D, E), and custom percentage brackets.
-- **Batch Mark Entry**: High-speed spreadsheet-like mark entry interface for teachers.
-- **Official Print-Ready Marksheets**: Beautifully styled, watermarked report cards with principal signature lines, grading keys, and dual BS/AD dates.
-- **Broadsheet Tabulation**: Comprehensive class-wide broadsheet showing all students across all subjects for faculty moderation.
-
-### 💳 10. Fee Management, Billing & Financial Ledger
-- **Fee Structures**: Set up annual, term, tuition, bus, lab, and examination fee categories per class.
-- **Invoice Generation**: Automated batch invoice creation per term or student cohort.
-- **Idempotent Payment Engine**: Robust transaction handling with MySQL `lockForUpdate` guarantees zero double-billing or race hazards.
-- **Partial Payment Tracking**: Transparent running balances, discount waivers, and paid-to-date ledgers.
-- **Dual-Dated PDF Receipts**: Instant thermal or A4 printable receipts with school letterhead, student details, and receipt reference numbers.
-
-### 📖 11. Library Catalog & Circulation Desk
-- **Book Registry**: ISBN, title, author, publisher, genre/category, edition, shelf location, and copy count.
-- **Circulation Lifecycle**: Instant issue, renewal, and check-in workflows for students and teachers.
-- **Online Book Reservations**: Students can search the catalog and request books from their student dashboard.
-- **Automated Overdue Fines**: Calculates overdue days against loan limits and computes overdue fines upon book return.
-
-### 🏢 12. Hostel & Dormitory Management
-- **Hostel Facilities**: Manage boy's and girl's dormitories, wardens, and building wings.
-- **Room & Bed Allocations**: Track room capacities, occupied beds, and assign boarding students.
-
-### 📢 13. Notice Board, Announcements & Events
-- **Targeted Announcements**: Publish school notices targeted to All, Teachers Only, Parents Only, or Students Only.
-- **Event Calendar**: Public and internal holiday calendar with school closure indicators.
-
-### 🔐 14. Security, Scratch-Card PINs & Audit Trail
-- **Marksheet Scratch PINs**: Secure PIN generation and verification system preventing unauthorized marksheet access.
-- **Comprehensive Audit Log**: Tracks critical administrative actions, IP addresses, timestamps, and mutated models.
-- **Secure Authentication**: Bcrypt password hashing, session expiration, and HTTPS-only cookie protection.
-
-### 📱 15. Progressive Web App (PWA) & Web Push
-- **Installable PWA**: Fast standalone app experience on Android, iOS, Windows, and macOS without app store downloads.
-- **VAPID Web Push Protocol**: Real-time push notifications delivered to devices even when the browser is closed.
-- **Mobile Touch Dock**: Ergonomic bottom navigation dock with 44px WCAG-compliant touch targets for smartphones.
-- **Offline Resilient**: Service worker caches core layouts and styles for smooth offline fallback.
+### 🇳🇵 6. Nepal Localization, Library, Hostel, Attendance & Timetable
+- **Dual BS/AD Calendar**: Algorithmic Bikram Sambat conversion across admissions, holidays, notices, receipts, and exam schedules.
+- **Nepal 753-Palika Cascade**: Province → District → Local Government → Ward mapping.
+- **Library, Hostel, Attendance & Timetables**: Complete book circulation & overdue fines, dormitory bed allocation, daily roll call, and conflict-free semester timetables.
 
 ---
 
 ## 💾 Database Schema & Key Entities
 
+Configured cleanly in its dedicated MySQL database (`SMS_Lav-Sem` locally / `smsacademy_lavsem` in production):
+
 ```mermaid
 erDiagram
-    USERS ||--o{ STUDENT_RECORDS : "enrolls"
-    USERS ||--o{ BOOK_LOANS : "borrows"
-    USERS ||--o{ PAYMENT_RECORDS : "pays"
-    USERS ||--o{ NOTICES : "authors"
-    
-    MY_CLASSES ||--o{ SECTIONS : "has"
-    MY_CLASSES ||--o{ SUBJECTS : "teaches"
-    MY_CLASSES ||--o{ STUDENT_RECORDS : "contains"
-    MY_CLASSES ||--o{ PAYMENTS : "bills"
-    
-    SECTIONS ||--o{ STUDENT_RECORDS : "groups"
-    
-    STUDENT_RECORDS ||--o{ MARKS : "receives"
-    STUDENT_RECORDS ||--o{ ATTENDANCES : "logs"
-    
-    EXAMS ||--o{ MARKS : "evaluates"
-    SUBJECTS ||--o{ MARKS : "grades"
-    
-    PAYMENTS ||--o{ PAYMENT_RECORDS : "tracks"
-    BOOKS ||--o{ BOOK_LOANS : "circulates"
+    DEPARTMENTS ||--o{ PROGRAMS : "manages"
+    PROGRAMS ||--o{ MY_CLASSES : "contains_semesters"
+    PROGRAMS ||--o{ STUDENT_RECORDS : "enrolls"
 
-    USERS {
+    MY_CLASSES ||--o{ SECTIONS : "has_batches"
+    MY_CLASSES ||--o{ SUBJECTS : "offers_courses"
+    MY_CLASSES ||--o{ STUDENT_RECORDS : "current_semester"
+    MY_CLASSES ||--o{ PAYMENTS : "semester_bills"
+
+    USERS ||--o{ STUDENT_RECORDS : "profile"
+    STUDENT_RECORDS ||--o{ STUDENT_COURSE_ENROLLMENTS : "registers"
+    SUBJECTS ||--o{ STUDENT_COURSE_ENROLLMENTS : "enrolled_in"
+
+    STUDENT_RECORDS ||--o{ MARKS : "receives"
+    EXAMS ||--o{ MARKS : "evaluates"
+    SUBJECTS ||--o{ MARKS : "assessed_in"
+
+    STUDENT_RECORDS ||--o{ STUDENT_BACKLOGS : "tracks"
+    SUBJECTS ||--o{ STUDENT_BACKLOGS : "retake_for"
+
+    STUDENT_RECORDS ||--o{ EXAM_RECORDS : "sgpa_cgpa"
+    PAYMENTS ||--o{ PAYMENT_RECORDS : "receipts"
+
+    PROGRAMS {
+        bigint id PK
+        string code UK "DCOM|DIT|DCE|DEE"
+        string name
+        bigint department_id FK
+        string degree_level "diploma"
+        tinyint total_semesters "6"
+        decimal total_credits
+    }
+
+    MY_CLASSES {
+        bigint id PK
+        string name "DCOM - Semester I"
+        bigint program_id FK
+        tinyint semester_number "1..6"
+        string semester_code
+    }
+
+    SUBJECTS {
         bigint id PK
         string name
-        string email UK
-        string username UK
-        string user_type "super_admin|admin|teacher|accountant|librarian|student|parent"
-        string password
-        string phone
-        string photo
+        string course_code
+        decimal credit_hour
+        string course_type "core|elective|lab|project"
+        boolean use_internal_final
     }
 
     STUDENT_RECORDS {
         bigint id PK
         bigint user_id FK
+        bigint program_id FK
         bigint my_class_id FK
-        bigint section_id FK
-        bigint my_parent_id FK
-        string adm_no UK
-        string session
-        string dob_bs
-        tinyint age
-        boolean graduated
+        tinyint current_semester
+        string university_reg_no
+        string symbol_no
+        string batch_year
     }
 
-    PAYMENTS {
+    STUDENT_BACKLOGS {
         bigint id PK
-        string title
-        bigint my_class_id FK
-        decimal amount
-        string ref_no UK
-        string session
-    }
-
-    PAYMENT_RECORDS {
-        bigint id PK
-        bigint payment_id FK
         bigint student_id FK
-        decimal amt_paid
-        decimal balance
-        string paid_date_bs
-    }
-
-    BOOKS {
-        bigint id PK
-        string name
-        string author
-        string isbn
-        integer total_copies
-        integer available_copies
+        bigint subject_id FK
+        bigint my_class_id FK
+        string status "pending|registered|cleared"
+        string attempt_session
     }
 ```
 
@@ -410,36 +324,29 @@ erDiagram
 ## 🗂️ Project Structure & Directory Layout
 
 ```
-SMS_Laravel/
+SMS_laravel_sem/
 ├── app/
-│   ├── Console/Commands/        # Artisan CLI commands (sms:install, db:backup, etc.)
-│   ├── Helpers/                 # Core utility helpers (Qs, Pay, NepaliHelper, Mark)
-│   ├── Http/
-│   │   ├── Controllers/         # Role-segregated resource controllers
-│   │   ├── Middleware/          # Security, auth, cache-control, and role gates
-│   │   └── Requests/            # Form validation request classes
-│   ├── Models/                  # Eloquent entities & relationships
-│   └── Repositories/            # Data access repository layer
-├── config/                      # Application, database, PWA, and push config
+│   ├── Console/Commands/        # Artisan CLI (college:seed, sms:install, db:backup, etc.)
+│   ├── Helpers/                 # Qs (getSchoolLogo, getSiteFavicon), Pay, NepaliDateHelper, Mark
+│   ├── Http/Controllers/        # Program, Department, CourseEnrollment, Backlog, Mark, Payment, LandingSettings
+│   ├── Models/                  # Department, Program, StudentCourseEnrollment, StudentBacklog, MyClass, Subject, etc.
+│   ├── Repositories/            # Data access repository layer
+│   └── Services/                # SemesterAcademicService, BrandIconSyncService, PwaService, PushEndpointValidator
+├── config/                      # Application, database, PWA & VAPID push config
 ├── database/
-│   ├── migrations/              # Database schema migrations
-│   └── seeders/                 # Baseline master reference seeders
-├── docs/                        # Complete technical documentation hub
-│   ├── audit/                   # Security, performance, and code audit reports
-│   ├── deployment/              # Fresh installation assessments & guides
-│   └── handover/                # Official school operational handover guides
+│   ├── migrations/              # Includes 2026_12_07_100000_create_college_semester_system_tables.php
+│   └── seeders/                 # CollegeSemesterSeeder, ProductionReferenceSeeder, UsersTableSeeder
+├── docs/                        # Audit, deployment, and handover guides
 ├── public/
-│   ├── assets/
-│   │   ├── css/                 # sms-design-system.css & localized stylesheets
-│   │   ├── js/                  # Interactive clients, datepicker, and PWA logic
-│   │   └── images/              # Logos, watermarks, and PWA icons
+│   ├── assets/                  # CSS (sms-design-system.css), JS (pwa.js), synced PWA icons
+│   ├── landing_assets/          # Landing crest, uploads, favicons
 │   ├── manifest.json            # PWA Web Application Manifest
-│   └── sw.js                    # Service Worker (Offline caching & Push listener)
+│   └── sw.js                    # Service Worker (Offline cache & Web Push handler)
 ├── resources/
-│   ├── lang/                    # English & Nepali (Devanagari) localization files
-│   └── views/                   # Blade templates categorized by role and workflow
-├── routes/                      # Web and API routing declarations
-└── tests/                       # Automated PHPUnit Feature, Unit & Security test suites
+│   ├── lang/                    # English & Nepali (Devanagari) translations
+│   └── views/                   # Programs, Departments, Enrollments, Backlogs, Transcripts, Semester Billing
+├── routes/                      # Web & API routes
+└── tests/                       # CollegeSemesterSystemTest, PwaFeatureTest, SchoolBrandingTest, etc.
 ```
 
 ---
@@ -447,164 +354,117 @@ SMS_Laravel/
 ## 🚀 Installation & Quick Start
 
 ### 📋 Prerequisites
-- **PHP**: `8.2` (Required extensions: `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `bcmath` or `gmp`)
-- **Web Server**: Apache 2.4+ / Nginx 1.20+ with URL rewriting enabled
-- **Database**: MySQL `8.0+` or MariaDB `10.4+` (InnoDB engine)
+- **PHP**: `8.2+` / `8.4` (`pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `gd`, `tokenizer`, `xml`, `ctype`, `json`, `bcmath`)
+- **Web Server**: Apache 2.4+ / Nginx 1.20+ with `mod_rewrite` pointing to `public/`
+- **Database**: MySQL `8.0+` or MariaDB `10.4+` (`InnoDB`, `utf8mb4`)
 - **Composer**: `2.x`
-
----
 
 ### 💻 Step-by-Step Setup
 
-#### 1. Clone the Repository
+#### 1. Install Dependencies & Configure `.env`
 ```bash
-git clone https://github.com/mohit282-cpu/SMS_Laravel.git
-cd SMS_Laravel
-```
-
-#### 2. Install PHP Dependencies
-```bash
-composer install --no-dev --optimize-autoloader
-```
-
-#### 3. Configure Environment File
-```bash
+composer install --optimize-autoloader
 cp .env.example .env
 php artisan key:generate
 ```
 
-Configure your MySQL database parameters in `.env`:
+Configure your dedicated semester database in `.env`:
 ```ini
-APP_NAME="SMS Academy"
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://school.yourdomain.edu.np
+APP_NAME="Apex Polytechnic & Technical Institute"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=sms_laravel_prod
-DB_USERNAME=sms_user
-DB_PASSWORD=your_secure_password
+DB_DATABASE=SMS_Lav-Sem
+DB_USERNAME=root
+DB_PASSWORD=
 ```
 
-#### 4. Run Migrations & Master Reference Data
+#### 2. Create Database, Migrate & Seed CTEVT Diploma Structure
 ```bash
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS \`SMS_Lav-Sem\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 php artisan migrate --force
 php artisan db:seed --class=ProductionReferenceSeeder --force
+php artisan db:seed --class=DormsTableSeeder --force
+php artisan college:seed --full
 ```
 
-#### 5. Generate Web Push VAPID Cryptographic Keys
+To provision the initial Super Admin on a clean production database:
 ```bash
-php artisan webpush:vapid
+INITIAL_ADMIN_NAME="CTEVT Super Admin" \
+INITIAL_ADMIN_USERNAME="admin" \
+INITIAL_ADMIN_EMAIL="admin@yourcollege.edu.np" \
+INITIAL_ADMIN_PASSWORD="YourStrongPassword123!" \
+php artisan db:seed --class=UsersTableSeeder --force
 ```
 
-#### 6. Link Storage & Optimize Caches
+#### 3. Generate Web Push VAPID Keys
+```bash
+php -r "require 'vendor/autoload.php'; echo json_encode(\Minishlink\WebPush\VAPID::createVapidKeys()), PHP_EOL;"
+```
+Add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and `VAPID_SUBJECT` to `.env`.
+
+#### 4. Link Storage & Optimize Caches
 ```bash
 php artisan storage:link
 php artisan config:cache
-php artisan route:cache
 php artisan view:cache
 ```
+*(Note: `routes/web.php` contains a `/sitemap.xml` closure route, so use `config:cache` and `view:cache` rather than `route:cache`.)*
 
-#### 7. Launch Local Development Server
+#### 5. Launch Local Server
 ```bash
 php artisan serve
 ```
-Visit `http://127.0.0.1:8000` in your web browser.
-
----
-
-## 🏫 Fresh Production Handover (`sms:install`)
-
-To deploy SMS Academy for a brand new school with **zero demo records**, a clean database, and an initialized Super Admin, run the automated installation command:
-
-```bash
-php artisan sms:install
-```
-
-### Command Capabilities:
-1. **Verifies Environment**: Validates database connectivity, MySQL InnoDB prerequisites, and disk write permissions.
-2. **Schema & Reference Initialization**: Applies all migrations and seeds only required reference data (Nepal Provinces, Districts, Palikas, Nationalities, Blood Groups).
-3. **No Demo Data**: Zero dummy students, teachers, marks, or payments are created.
-4. **Interactive Super Admin Provisioning**: Securely prompts for official administrator credentials with hidden password entry and immediate password hashing.
-5. **School Identity Configuration**: Configures official school name, address, phone, email, and starting academic session.
-
-```bash
-# Non-interactive automated deployment (e.g., Docker / CI / Cloud-Init):
-php artisan sms:install --force \
-  --admin-name="Principal Administrator" \
-  --admin-username="superadmin" \
-  --admin-email="admin@school.edu.np" \
-  --admin-phone="9800000000" \
-  --admin-password="YourStrongSecurePassword123!" \
-  --school-name="Apex Model Secondary School" \
-  --school-short="AMSS" \
-  --school-address="Birendranagar-4, Surkhet, Karnali Province" \
-  --school-phone="083-520000" \
-  --school-email="info@apexschool.edu.np" \
-  --session="2083/84 BS"
-```
+Visit `http://localhost:8000`.
 
 ---
 
 ## 🛡️ Security Architecture & Hardening
 
-1. **Anti-SSRF Push Validation (`PushEndpointValidator`)**:
-   All incoming Web Push subscription URLs are resolved and verified against DNS rebinding, private IP ranges (RFC 1918), loopback interfaces (`127.0.0.1`), link-local IPs (`169.254.0.0/16`), and cloud instance metadata services before saving.
-2. **Strict Private Response Caching (`NoStorePrivateResponses`)**:
-   All authenticated routes and downloaded artifacts (PDF receipts, exam marks, student records) emit `Cache-Control: private, no-store, no-cache, must-revalidate` headers to prevent sensitive data caching on shared proxy servers.
-3. **Row-Level Transaction Locking**:
-   Fee payments employ MySQL InnoDB row-level locking (`lockForUpdate`) combined with client idempotency tokens, completely eliminating race conditions and accidental double billing.
-4. **Data Isolation by Role**:
-   Teachers only have access to their assigned classes, sections, and subjects. Parents can only inspect their own verified children's records.
-5. **Audited Security Trail**:
-   Administrative user provisioning, password resets, and critical system mutations are logged with timestamps, operator IDs, and client IP addresses.
+1. **Anti-SSRF Push Validation (`PushEndpointValidator`)**: Validates Web Push endpoints against private/loopback/link-local IP ranges and cloud metadata hosts.
+2. **Strict Private Response Caching (`NoStorePrivateResponses`)**: Authenticated routes and PDF downloads emit `Cache-Control: private, no-store, no-cache, must-revalidate`.
+3. **Row-Level Financial Locking**: Payment mutations use InnoDB `lockForUpdate` and idempotency keys to prevent duplicate charges.
+4. **Role-Isolated Access**: Teachers manage only their assigned courses/semesters; students and parents only access their own records and transcripts.
+5. **Audit Trail**: Administrative actions and setting updates are logged with user ID, IP address, and timestamp.
 
 ---
 
 ## 🧪 Testing & Quality Assurance
 
-The application maintains a comprehensive automated testing suite utilizing an isolated disposable test database (`sms_laravel_test`):
+Tests run against the isolated `sms_laravel_test` database configured in `.env`:
 
 ```bash
 # Prepare isolated test database
 mysql -u root -e "CREATE DATABASE IF NOT EXISTS sms_laravel_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
-# Execute complete test suite
-php artisan test
-
-# Run targeted test suites
-vendor/bin/phpunit tests/Feature/FreshInstallationCommandTest.php
-vendor/bin/phpunit tests/Feature/UiShellAndNavigationTest.php
-vendor/bin/phpunit tests/Feature/FirstSchoolOnboardingWorkflowTest.php
-vendor/bin/phpunit tests/Unit/ReleaseArchiveSecurityTest.php
+# Run core Semester, Branding, PWA, and UI test suites
+php artisan test tests/Feature/CollegeSemesterSystemTest.php
+php artisan test tests/Feature/LandingSettingsTest.php
+php artisan test tests/Feature/SchoolBrandingTest.php
+php artisan test tests/Feature/PwaFeatureTest.php
+php artisan test tests/Feature/UiShellAndNavigationTest.php
 ```
 
 ---
 
 ## 📖 Documentation Hub
 
-For in-depth operational and architectural documentation, refer to the [`docs/`](docs/) directory:
-
-- 📋 [**School Handover Checklist**](docs/handover/SCHOOL_HANDOVER_CHECKLIST.md) — Pre-handover sign-off and administrative procedures.
-- 🛠️ [**School Configuration Guide**](docs/handover/SCHOOL_CONFIGURATION_GUIDE.md) — Step-by-step first-run setup of academic terms, classes, and fees.
-- 💾 [**Backup & Disaster Recovery Guide**](docs/handover/BACKUP_AND_RESTORE_GUIDE.md) — MySQL snapshotting, automated backups, and restoration verification.
-- 👮 [**Super Administrator Operations Guide**](docs/handover/SUPER_ADMIN_GUIDE.md) — Role delegations, audit log reviews, and system maintenance.
-- 📱 [**Responsive UI & Touch Target Report**](docs/RESPONSIVE_FIX_REPORT.md) — Mobile viewport audit, WCAG touch target compliance, and scroll guards.
-- 🇳🇵 [**Nepal Administrative & Location System**](docs/NEPAL_LOCATION_SYSTEM.md) — Technical details of the 7-province / 753-palika cascade.
-- 🔒 [**System Security Architecture**](docs/handover/SECURITY_AND_PRIVACY_GUIDE.md) — Threat models, session protection, and data privacy safeguards.
-- 🛡️ [**Vulnerability Disclosure Policy**](SECURITY.md) — Reporting guidelines, SLA response targets, and Coordinated Disclosure.
-
----
-
-## 🛡️ Security Policy & Vulnerability Disclosure
-
-For vulnerability reporting, SLA response times, and Coordinated Disclosure policies, review our official [**SECURITY.md**](SECURITY.md). Security issues must be submitted directly to `security@smsacademy.edu.np`.
+For operational guides and technical reports, see [`docs/`](docs/):
+- 📋 [**School Handover Checklist**](docs/handover/SCHOOL_HANDOVER_CHECKLIST.md)
+- 🛠️ [**School Configuration Guide**](docs/handover/SCHOOL_CONFIGURATION_GUIDE.md)
+- 💾 [**Backup & Disaster Recovery Guide**](docs/handover/BACKUP_AND_RESTORE_GUIDE.md)
+- 👮 [**Super Administrator Operations Guide**](docs/handover/SUPER_ADMIN_GUIDE.md)
+- 🇳🇵 [**Nepal Administrative & Location System**](docs/NEPAL_LOCATION_SYSTEM.md)
+- 🔒 [**System Security Architecture**](docs/handover/SECURITY_AND_PRIVACY_GUIDE.md)
+- 🛡️ [**Vulnerability Disclosure Policy**](SECURITY.md)
 
 ---
 
 ## 📄 License & Attribution
 
-This software is licensed under the [MIT License](LICENSE).  
-Copyright &copy; 2021 **Chinedu Okemiri** &bull; Copyright &copy; 2026 **SMS Academy / Sovryx Tech Pvt. Ltd.** &bull; Engineered for Excellence in Education.
+Licensed under the [MIT License](LICENSE).  
+Copyright &copy; 2021 **Chinedu Okemiri** &bull; Copyright &copy; 2026 **SMS Academy / Sovryx Tech Pvt. Ltd.** &bull; Adapted for CTEVT Semester-System Colleges.
