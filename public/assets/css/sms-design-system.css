@@ -20,8 +20,8 @@
   --color-white: #FFFFFF;
   --color-slate-100: #EAF0F5;
   --color-slate-200: #D8E2EB;
-  --color-slate-400: #8A9BAE;
-  --color-slate-600: #526579;
+  --color-slate-400: #596575;
+  --color-slate-600: #4A5B6E;
   --color-slate-800: #26394F;
 
   /* Functional Semantic Status Colors (never decorative) */
@@ -724,7 +724,7 @@ a:hover {
 }
 
 .sms-breadcrumb a {
-  color: var(--color-steel-500);
+  color: #356A91;
   text-decoration: none;
 }
 
@@ -2232,4 +2232,25 @@ a:hover {
   vertical-align: middle;
   font-variant-numeric: tabular-nums;
   border-color: var(--color-slate-200);
+}
+
+/* WCAG AA Contrast Overrides (Light Surfaces) */
+.text-muted {
+  color: #596575 !important;
+}
+
+.text-secondary {
+  color: #4A5B6E !important;
+}
+
+.btn-outline-success {
+  color: #1E6B3A;
+  border-color: #1E6B3A;
+}
+
+.btn-outline-success:hover,
+.btn-outline-success:focus {
+  color: #FFFFFF;
+  background-color: #1E6B3A;
+  border-color: #1E6B3A;
 }

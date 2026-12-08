@@ -20,7 +20,7 @@
     <div class="d-md-none d-flex align-items-center ml-auto">
         <a href="{{ route('set_locale', app()->getLocale() == 'ne' ? 'en' : 'ne') }}"
            class="sms-nav-pill mr-1"
-           aria-label="{{ __('Switch Language') }}"
+           aria-label="{{ app()->getLocale() == 'ne' ? 'EN' : 'ने' }} ({{ __('Switch Language') }})"
            title="{{ __('Switch Language') }}">
             <span class="font-weight-bold" style="font-size: 0.75rem;">{{ app()->getLocale() == 'ne' ? 'EN' : 'ने' }}</span>
         </a>

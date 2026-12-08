@@ -9,6 +9,7 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A1931">
     <meta id="csrf-token" name="csrf-token" content="{{ csrf_token() }}">
     <meta name="author" content="SMS Academy">
+    <meta name="description" content="@yield('meta_description', (Qs::getSystemName() ?: config('app.name', 'SMS Academy')) . ' — Academic, Student, Attendance, Examination and Billing Management Portal.')">
 
     <title> @yield('page_title') | {{ Qs::getSystemName() ?: config('app.name', 'School Management System Academy') }} </title>
 

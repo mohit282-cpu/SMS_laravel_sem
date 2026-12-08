@@ -104,8 +104,8 @@ class Qs
     {
         return '    <div class="header-elements">
                     <div class="list-icons">
-                        <a class="list-icons-item" data-action="collapse"></a>
-                        <a class="list-icons-item" data-action="remove"></a>
+                        <button type="button" class="list-icons-item border-0 bg-transparent p-0" data-action="collapse" aria-label="Collapse panel"></button>
+                        <button type="button" class="list-icons-item border-0 bg-transparent p-0" data-action="remove" aria-label="Remove panel"></button>
                     </div>
                 </div>';
     }

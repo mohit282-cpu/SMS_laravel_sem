@@ -272,14 +272,14 @@
                         </div>
 
                         <div class="nepali-cal-mobile-selectors-grid">
-                            <button type="button" class="sms-mobile-picker-trigger sms-cal-picker-month" aria-label="Choose BS Month">
+                            <button type="button" class="sms-mobile-picker-trigger sms-cal-picker-month" title="Choose BS Month">
                                 <span class="sms-mobile-picker-text">
                                     <span class="sms-mobile-picker-prefix">महिना</span>
                                     <span class="sms-mobile-picker-value cal-m-val"></span>
                                 </span>
                                 <i class="lucide icon-chevron-down sms-mobile-picker-arrow" aria-hidden="true"></i>
                             </button>
-                            <button type="button" class="sms-mobile-picker-trigger sms-cal-picker-year" aria-label="Choose BS Year">
+                            <button type="button" class="sms-mobile-picker-trigger sms-cal-picker-year" title="Choose BS Year">
                                 <span class="sms-mobile-picker-text">
                                     <span class="sms-mobile-picker-prefix">वर्ष</span>
                                     <span class="sms-mobile-picker-value cal-y-val"></span>
@@ -288,7 +288,7 @@
                             </button>
                         </div>
 
-                        <button type="button" class="sms-mobile-picker-trigger w-100 sms-cal-picker-cat" aria-label="Filter Event Category">
+                        <button type="button" class="sms-mobile-picker-trigger w-100 sms-cal-picker-cat" title="Filter Event Category">
                             <span class="sms-mobile-picker-text">
                                 <span class="sms-mobile-picker-prefix">विधा</span>
                                 <span class="sms-mobile-picker-value cal-c-val">सबै विधा (All Categories)</span>

@@ -135,9 +135,9 @@
         <div class="card shadow-sm mb-4">
             <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between" style="gap: 0.5rem;">
                 <div>
-                    <h5 class="font-weight-bold mb-0 text-dark">
+                    <h2 class="h5 font-weight-bold mb-0 text-dark">
                         <i class="icon-rocket mr-2 text-primary" aria-hidden="true"></i>{{ __('What would you like to do?') }}
-                    </h5>
+                    </h2>
                     <small class="text-muted">{{ __('Jump straight to common daily tasks.') }}</small>
                 </div>
             </div>
@@ -318,9 +318,9 @@
         <div class="card shadow-sm mb-4">
             <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap align-items-center justify-content-between" style="gap: 0.5rem;">
                 <div>
-                    <h5 class="font-weight-bold mb-0 text-dark">
+                    <h2 class="h5 font-weight-bold mb-0 text-dark">
                         <i class="icon-graduation2 mr-2 text-primary" aria-hidden="true"></i>{{ __('College Programs & Semester Overview') }}
-                    </h5>
+                    </h2>
                     <small class="text-muted">
                         {{ __('Programs:') }} <strong class="sms-tabular">{{ $total_programs ?? 0 }}</strong> &bull;
                         {{ __('Departments:') }} <strong class="sms-tabular">{{ $total_departments ?? 0 }}</strong> &bull;
@@ -857,9 +857,9 @@
         <div class="col-lg-8 mb-4">
             <div class="card shadow-sm h-100 mb-0">
                 <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between py-3 border-bottom">
-                    <h5 class="font-weight-bold mb-0 text-dark">
+                    <h2 class="h5 font-weight-bold mb-0 text-dark">
                         <i class="icon-calendar3 mr-2 text-primary" aria-hidden="true"></i>{{ __('School Calendar (Bikram Sambat BS)') }}
-                    </h5>
+                    </h2>
                     <div class="d-flex align-items-center mt-2 mt-sm-0">
                         @if(Qs::userIsSuperAdmin() || Qs::userIsAdmin())
                             <a href="{{ route('events.create') }}" class="btn btn-sm btn-primary mr-2">
@@ -884,9 +884,9 @@
             {{-- Upcoming Events & Holidays Widget --}}
             <div class="card shadow-sm mb-4">
                 <div class="card-header bg-white d-flex align-items-center justify-content-between py-3 border-bottom">
-                    <h6 class="font-weight-bold mb-0 text-dark">
+                    <h2 class="h6 font-weight-bold mb-0 text-dark">
                         <i class="icon-calendar52 mr-2 text-warning" aria-hidden="true"></i>{{ __('Upcoming Events & Holidays') }}
-                    </h6>
+                    </h2>
                     <a href="{{ route('events.index') }}" class="btn btn-sm btn-link text-primary p-0 font-size-xs font-weight-semibold">
                         {{ __('View All') }} <i class="icon-arrow-right5 ml-1" aria-hidden="true"></i>
                     </a>
@@ -901,15 +901,15 @@
                                             <span class="badge {{ $ev->category_badge ?? 'badge-primary' }} mb-1 font-size-xs text-uppercase">
                                                 {{ $ev->category_name ?? 'Event' }}
                                             </span>
-                                            <h6 class="font-weight-semibold text-dark mb-1 font-size-sm">
-                                                <a href="javascript:void(0)" class="text-dark event-preview-link"
+                                            <h3 class="h6 font-weight-semibold text-dark mb-1 font-size-sm">
+                                                <a href="#eventDetailsModal" class="text-dark event-preview-link"
                                                    data-title="{{ $ev->title }}"
                                                    data-type="{{ $ev->category_name }}"
                                                    data-date="{{ $ev->start_date_bs ?: $ev->start_date }}"
                                                    data-desc="{{ $ev->description }}">
                                                     {{ $ev->title }}
                                                 </a>
-                                            </h6>
+                                            </h3>
                                             <span class="text-muted font-size-xs d-block">
                                                 <i class="icon-calendar2 mr-1" aria-hidden="true"></i>{{ $ev->start_date_bs ?: $ev->start_date }}
                                                 @if($ev->start_time)
@@ -936,9 +936,9 @@
             {{-- Recent School Notices Widget --}}
             <div class="card shadow-sm">
                 <div class="card-header bg-white d-flex align-items-center justify-content-between py-3 border-bottom">
-                    <h6 class="font-weight-bold mb-0 text-dark">
+                    <h2 class="h6 font-weight-bold mb-0 text-dark">
                         <i class="icon-newspaper mr-2 text-primary" aria-hidden="true"></i>{{ __('Recent Notices & Circulars') }}
-                    </h6>
+                    </h2>
                     <a href="{{ route('notices.index') }}" class="btn btn-sm btn-link text-primary p-0 font-size-xs font-weight-semibold">
                         {{ __('All Notices') }} <i class="icon-arrow-right5 ml-1" aria-hidden="true"></i>
                     </a>
@@ -953,11 +953,11 @@
                                             <span class="badge badge-light border font-size-xs text-uppercase font-weight-bold mb-1">
                                                 {{ $nt->notice_type ?? 'Notice' }}
                                             </span>
-                                            <h6 class="font-weight-semibold text-dark mb-1 font-size-sm">
+                                            <h3 class="h6 font-weight-semibold text-dark mb-1 font-size-sm">
                                                 <a href="{{ route('notices.show', $nt->id) }}" class="text-dark">
                                                     {{ $nt->title }}
                                                 </a>
-                                            </h6>
+                                            </h3>
                                             <span class="text-muted font-size-xs d-block">
                                                 <i class="icon-calendar2 mr-1" aria-hidden="true"></i>{{ $nt->notice_date_bs ?: $nt->notice_date }}
                                             </span>

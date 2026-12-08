@@ -1,5 +1,6 @@
 @php
     $_currentRoute = Route::currentRouteName() ?? '';
+    $_isDashboard = in_array($_currentRoute, ['home', 'dashboard']);
     $_skipDatatables = in_array($_currentRoute, [
         'home', 'dashboard', 'my_account', 'settings', 'landing_settings.index',
         'programs.index', 'departments.index', 'enrollments.index',
@@ -15,7 +16,11 @@
         || str_starts_with($_currentRoute, 'study_materials.');
 @endphp
 
+{{-- Core JS bundle (moved from head to eliminate render-blocking JS) --}}
+<script src="{{ Qs::versionedAsset('assets/js/core-head.bundle.min.js') }}"></script>
+
 <!-- Theme JS files -->
+@if(!$_isDashboard)
 <script src="{{ asset('global_assets/js/plugins/extensions/jquery_ui/interactions.min.js') }} "></script>
 <script src="{{ asset('global_assets/js/plugins/forms/selects/select2.min.js') }} "></script>
 
@@ -24,6 +29,7 @@
 <script src="{{ asset('global_assets/js/plugins/forms/styling/uniform.min.js') }}"></script>
 <script src="{{ asset('global_assets/js/plugins/forms/inputs/inputmask.js') }}"></script>
 <script src="{{ asset('global_assets/js/plugins/forms/validation/validate.min.js') }}"></script>
+@endif
 <script src="{{ asset('global_assets/js/plugins/extensions/cookie.js') }}"></script>
 
 {{--Notify--}}
@@ -39,10 +45,12 @@
 <script src="{{ asset('global_assets/js/plugins/tables/datatables/extensions/buttons.min.js') }}"></script>
 @endif
 
+@if(!$_isDashboard)
 {{--Date Pickers--}}
 <script src="{{ asset('global_assets/js/plugins/ui/moment/moment.min.js') }}"></script>
 <script src="{{ asset('global_assets/js/plugins/pickers/bootstrap-datepicker.min.js') }}"></script>
 <script src="{{ asset('global_assets/js/plugins/pickers/pickadate/legacy.js') }}"></script>
+@endif
 
 @if($_needsUploader)
 {{--Uploaders--}}
@@ -55,8 +63,10 @@
 @endif
 
 <script src="{{ asset('assets/js/app.js') }}"></script>
+@if(!$_isDashboard)
 <script src="{{ asset('global_assets/js/demo_pages/form_wizard.js') }}"></script>
 <script src="{{ asset('global_assets/js/demo_pages/form_select2.js') }}"></script>
+@endif
 @if(!$_skipDatatables)
 <script src="{{ asset('global_assets/js/demo_pages/datatables_extension_buttons_html5.js') }}"></script>
 @endif
