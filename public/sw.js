@@ -17,7 +17,7 @@
  *    confirms that no active form submissions or transactions are in-flight.
  */
 
-const CACHE_VERSION = 'lav-sms-v1.2.6';
+const CACHE_VERSION = 'lav-sms-v1.2.7';
 const CACHE_PREFIX = 'lav-sms-';
 const PRECACHE_NAME = `${CACHE_PREFIX}precache-${CACHE_VERSION}`;
 const RUNTIME_STATIC_CACHE = `${CACHE_PREFIX}static-${CACHE_VERSION}`;
@@ -107,24 +107,11 @@ function isRoleOfflineAllowedPath(pathname) {
 // Pre-cached core static assets and offline fallback shell
 const PRECACHE_URLS = [
     './offline',
-    './assets/css/bootstrap.min.css',
-    './assets/css/bootstrap_limitless.min.css',
-    './assets/css/layout.min.css',
-    './assets/css/components.min.css',
-    './assets/css/colors.min.css',
-    './assets/css/bootstrap-datepicker.min.css',
-    './assets/css/qs.css',
-    './assets/css/nepali_datepicker.css',
-    './assets/css/nepali_bs_calendar.css',
+    './assets/css/app.bundle.min.css',
     './assets/css/pwa.css',
     './assets/css/sms-design-system.css',
-    './assets/css/lucide-icons.css',
-    './assets/vendor/lucide/font/lucide.css',
     './assets/vendor/lucide/font/lucide.woff2',
-    './global_assets/css/icons/icomoon/styles.css',
-    './global_assets/js/main/jquery.min.js',
-    './global_assets/js/main/bootstrap.bundle.min.js',
-    './global_assets/js/plugins/loaders/blockui.min.js',
+    './assets/js/core-head.bundle.min.js',
     './assets/js/app.js',
     './assets/js/custom.js',
     './assets/js/nepali_datepicker.js',

@@ -489,15 +489,22 @@
     }
   }
 
-  function boot() {
+  function scheduleBoot() {
     initMobileNavbarGlassScroll();
-    bootMobileOnlyFeatures();
+    var runMobileInit = function () {
+      bootMobileOnlyFeatures();
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(runMobileInit, { timeout: 600 });
+    } else {
+      setTimeout(runMobileInit, 120);
+    }
     window.addEventListener('resize', bootMobileOnlyFeatures, { passive: true });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
+    document.addEventListener('DOMContentLoaded', scheduleBoot);
   } else {
-    boot();
+    scheduleBoot();
   }
 })(window, document);

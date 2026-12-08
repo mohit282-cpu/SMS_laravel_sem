@@ -1607,8 +1607,7 @@
         if (isOfflineRoleUser() && navigator.onLine) {
             var prewarmKey = 'lav_sms_prewarm_uid_' + window.PWA_USER_ID;
             var lastWarm = parseInt(sessionStorage.getItem(prewarmKey) || '0', 10);
-            var isLandingDashboard = window.location.pathname === '/dashboard' || window.location.pathname === '/home';
-            if (force === true || isLandingDashboard || !lastWarm || (Date.now() - lastWarm) > 15 * 60 * 1000) {
+            if (force === true || !lastWarm || (Date.now() - lastWarm) > 15 * 60 * 1000) {
                 var triggerWarm = function () {
                     sessionStorage.setItem(prewarmKey, String(Date.now()));
                     postSwMessage({
@@ -1623,11 +1622,18 @@
                         urls: getRolePrewarmUrls()
                     });
                 };
+                var scheduleIdleWarm = function () {
+                    if (typeof window.requestIdleCallback === 'function') {
+                        window.requestIdleCallback(triggerWarm, { timeout: 4000 });
+                    } else {
+                        setTimeout(triggerWarm, 2500);
+                    }
+                };
                 if (navigator.serviceWorker.controller) {
-                    setTimeout(triggerWarm, 400);
+                    setTimeout(scheduleIdleWarm, 1800);
                 } else {
                     navigator.serviceWorker.ready.then(function () {
-                        setTimeout(triggerWarm, 400);
+                        setTimeout(scheduleIdleWarm, 1800);
                     }).catch(function () {});
                 }
             }
