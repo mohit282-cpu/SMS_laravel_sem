@@ -196,7 +196,7 @@ class LandingSettingsController extends Controller
             $iconSync = app(\App\Services\BrandIconSyncService::class);
             $faviconFile = $iconSync->resolveLogoFilesystemPath($validated['landing_favicon'] ?? null);
             if ($faviconFile) {
-                $iconSync->syncFromFile($faviconFile);
+                $iconSync->syncFaviconFromFile($faviconFile);
             }
         }
 

@@ -97,6 +97,7 @@
             <div id="ajax-alert" style="display: none"></div>
 
             @include('partials.password_reset_modal')
+            @include('partials.confirm_modal')
             @yield('content')
         </main>
         @include('partials.footer')

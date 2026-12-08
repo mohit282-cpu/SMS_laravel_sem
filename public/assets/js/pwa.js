@@ -315,29 +315,119 @@
     });
 
     /**
-     * 4. Connectivity Indicators
+     * 4. Connectivity Indicators (Custom Liquid Glass Popup for Desktop & Mobile)
      */
-    function updateOnlineStatus() {
-        var indicator = document.getElementById('pwa-offline-indicator');
-        if (!indicator) {
-            indicator = document.createElement('div');
-            indicator.id = 'pwa-offline-indicator';
-            document.body.appendChild(indicator);
+    var offlineHideTimer = null;
+
+    function ensureOfflinePopup() {
+        var popup = document.getElementById('pwa-offline-indicator');
+        if (!popup) {
+            popup = document.createElement('div');
+            popup.id = 'pwa-offline-indicator';
+            popup.setAttribute('role', 'status');
+            popup.setAttribute('aria-live', 'polite');
+            popup.innerHTML =
+                '<div class="sms-offline-popup-head">' +
+                    '<span class="sms-offline-popup-badge">' +
+                        '<span class="sms-offline-popup-dot" aria-hidden="true"></span>' +
+                        '<span class="sms-offline-popup-title"></span>' +
+                    '</span>' +
+                    '<button type="button" class="sms-offline-popup-close" aria-label="Dismiss">&times;</button>' +
+                '</div>' +
+                '<div class="sms-offline-popup-body"></div>' +
+                '<div class="sms-offline-popup-actions">' +
+                    '<button type="button" class="sms-liquid-btn sms-liquid-btn--primary js-offline-retry">Retry Connection</button>' +
+                    '<button type="button" class="sms-liquid-btn js-offline-dismiss">Dismiss</button>' +
+                '</div>';
+
+            popup.querySelector('.sms-offline-popup-close').addEventListener('click', function () {
+                popup.style.display = 'none';
+            });
+            popup.querySelector('.js-offline-dismiss').addEventListener('click', function () {
+                popup.style.display = 'none';
+            });
+            popup.querySelector('.js-offline-retry').addEventListener('click', function () {
+                var btn = this;
+                btn.disabled = true;
+                btn.textContent = 'Checking...';
+                fetch(window.location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' })
+                    .then(function (res) {
+                        if (res.ok || res.status < 500) {
+                            window.location.reload();
+                            return;
+                        }
+                        throw new Error('Offline');
+                    })
+                    .catch(function () {
+                        btn.disabled = false;
+                        btn.textContent = 'Retry Connection';
+                        var bodyEl = popup.querySelector('.sms-offline-popup-body');
+                        if (bodyEl && !navigator.onLine) {
+                            bodyEl.textContent = (window.PWA_I18N_OFFLINE || 'Offline Mode - Live actions require connection') + ' (Still offline)';
+                        }
+                    });
+            });
+
+            document.body.appendChild(popup);
+        }
+        return popup;
+    }
+
+    function showOfflineAlertPopup(message, mode) {
+        var popup = ensureOfflinePopup();
+        if (offlineHideTimer) {
+            clearTimeout(offlineHideTimer);
+            offlineHideTimer = null;
         }
 
+        var titleEl = popup.querySelector('.sms-offline-popup-title');
+        var bodyEl = popup.querySelector('.sms-offline-popup-body');
+        var retryBtn = popup.querySelector('.js-offline-retry');
+
+        if (mode === 'online') {
+            popup.className = 'online-restored';
+            titleEl.textContent = window.PWA_I18N_ONLINE || 'Connection Restored';
+            bodyEl.textContent = message || 'Your internet connection is back online.';
+            if (retryBtn) retryBtn.style.display = 'none';
+            popup.style.display = 'block';
+            offlineHideTimer = setTimeout(function () {
+                popup.style.display = 'none';
+                popup.className = '';
+            }, 3500);
+            return;
+        }
+
+        if (mode === 'queued') {
+            popup.className = 'is-queued';
+            titleEl.textContent = 'Saved to Offline Queue';
+            bodyEl.textContent = message || 'You are offline. Your submission has been saved and will sync automatically when back online.';
+            if (retryBtn) retryBtn.style.display = 'inline-flex';
+            popup.style.display = 'block';
+            offlineHideTimer = setTimeout(function () {
+                if (navigator.onLine) {
+                    popup.style.display = 'none';
+                }
+            }, 5000);
+            return;
+        }
+
+        popup.className = '';
+        titleEl.textContent = 'Offline Mode';
+        bodyEl.textContent = message || (window.PWA_I18N_OFFLINE || 'Offline Mode - Live actions require connection');
+        if (retryBtn) retryBtn.style.display = 'inline-flex';
+        popup.style.display = 'block';
+    }
+
+    window.showOfflineAlertPopup = showOfflineAlertPopup;
+
+    function updateOnlineStatus() {
+        var popup = document.getElementById('pwa-offline-indicator');
         if (navigator.onLine) {
-            if (indicator.style.display === 'block') {
-                indicator.className = 'online-restored';
-                indicator.textContent = (window.PWA_I18N_ONLINE || 'Connection Restored');
-                setTimeout(function () {
-                    indicator.style.display = 'none';
-                    indicator.className = '';
-                }, 3000);
+            if (popup && popup.style.display === 'block') {
+                showOfflineAlertPopup('Your internet connection has been restored.', 'online');
             }
         } else {
-            indicator.className = '';
-            indicator.textContent = (window.PWA_I18N_OFFLINE || 'Offline Mode - Live actions require connection');
-            indicator.style.display = 'block';
+            showOfflineAlertPopup(window.PWA_I18N_OFFLINE || 'Offline Mode - Live actions require connection', 'offline');
         }
     }
 
@@ -1681,7 +1771,7 @@
             fields: fields,
             queued_at: Date.now()
         });
-        alert('You are offline. Your submission has been saved to the offline queue and will sync automatically when back online.');
+        showOfflineAlertPopup('You are offline. Your submission has been saved to the offline queue and will sync automatically when back online.', 'queued');
     }, true);
 
     if ('serviceWorker' in navigator) {

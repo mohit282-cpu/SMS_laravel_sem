@@ -5,6 +5,44 @@ namespace App\Services;
 class BrandIconSyncService
 {
     /**
+     * Regenerate only browser favicons from an uploaded Site Favicon file, leaving PWA app icons untouched.
+     * Fails gracefully (returns false) when GD is unavailable so settings saves never break.
+     */
+    public function syncFaviconFromFile(string $sourcePath): bool
+    {
+        if (!is_file($sourcePath) || !function_exists('imagecreatefromstring')) {
+            return false;
+        }
+
+        $raw = @file_get_contents($sourcePath);
+        if ($raw === false || $raw === '') {
+            return false;
+        }
+
+        $src = @imagecreatefromstring($raw);
+        if (!$src) {
+            return false;
+        }
+
+        $srcW = imagesx($src);
+        $srcH = imagesy($src);
+        if ($srcW <= 0 || $srcH <= 0) {
+            imagedestroy($src);
+            return false;
+        }
+
+        try {
+            $this->writeResizedPng($src, $srcW, $srcH, 192, 0.02, public_path('landing_assets/icons/icon-192.png'));
+            $this->writeResizedPng($src, $srcW, $srcH, 64, 0.0, public_path('global_assets/images/favicon.png'));
+            $this->writeIco($src, $srcW, $srcH, public_path('favicon.ico'));
+        } finally {
+            imagedestroy($src);
+        }
+
+        return true;
+    }
+
+    /**
      * Regenerate static favicons and PWA icon sets from an uploaded or active school logo file.
      * Fails gracefully (returns false) when GD is unavailable so settings saves never break.
      */

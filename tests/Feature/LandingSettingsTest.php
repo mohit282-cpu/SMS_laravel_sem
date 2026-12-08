@@ -197,7 +197,7 @@ class LandingSettingsTest extends TestCase
         $hiddenHome->assertDontSee('Custom Campus Happenings');
     }
 
-    public function test_landing_favicon_applies_everywhere_and_pwa_while_landing_logo_only_changes_school_logo()
+    public function test_landing_favicon_changes_favicon_only_and_not_pwa_app_icon()
     {
         $admin = $this->getSuperAdmin();
 
@@ -218,10 +218,12 @@ class LandingSettingsTest extends TestCase
         $login->assertStatus(200);
         $login->assertSee('assets/images/brand/sovryx-icon.png', false);
         $login->assertSee('landing_assets/images/logo.png', false);
+        $login->assertSee('assets/images/icons/icon-192x192.png', false);
 
         $dash = $this->actingAs($admin)->get(route('dashboard'));
         $dash->assertStatus(200);
-        $dash->assertSee('window.PWA_ICON_PATH = "' . \App\Helpers\Qs::getSiteFavicon() . '"', false);
+        $dash->assertSee('assets/images/brand/sovryx-icon.png', false);
+        $dash->assertSee('window.PWA_ICON_PATH = "' . \App\Helpers\Qs::versionedAsset('assets/images/icons/icon-192x192.png') . '"', false);
         $dash->assertSee('landing_assets/images/logo.png', false);
     }
 }

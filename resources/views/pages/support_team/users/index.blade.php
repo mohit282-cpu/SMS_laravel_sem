@@ -117,7 +117,7 @@
                                                     <a href="{{ route('users.edit', Qs::hash($u->id)) }}" class="dropdown-item"><i class="icon-pencil"></i> {{ __('Edit') }}</a>
                                                     @if(Qs::userIsSuperAdmin() && !Qs::headSA($u->id) && Auth::id() !== $u->id)
                                                         {{--Reset Password--}}
-                                                        <form method="post" action="{{ route('users.reset_pass', Qs::hash($u->id)) }}" onsubmit="return confirm({{ json_encode(__('Are you sure you want to reset this user password?')) }});" class="m-0">
+                                                        <form method="post" action="{{ route('users.reset_pass', Qs::hash($u->id)) }}" data-confirm="{{ __('Are you sure you want to reset this user password?') }}" data-confirm-title="{{ __('Reset Password') }}" data-confirm-note="{{ __('A new temporary password will be generated and shown after reset. The current password will stop working immediately.') }}" data-confirm-cta="{{ __('Reset Password') }}" data-confirm-icon="icon-lock" data-confirm-tone="warning" class="m-0">
                                                             @csrf
                                                             <button type="submit" class="dropdown-item"><i class="icon-lock"></i> {{ __('Reset Password') }}</button>
                                                         </form>
@@ -175,7 +175,7 @@
                                                         <a href="{{ route('users.edit', Qs::hash($u->id)) }}" class="dropdown-item"><i class="icon-pencil"></i> {{ __('Edit') }}</a>
                                                         @if(Qs::userIsSuperAdmin() && !Qs::headSA($u->id) && Auth::id() !== $u->id)
                                                             {{--Reset Password--}}
-                                                            <form method="post" action="{{ route('users.reset_pass', Qs::hash($u->id)) }}" onsubmit="return confirm({{ json_encode(__('Are you sure you want to reset this user password?')) }});" class="m-0">
+                                                            <form method="post" action="{{ route('users.reset_pass', Qs::hash($u->id)) }}" data-confirm="{{ __('Are you sure you want to reset this user password?') }}" data-confirm-title="{{ __('Reset Password') }}" data-confirm-note="{{ __('A new temporary password will be generated and shown after reset. The current password will stop working immediately.') }}" data-confirm-cta="{{ __('Reset Password') }}" data-confirm-icon="icon-lock" data-confirm-tone="warning" class="m-0">
                                                                 @csrf
                                                                 <button type="submit" class="dropdown-item"><i class="icon-lock"></i> {{ __('Reset Password') }}</button>
                                                             </form>

@@ -124,30 +124,167 @@
         });
     }
 
+    window.smsConfirm = function (opts) {
+        opts = opts || {};
+        var modal = document.getElementById('sms-confirm-modal');
+        if (!modal || typeof jQuery === 'undefined' || typeof jQuery(modal).modal !== 'function') {
+            return Promise.resolve(window.confirm(opts.message || 'Are you sure?'));
+        }
+
+        return new Promise(function (resolve) {
+            var settled = false;
+            var $modal = jQuery(modal);
+            var titleEl = document.getElementById('sms-confirm-title');
+            var msgEl = document.getElementById('sms-confirm-message');
+            var noteWrap = document.getElementById('sms-confirm-note');
+            var noteText = document.getElementById('sms-confirm-note-text');
+            var iconEl = document.getElementById('sms-confirm-icon');
+            var okBtn = document.getElementById('sms-confirm-ok-btn');
+            var okText = document.getElementById('sms-confirm-ok-text');
+            var okIcon = document.getElementById('sms-confirm-ok-icon');
+
+            if (titleEl) titleEl.textContent = opts.title || 'Confirm Action';
+            if (msgEl) msgEl.textContent = opts.message || 'Are you sure you want to continue?';
+
+            if (noteWrap && noteText) {
+                if (opts.note) {
+                    noteText.textContent = opts.note;
+                    noteWrap.style.display = 'block';
+                } else {
+                    noteWrap.style.display = 'none';
+                }
+            }
+
+            if (iconEl) iconEl.className = opts.icon || 'icon-lock';
+            if (okText) okText.textContent = opts.confirmText || 'Confirm';
+            if (okIcon) okIcon.className = opts.confirmIcon || 'icon-checkmark4';
+
+            if (okBtn) {
+                okBtn.className = 'sms-liquid-btn ';
+                if (opts.tone === 'danger') {
+                    okBtn.className += 'sms-liquid-btn--danger';
+                } else if (opts.tone === 'warning') {
+                    okBtn.className += 'sms-liquid-btn--warning';
+                } else {
+                    okBtn.className += 'sms-liquid-btn--primary';
+                }
+            }
+
+            function finish(result) {
+                if (settled) return;
+                settled = true;
+                $modal.off('hidden.bs.modal.smsConfirm');
+                if (okBtn) okBtn.onclick = null;
+                resolve(result);
+            }
+
+            if (okBtn) {
+                okBtn.onclick = function () {
+                    $modal.modal('hide');
+                    finish(true);
+                };
+            }
+
+            $modal.off('hidden.bs.modal.smsConfirm').on('hidden.bs.modal.smsConfirm', function () {
+                finish(false);
+            });
+
+            $modal.modal({ backdrop: 'static', keyboard: true, show: true });
+        });
+    };
+
+    (function initCustomConfirmForms() {
+        function upgradeLegacyInlineConfirm(form) {
+            if (!form || form.dataset.confirm) return;
+            var raw = form.getAttribute('onsubmit');
+            if (!raw || raw.indexOf('confirm(') === -1) return;
+            var match = raw.match(/confirm\s*\(\s*(['"`])([\s\S]*?)\1\s*\)/);
+            if (match && match[2]) {
+                form.dataset.confirm = match[2].replace(/\\(['"])/g, '$1');
+                if (/delete|remove|reverse|unlink|permanently/i.test(form.dataset.confirm)) {
+                    form.dataset.confirmTone = 'danger';
+                    form.dataset.confirmIcon = 'icon-trash';
+                    form.dataset.confirmTitle = 'Confirm Removal';
+                    form.dataset.confirmCta = 'Yes, Continue';
+                } else if (/reset|password/i.test(form.dataset.confirm)) {
+                    form.dataset.confirmTone = 'warning';
+                    form.dataset.confirmIcon = 'icon-lock';
+                    form.dataset.confirmTitle = 'Reset Password';
+                    form.dataset.confirmCta = 'Reset Password';
+                }
+                form.removeAttribute('onsubmit');
+            }
+        }
+
+        function scanAndUpgradeForms() {
+            document.querySelectorAll('form[onsubmit*="confirm("]').forEach(upgradeLegacyInlineConfirm);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', scanAndUpgradeForms);
+        } else {
+            scanAndUpgradeForms();
+        }
+
+        document.addEventListener('submit', function (e) {
+            var form = e.target;
+            if (!form || form.tagName !== 'FORM') return;
+            upgradeLegacyInlineConfirm(form);
+
+            if (!form.dataset.confirm || form.dataset.confirmBypass === '1') {
+                return;
+            }
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            window.smsConfirm({
+                title: form.dataset.confirmTitle || 'Confirm Action',
+                message: form.dataset.confirm,
+                note: form.dataset.confirmNote || '',
+                icon: form.dataset.confirmIcon || 'icon-lock',
+                confirmText: form.dataset.confirmCta || 'Confirm',
+                confirmIcon: form.dataset.confirmOkIcon || 'icon-checkmark4',
+                tone: form.dataset.confirmTone || 'primary'
+            }).then(function (confirmed) {
+                if (confirmed) {
+                    form.dataset.confirmBypass = '1';
+                    form.submit();
+                }
+            });
+        }, true);
+    })();
+
     function confirmDelete(id) {
-        swal({
-            title: "Are you sure?",
-            text: "Once deleted, you will not be able to recover this item!",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true
-        }).then(function(willDelete){
+        window.smsConfirm({
+            title: 'Confirm Deletion',
+            message: 'Are you sure you want to delete this item?',
+            note: 'Once deleted, this record cannot be recovered.',
+            icon: 'icon-trash',
+            confirmText: 'Delete',
+            confirmIcon: 'icon-trash',
+            tone: 'danger'
+        }).then(function (willDelete) {
             if (willDelete) {
-             $('form#item-delete-'+id).submit();
+                var form = document.querySelector('form#item-delete-' + id);
+                if (form) form.submit();
             }
         });
     }
 
     function confirmReset(id) {
-        swal({
-            title: "Are you sure?",
-            text: "This will reset this item to default state",
-            icon: "warning",
-            buttons: true,
-            dangerMode: true
-        }).then(function(willDelete){
-            if (willDelete) {
-             $('form#item-reset-'+id).submit();
+        window.smsConfirm({
+            title: 'Reset Item',
+            message: 'Are you sure you want to reset this item to default state?',
+            note: 'Any custom changes on this entry will be restored to default.',
+            icon: 'icon-lock',
+            confirmText: 'Reset',
+            confirmIcon: 'icon-checkmark4',
+            tone: 'warning'
+        }).then(function (willReset) {
+            if (willReset) {
+                var form = document.querySelector('form#item-reset-' + id);
+                if (form) form.submit();
             }
         });
     }

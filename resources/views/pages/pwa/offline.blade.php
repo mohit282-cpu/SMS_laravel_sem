@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="theme-color" content="#1e2b37">
+    <meta name="theme-color" content="#0A1931">
     <title>{{ __('Offline Mode') }} | {{ Qs::getSystemName() ?: config('app.name', 'School Management System Academy') }}</title>
 
     <link rel="icon" type="image/png" href="{{ Qs::getSiteFavicon() }}">
@@ -12,104 +12,104 @@
     <link rel="icon" type="image/png" sizes="192x192" href="{{ Qs::versionedAsset('assets/images/icons/icon-192x192.png') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ Qs::versionedAsset('global_assets/images/favicon.png') }}">
     <link rel="shortcut icon" href="{{ Qs::getSiteFavicon() }}">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/pwa.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/pwa.css') }}?v={{ @filemtime(public_path('assets/css/pwa.css')) }}" rel="stylesheet">
 
     <style>
         body {
-            background: linear-gradient(135deg, #1e2b37 0%, #2c3e50 100%);
-            min-height: 100vh;
+            background: radial-gradient(circle at top right, rgba(74, 127, 167, 0.28), transparent 55%),
+                        linear-gradient(145deg, rgba(10, 25, 49, 0.94) 0%, rgba(26, 61, 99, 0.92) 100%);
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Roboto', 'Noto Sans Devanagari', sans-serif;
+            font-family: 'IBM Plex Sans', 'Noto Sans Devanagari', sans-serif;
             margin: 0;
-            padding: 20px;
-            color: #333;
+            padding: 16px;
+            color: #F6FAFD;
         }
         .offline-card {
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-            max-width: 580px;
+            background: linear-gradient(155deg, rgba(10, 25, 49, 0.9), rgba(26, 61, 99, 0.84));
+            border: 1px solid rgba(179, 207, 229, 0.34);
+            border-radius: 20px;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.24),
+                0 24px 60px rgba(4, 12, 26, 0.52);
+            -webkit-backdrop-filter: saturate(185%) blur(20px);
+            backdrop-filter: saturate(185%) blur(20px);
+            max-width: 440px;
             width: 100%;
-            padding: 40px 32px;
+            padding: 28px 24px;
             text-align: center;
-            animation: fadeIn 0.4s ease-in-out;
+            animation: fadeIn 0.28s ease-out;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
         .icon-wrapper {
-            width: 88px;
-            height: 88px;
-            margin: 0 auto 24px;
-            background: #fff3e0;
-            border-radius: 50%;
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 16px;
+            background: rgba(74, 127, 167, 0.22);
+            border: 1px solid rgba(179, 207, 229, 0.36);
+            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #e65100;
-            font-size: 42px;
+            color: #F6FAFD;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
         .offline-badge {
-            display: inline-block;
-            background: #ffebee;
-            color: #c62828;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.38);
+            color: #FDE68A;
             font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 12px;
-            font-size: 13px;
-            margin-bottom: 16px;
-            letter-spacing: 0.5px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+        .offline-card h2 {
+            color: #ffffff;
+            font-size: 1.3rem;
+        }
+        .offline-card .text-muted {
+            color: #B3CFE5 !important;
+            font-size: 0.9rem;
         }
         .feature-box {
-            background: #f8f9fa;
-            border-left: 4px solid #1e88e5;
-            padding: 16px;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(179, 207, 229, 0.2);
+            border-left: 3px solid #4A7FA7;
+            padding: 13px 14px;
+            border-radius: 12px;
             text-align: left;
-            margin: 24px 0;
-            font-size: 14px;
+            margin: 18px 0;
+            font-size: 13px;
+            color: #D7E6F5;
+        }
+        .feature-box strong {
+            color: #ffffff;
         }
         .feature-box ul {
-            margin: 8px 0 0;
-            padding-left: 20px;
+            margin: 6px 0 0;
+            padding-left: 18px;
         }
         .feature-box li {
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
-        .btn-retry {
-            background: #1e88e5;
-            color: #fff;
-            font-weight: 600;
-            padding: 12px 28px;
-            border-radius: 8px;
-            border: none;
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-        .btn-retry:hover {
-            background: #1565c0;
-            color: #fff;
-            transform: translateY(-1px);
-        }
-        .btn-outline-back {
-            border: 1px solid #ced4da;
-            color: #495057;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            margin-left: 10px;
-            text-decoration: none;
-            display: inline-block;
-        }
-        .btn-outline-back:hover {
-            background: #e9ecef;
-            color: #212529;
-            text-decoration: none;
+        .offline-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
     </style>
 </head>
@@ -149,16 +149,16 @@
             </div>
         </div>
 
-        <div class="mt-4">
-            <button class="btn btn-retry" onclick="checkAndReload()">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: sub; margin-right: 6px;">
+        <div class="offline-actions mt-4">
+            <button type="button" class="sms-liquid-btn sms-liquid-btn--primary" onclick="checkAndReload()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="1 4 1 10 7 10"></polyline>
                     <polyline points="23 20 23 14 17 14"></polyline>
                     <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
                 </svg>
                 {{ __('Retry Connection / पुनः प्रयास') }}
             </button>
-            <a href="{{ url('/') }}" class="btn-outline-back">
+            <a href="{{ url('/') }}" class="sms-liquid-btn">
                 {{ __('Go to Home / गृहपृष्ठ') }}
             </a>
         </div>
