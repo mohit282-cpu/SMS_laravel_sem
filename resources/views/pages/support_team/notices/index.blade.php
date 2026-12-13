@@ -22,7 +22,7 @@
 
                 <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-md-0">
                     @if(Qs::userIsTeamSA())
-                        <button type="button" class="btn text-white btn-sm font-weight-semibold shadow-sm ml-md-2" onclick="$('#tab-new-notice-link').tab('show');" style="background: #1A3D63; border-color: #1A3D63; border-radius: 8px;">
+                        <button type="button" class="btn text-white btn-sm font-weight-semibold shadow-sm ml-md-2" onclick="$('#tab-new-notice-link').tab('show'); document.getElementById('noticeboard-card').scrollIntoView({behavior: 'smooth'});" style="background: #1A3D63; border-color: #1A3D63; border-radius: 8px;">
                             <i class="icon-plus2 mr-1"></i>{{ __('Create Notice') }}
                         </button>
                     @endif
@@ -103,7 +103,7 @@
     </div>
 
     {{-- Main Noticeboard Card --}}
-    <div class="card shadow-sm border-0" style="border-radius: 14px;">
+    <div class="card shadow-sm border-0" id="noticeboard-card" style="border-radius: 14px; scroll-margin-top: 90px;">
         <div class="card-header d-flex align-items-center justify-content-between bg-white border-bottom py-3">
             <h5 class="card-title font-weight-bold mb-0 text-dark" style="font-size: 1.05rem;">
                 <i class="icon-newspaper mr-2" style="color: #1A3D63;"></i>{{ __('Announcements & Circulars') }}

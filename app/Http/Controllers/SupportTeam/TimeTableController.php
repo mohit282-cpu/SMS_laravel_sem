@@ -167,6 +167,7 @@ class TimeTableController extends Controller
         $d['ts_existing'] = $this->tt->getExistingTS($ttr_id);
         $d['subjects'] = $this->my_class->getSubject(['my_class_id' => $ttr->my_class_id])->get();
         $d['my_class'] = $this->my_class->find($ttr->my_class_id);
+        $d['sections'] = \App\Models\Section::where('my_class_id', $ttr->my_class_id)->orderBy('name')->get();
 
         if($ttr->exam_id){
             $d['exam_id'] = $ttr->exam_id;
@@ -174,13 +175,15 @@ class TimeTableController extends Controller
         }
 
         $d['tts'] = $this->tt->getTimeTable(['ttr_id' => $ttr_id]);
+        if ($ttr->isClzRoutine()) {
+            $d['clz_grid'] = $this->buildClzGrid($ttr, $d['time_slots'], $d['tts'], $d['sections']);
+        }
 
         return view('pages.support_team.timetables.manage', $d);
     }
 
     public function store(TTRequest $req)
     {
-        $data = $req->all();
         $ttr = $this->tt->findRecord($req->ttr_id);
         if (!$ttr) {
             return response()->json(['msg' => __('Record not found.'), 'ok' => false], 404);
@@ -190,14 +193,9 @@ class TimeTableController extends Controller
             return response()->json(['msg' => __('Only assigned class teachers can manage class timetable.'), 'ok' => false], 403);
         }
 
-        $tms = $this->tt->findTimeSlot($req->ts_id);
-        if (!$tms) {
-            return response()->json(['msg' => __('Time slot not found.'), 'ok' => false], 404);
-        }
-
-        $subject = \App\Models\Subject::find($req->subject_id);
-        if (!$subject || (int) $subject->my_class_id !== (int) $ttr->my_class_id) {
-            return response()->json(['msg' => __('Selected subject does not belong to this class.'), 'ok' => false], 422);
+        $prepared = $this->prepareTimeTableEntry($req, $ttr);
+        if (!$prepared['ok']) {
+            return response()->json(['msg' => $prepared['msg'], 'ok' => false], $prepared['status']);
         }
 
         $day_col = $req->exam_date ? 'exam_date' : 'day';
@@ -210,64 +208,31 @@ class TimeTableController extends Controller
             return response()->json(['msg' => __('Please select at least one day or exam date.'), 'ok' => false], 422);
         }
 
-        $slotStart = strtotime('1970-01-01 ' . $tms->time_from);
-        $slotEnd = strtotime('1970-01-01 ' . $tms->time_to);
         $created = 0;
         $conflicts = [];
         $hasClassConflict = false;
 
         foreach ($targets as $d_date) {
-            // Conflict check 1: Class already has a subject scheduled in this slot
-            $classConflict = \App\Models\TimeTable::where('ttr_id', $req->ttr_id)
-                ->where('ts_id', $req->ts_id)
-                ->where($day_col, $d_date)
-                ->exists();
-            if ($classConflict) {
-                $hasClassConflict = true;
-                $conflicts[] = $d_date . ' (' . __('slot already filled') . ')';
-                continue;
-            }
+            $conflict = $this->findEntryConflict(
+                $ttr,
+                $day_col,
+                $d_date,
+                $prepared['slotStart'],
+                $prepared['slotEnd'],
+                $prepared['sectionId'],
+                $prepared['subject']
+            );
 
-            // Conflict check 2: Teacher scheduling conflict across all classes in same academic year
-            $teacherConflictMsg = null;
-            if ($subject->teacher_id) {
-                $teacherId = $subject->teacher_id;
-                $teacherEntries = \App\Models\TimeTable::with('time_slot')
-                    ->where($day_col, $d_date)
-                    ->whereHas('tt_record', function ($q) use ($ttr) {
-                        $q->where('year', $ttr->year);
-                    })
-                    ->whereHas('subject', function($q) use ($teacherId) {
-                        $q->where('teacher_id', $teacherId);
-                    })
-                    ->get();
-
-                foreach ($teacherEntries as $entry) {
-                    if ((int) $entry->ts_id === (int) $req->ts_id) {
-                        $teacherConflictMsg = $d_date . ' (' . __('teacher busy') . ')';
-                        break;
-                    }
-                    if ($entry->time_slot && $slotStart !== false && $slotEnd !== false) {
-                        $eStart = strtotime('1970-01-01 ' . $entry->time_slot->time_from);
-                        $eEnd = strtotime('1970-01-01 ' . $entry->time_slot->time_to);
-                        if ($eStart !== false && $eEnd !== false && $eStart < $slotEnd && $eEnd > $slotStart) {
-                            $teacherConflictMsg = $d_date . ' (' . __('teacher busy') . ')';
-                            break;
-                        }
-                    }
+            if ($conflict) {
+                if ($conflict['type'] === 'class') {
+                    $hasClassConflict = true;
                 }
-            }
-
-            if ($teacherConflictMsg) {
-                $conflicts[] = $teacherConflictMsg;
+                $conflicts[] = $d_date . ' (' . $conflict['reason'] . ')';
                 continue;
             }
 
-            $entryData = $data;
-            unset($entryData['days']);
+            $entryData = $prepared['data'];
             $entryData[$day_col] = $d_date;
-            $entryData['timestamp_from'] = (string) ($slotStart ?: time());
-            $entryData['timestamp_to'] = (string) ($slotEnd ?: time());
 
             $this->tt->create($entryData);
             $created++;
@@ -289,7 +254,6 @@ class TimeTableController extends Controller
 
     public function update(TTRequest $req, $tt_id)
     {
-        $data = $req->all();
         $ttr = $this->tt->findRecord($req->ttr_id);
         if (!$ttr) {
             return back()->with('flash_danger', __('Record not found.'));
@@ -299,63 +263,36 @@ class TimeTableController extends Controller
             return back()->with('flash_danger', __('Only assigned class teachers can manage class timetable.'));
         }
 
-        $tms = $this->tt->findTimeSlot($req->ts_id);
-        if (!$tms) {
-            return back()->with('flash_danger', __('Time slot not found.'));
+        $prepared = $this->prepareTimeTableEntry($req, $ttr);
+        if (!$prepared['ok']) {
+            return back()->with('flash_danger', $prepared['msg']);
         }
+
         $d_date = $req->exam_date ?? $req->day;
         $day_col = $req->exam_date ? 'exam_date' : 'day';
 
-        $subject = \App\Models\Subject::find($req->subject_id);
-        if (!$subject || (int) $subject->my_class_id !== (int) $ttr->my_class_id) {
-            return back()->with('flash_danger', __('Selected subject does not belong to this class.'));
+        $conflict = $this->findEntryConflict(
+            $ttr,
+            $day_col,
+            $d_date,
+            $prepared['slotStart'],
+            $prepared['slotEnd'],
+            $prepared['sectionId'],
+            $prepared['subject'],
+            (int) $tt_id
+        );
+
+        if ($conflict) {
+            $msg = $conflict['type'] === 'teacher'
+                ? __('Teacher scheduling conflict: The assigned teacher is already scheduled in another class during this time period.')
+                : __('This class already has a subject scheduled for this time slot.');
+            return back()->with('flash_danger', $msg);
         }
 
-        // Conflict check 1: Class conflict
-        $classConflict = \App\Models\TimeTable::where('ttr_id', $req->ttr_id)
-            ->where('ts_id', $req->ts_id)
-            ->where($day_col, $d_date)
-            ->where('id', '!=', $tt_id)
-            ->exists();
-        if ($classConflict) {
-            return back()->with('flash_danger', __('This class already has a subject scheduled for this time slot.'));
-        }
+        $entryData = $prepared['data'];
+        $entryData[$day_col] = $d_date;
 
-        // Conflict check 2: Teacher conflict across all classes in same academic year
-        if ($subject->teacher_id) {
-            $teacherId = $subject->teacher_id;
-            $slotStart = strtotime('1970-01-01 ' . $tms->time_from);
-            $slotEnd = strtotime('1970-01-01 ' . $tms->time_to);
-
-            $teacherEntries = \App\Models\TimeTable::with('time_slot')
-                ->where($day_col, $d_date)
-                ->where('id', '!=', $tt_id)
-                ->whereHas('tt_record', function ($q) use ($ttr) {
-                    $q->where('year', $ttr->year);
-                })
-                ->whereHas('subject', function($q) use ($teacherId) {
-                    $q->where('teacher_id', $teacherId);
-                })
-                ->get();
-
-            foreach ($teacherEntries as $entry) {
-                if ((int) $entry->ts_id === (int) $req->ts_id) {
-                    return back()->with('flash_danger', __('Teacher scheduling conflict: The assigned teacher is already scheduled in another class during this time period.'));
-                }
-                if ($entry->time_slot && $slotStart !== false && $slotEnd !== false) {
-                    $eStart = strtotime('1970-01-01 ' . $entry->time_slot->time_from);
-                    $eEnd = strtotime('1970-01-01 ' . $entry->time_slot->time_to);
-                    if ($eStart !== false && $eEnd !== false && $eStart < $slotEnd && $eEnd > $slotStart) {
-                        return back()->with('flash_danger', __('Teacher scheduling conflict: The assigned teacher is already scheduled in another class during this time period.'));
-                    }
-                }
-            }
-        }
-
-        $data['timestamp_from'] = (string) (strtotime('1970-01-01 ' . $tms->time_from) ?: time());
-        $data['timestamp_to'] = (string) (strtotime('1970-01-01 ' . $tms->time_to) ?: time());
-
-        $this->tt->update($tt_id, $data);
+        $this->tt->update($tt_id, $entryData);
 
         return back()->with('flash_success', __('msg.update_ok'));
     }
@@ -528,34 +465,7 @@ class TimeTableController extends Controller
     public function show_record($ttr_id)
     {
         $ttr = $this->authorizeViewRecord($ttr_id);
-
-        $d_time = [];
-        $d['ttr'] = $ttr;
-        $d['ttr_id'] = $ttr->id;
-        $d['my_class'] = $this->my_class->find($ttr->my_class_id);
-
-        $d['time_slots'] = $tms = $this->tt->getTimeSlotByTTR($ttr->id);
-        $d['tts'] = $tts = $this->tt->getTimeTable(['ttr_id' => $ttr->id]);
-
-        if($ttr->exam_id){
-            $d['exam_id'] = $ttr->exam_id;
-            $d['exam'] = $this->exam->find($ttr->exam_id);
-            $d['days'] = $days = $tts->unique('exam_date')->pluck('exam_date');
-            $d_date = 'exam_date';
-        }
-
-        else{
-            $d['days'] = $days = $tts->unique('day')->pluck('day');
-            $d_date = 'day';
-        }
-
-        foreach ($days as $day) {
-            foreach ($tms as $tm) {
-                $d_time[] = ['day' => $day, 'time' => $tm->full, 'subject' => $tts->where('ts_id', $tm->id)->where($d_date, $day)->first()->subject->name ?? NULL ];
-            }
-        }
-
-        $d['d_time'] = collect($d_time);
+        $d = $this->prepareShowPrintData($ttr);
 
         return view('pages.support_team.timetables.show', $d);
     }
@@ -563,34 +473,7 @@ class TimeTableController extends Controller
     public function print_record($ttr_id)
     {
         $ttr = $this->authorizeViewRecord($ttr_id);
-
-        $d_time = [];
-        $d['ttr'] = $ttr;
-        $d['ttr_id'] = $ttr->id;
-        $d['my_class'] = $this->my_class->find($ttr->my_class_id);
-
-        $d['time_slots'] = $tms = $this->tt->getTimeSlotByTTR($ttr->id);
-        $d['tts'] = $tts = $this->tt->getTimeTable(['ttr_id' => $ttr->id]);
-
-        if($ttr->exam_id){
-            $d['exam_id'] = $ttr->exam_id;
-            $d['exam'] = $this->exam->find($ttr->exam_id);
-            $d['days'] = $days = $tts->unique('exam_date')->pluck('exam_date');
-            $d_date = 'exam_date';
-        }
-
-        else{
-            $d['days'] = $days = $tts->unique('day')->pluck('day');
-            $d_date = 'day';
-        }
-
-        foreach ($days as $day) {
-            foreach ($tms as $tm) {
-                $d_time[] = ['day' => $day, 'time' => $tm->full, 'subject' => $tts->where('ts_id', $tm->id)->where($d_date, $day)->first()->subject->name ?? NULL ];
-            }
-        }
-
-        $d['d_time'] = collect($d_time);
+        $d = $this->prepareShowPrintData($ttr);
         $d['s'] = Setting::all()->flatMap(function($s){
             return [$s->type => $s->description];
         });
@@ -604,7 +487,8 @@ class TimeTableController extends Controller
         if (!$year) {
             return response()->json(['msg' => __('No active academic session found. Please configure an academic year first.')], 422);
         }
-        $data = $req->all();
+
+        $data = $this->normalizeRecordData($req);
         $data['year'] = $year;
         $this->tt->createRecord($data);
 
@@ -613,7 +497,7 @@ class TimeTableController extends Controller
 
     public function update_record(TTRecordRequest $req, $id)
     {
-        $data = $req->all();
+        $data = $this->normalizeRecordData($req);
         $this->tt->updateRecord($id, $data);
 
         return Qs::jsonUpdateOk();
@@ -623,6 +507,329 @@ class TimeTableController extends Controller
     {
         $this->tt->deleteRecord($ttr_id);
         return back()->with('flash_success', __('msg.delete_ok'));
+    }
+
+    protected function normalizeRecordData(Request $req): array
+    {
+        $data = $req->only([
+            'name',
+            'my_class_id',
+            'exam_id',
+            'routine_type',
+            'department_name',
+            'class_start_date',
+            'effective_date',
+        ]);
+
+        if ($req->filled('exam_id')) {
+            $data['routine_type'] = \App\Models\TimeTableRecord::ROUTINE_REGULAR;
+            $data['department_name'] = null;
+            $data['class_start_date'] = null;
+            $data['effective_date'] = null;
+        } else {
+            $data['exam_id'] = null;
+            $data['routine_type'] = $req->input('routine_type') === \App\Models\TimeTableRecord::ROUTINE_CLZ
+                ? \App\Models\TimeTableRecord::ROUTINE_CLZ
+                : \App\Models\TimeTableRecord::ROUTINE_REGULAR;
+
+            if ($data['routine_type'] === \App\Models\TimeTableRecord::ROUTINE_CLZ && empty($data['department_name'])) {
+                $myClass = \App\Models\MyClass::with('program.department')->find($req->my_class_id);
+                if ($myClass && $myClass->program && $myClass->program->department) {
+                    $data['department_name'] = $myClass->program->department->name;
+                }
+            }
+        }
+
+        return $data;
+    }
+
+    protected function prepareTimeTableEntry(Request $req, \App\Models\TimeTableRecord $ttr): array
+    {
+        $tms = \App\Models\TimeSlot::find($req->ts_id);
+        if (!$tms) {
+            return ['ok' => false, 'msg' => __('Time slot not found.'), 'status' => 404];
+        }
+
+        if ((int) $tms->ttr_id !== (int) $ttr->id) {
+            return ['ok' => false, 'msg' => __('Selected time slot does not belong to this timetable record.'), 'status' => 422];
+        }
+
+        $entryType = $req->input('entry_type', \App\Models\TimeTable::ENTRY_SUBJECT);
+        if (!$ttr->isClzRoutine() && $entryType !== \App\Models\TimeTable::ENTRY_SUBJECT) {
+            return ['ok' => false, 'msg' => __('Break and LWC entries are only supported for CLZ routines.'), 'status' => 422];
+        }
+
+        $endTms = null;
+        if ($ttr->isClzRoutine() && $req->filled('end_ts_id') && (int) $req->end_ts_id !== (int) $tms->id) {
+            $endTms = \App\Models\TimeSlot::find($req->end_ts_id);
+            if (!$endTms || (int) $endTms->ttr_id !== (int) $ttr->id) {
+                return ['ok' => false, 'msg' => __('Selected end time slot does not belong to this timetable record.'), 'status' => 422];
+            }
+            $startFrom = strtotime('1970-01-01 ' . $tms->time_from);
+            $endFrom = strtotime('1970-01-01 ' . $endTms->time_from);
+            $endTo = strtotime('1970-01-01 ' . $endTms->time_to);
+            if ($startFrom === false || $endFrom === false || $endTo === false || $endFrom < $startFrom || $endTo <= $startFrom) {
+                return ['ok' => false, 'msg' => __('End time slot cannot be earlier than start time slot.'), 'status' => 422];
+            }
+        }
+
+        $sectionId = null;
+        if ($ttr->isClzRoutine() && $req->filled('section_id')) {
+            $sectionExists = \App\Models\Section::where('id', $req->section_id)
+                ->where('my_class_id', $ttr->my_class_id)
+                ->exists();
+            if (!$sectionExists) {
+                return ['ok' => false, 'msg' => __('Selected section does not belong to this class.'), 'status' => 422];
+            }
+            $sectionId = (int) $req->section_id;
+        }
+
+        $subject = null;
+        $customLabel = $req->input('custom_label');
+        if ($entryType === \App\Models\TimeTable::ENTRY_SUBJECT) {
+            $subject = \App\Models\Subject::find($req->subject_id);
+            if (!$subject || (int) $subject->my_class_id !== (int) $ttr->my_class_id) {
+                return ['ok' => false, 'msg' => __('Selected subject does not belong to this class.'), 'status' => 422];
+            }
+        } else {
+            $customLabel = $customLabel ?: ($entryType === \App\Models\TimeTable::ENTRY_BREAK ? 'Break' : 'LWC');
+        }
+
+        $slotStart = strtotime('1970-01-01 ' . $tms->time_from);
+        $slotEnd = $endTms
+            ? strtotime('1970-01-01 ' . $endTms->time_to)
+            : strtotime('1970-01-01 ' . $tms->time_to);
+
+        $data = [
+            'ttr_id' => $ttr->id,
+            'ts_id' => $tms->id,
+            'end_ts_id' => $endTms ? $endTms->id : null,
+            'section_id' => $sectionId,
+            'subject_id' => $subject ? $subject->id : null,
+            'entry_type' => $entryType,
+            'custom_label' => $customLabel,
+            'instructor_label' => $ttr->isClzRoutine() ? $req->input('instructor_label') : null,
+            'room' => $ttr->isClzRoutine() ? $req->input('room') : null,
+            'color' => $ttr->isClzRoutine() ? $req->input('color') : null,
+            'timestamp_from' => (string) ($slotStart ?: time()),
+            'timestamp_to' => (string) ($slotEnd ?: time()),
+        ];
+
+        return [
+            'ok' => true,
+            'data' => $data,
+            'slotStart' => (int) ($slotStart ?: 0),
+            'slotEnd' => (int) ($slotEnd ?: 0),
+            'sectionId' => $sectionId,
+            'subject' => $subject,
+        ];
+    }
+
+    protected function findEntryConflict(
+        \App\Models\TimeTableRecord $ttr,
+        string $dayCol,
+        string $dayVal,
+        int $slotStart,
+        int $slotEnd,
+        ?int $sectionId,
+        ?\App\Models\Subject $subject,
+        ?int $excludeTtId = null
+    ): ?array {
+        // Conflict check 1: Class / section time-range overlap
+        $existingEntries = \App\Models\TimeTable::with('time_slot')
+            ->where('ttr_id', $ttr->id)
+            ->where($dayCol, $dayVal)
+            ->when($excludeTtId, function ($q) use ($excludeTtId) {
+                $q->where('id', '!=', $excludeTtId);
+            })
+            ->get();
+
+        foreach ($existingEntries as $existing) {
+            $eStart = (int) $existing->timestamp_from ?: ($existing->time_slot ? strtotime('1970-01-01 ' . $existing->time_slot->time_from) : 0);
+            $eEnd = (int) $existing->timestamp_to ?: ($existing->time_slot ? strtotime('1970-01-01 ' . $existing->time_slot->time_to) : 0);
+
+            $overlapsTime = ($eStart < $slotEnd && $eEnd > $slotStart) || ((int) $existing->ts_id === (int) request('ts_id') && $eStart === 0);
+            if (!$overlapsTime) {
+                continue;
+            }
+
+            $sameOrCombinedSection = ($sectionId === null)
+                || ($existing->section_id === null)
+                || ((int) $existing->section_id === (int) $sectionId);
+
+            if ($sameOrCombinedSection) {
+                return ['type' => 'class', 'reason' => __('slot already filled')];
+            }
+        }
+
+        // Conflict check 2: Teacher scheduling conflict across all classes in same academic year
+        if ($subject && $subject->teacher_id) {
+            $teacherId = $subject->teacher_id;
+            $teacherEntries = \App\Models\TimeTable::with('time_slot')
+                ->where($dayCol, $dayVal)
+                ->when($excludeTtId, function ($q) use ($excludeTtId) {
+                    $q->where('id', '!=', $excludeTtId);
+                })
+                ->whereHas('tt_record', function ($q) use ($ttr) {
+                    $q->where('year', $ttr->year);
+                })
+                ->whereHas('subject', function ($q) use ($teacherId) {
+                    $q->where('teacher_id', $teacherId);
+                })
+                ->get();
+
+            foreach ($teacherEntries as $entry) {
+                $eStart = (int) $entry->timestamp_from ?: ($entry->time_slot ? strtotime('1970-01-01 ' . $entry->time_slot->time_from) : 0);
+                $eEnd = (int) $entry->timestamp_to ?: ($entry->time_slot ? strtotime('1970-01-01 ' . $entry->time_slot->time_to) : 0);
+
+                if ($eStart && $eEnd && $eStart < $slotEnd && $eEnd > $slotStart) {
+                    return ['type' => 'teacher', 'reason' => __('teacher busy')];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    protected function prepareShowPrintData(\App\Models\TimeTableRecord $ttr): array
+    {
+        $d_time = [];
+        $d['ttr'] = $ttr;
+        $d['ttr_id'] = $ttr->id;
+        $d['my_class'] = $this->my_class->find($ttr->my_class_id);
+        $d['time_slots'] = $tms = $this->tt->getTimeSlotByTTR($ttr->id);
+        $d['tts'] = $tts = $this->tt->getTimeTable(['ttr_id' => $ttr->id]);
+
+        if ($ttr->exam_id) {
+            $d['exam_id'] = $ttr->exam_id;
+            $d['exam'] = $this->exam->find($ttr->exam_id);
+            $d['days'] = $days = $tts->unique('exam_date')->pluck('exam_date');
+            $d_date = 'exam_date';
+        } else {
+            $d['days'] = $days = $tts->unique('day')->pluck('day');
+            $d_date = 'day';
+        }
+
+        foreach ($days as $day) {
+            foreach ($tms as $tm) {
+                $entry = $tts->where('ts_id', $tm->id)->where($d_date, $day)->first();
+                $d_time[] = [
+                    'day' => $day,
+                    'time' => $tm->full,
+                    'subject' => $entry ? $entry->getDisplayTitle() : null,
+                ];
+            }
+        }
+
+        $d['d_time'] = collect($d_time);
+
+        if ($ttr->isClzRoutine()) {
+            $d['sections'] = \App\Models\Section::where('my_class_id', $ttr->my_class_id)->orderBy('name')->get();
+            $d['clz_grid'] = $this->buildClzGrid($ttr, $tms, $tts, $d['sections']);
+        }
+
+        return $d;
+    }
+
+    protected function buildClzGrid(\App\Models\TimeTableRecord $ttr, $timeSlots, $tts, $sections): array
+    {
+        $orderedSlots = $timeSlots->sortBy('timestamp_from')->values();
+        $slotIndexMap = [];
+        foreach ($orderedSlots as $idx => $slot) {
+            $slotIndexMap[$slot->id] = $idx;
+        }
+
+        $days = collect(Qs::getDaysOfTheWeek())->filter(function ($d) use ($tts) {
+            return $tts->where('day', $d)->isNotEmpty();
+        })->values();
+
+        $cols = $sections->isNotEmpty()
+            ? $sections->values()
+            : collect([(object) ['id' => null, 'name' => __('All')]]);
+
+        $grid = [];
+        foreach ($days as $day) {
+            $dayEntries = $tts->where('day', $day);
+            $skip = [];
+            $rows = [];
+
+            foreach ($orderedSlots as $rIdx => $slot) {
+                $cells = [];
+                foreach ($cols as $cIdx => $col) {
+                    if (!empty($skip[$rIdx][$cIdx])) {
+                        continue;
+                    }
+
+                    $entry = null;
+                    if ($sections->isNotEmpty()) {
+                        if ($cIdx === 0) {
+                            $entry = $dayEntries->first(function ($e) use ($slot) {
+                                return (int) $e->ts_id === (int) $slot->id && $e->section_id === null;
+                            });
+                        }
+                        if (!$entry) {
+                            $entry = $dayEntries->first(function ($e) use ($slot, $col) {
+                                return (int) $e->ts_id === (int) $slot->id && (int) $e->section_id === (int) $col->id;
+                            });
+                        }
+                    } else {
+                        $entry = $dayEntries->first(function ($e) use ($slot) {
+                            return (int) $e->ts_id === (int) $slot->id;
+                        });
+                    }
+
+                    if ($entry) {
+                        $rowspan = 1;
+                        if ($entry->end_ts_id && isset($slotIndexMap[$entry->end_ts_id])) {
+                            $endIdx = $slotIndexMap[$entry->end_ts_id];
+                            if ($endIdx >= $rIdx) {
+                                $rowspan = $endIdx - $rIdx + 1;
+                            }
+                        }
+
+                        $colspan = ($sections->isNotEmpty() && $entry->section_id === null) ? $cols->count() : 1;
+
+                        for ($r = $rIdx; $r < $rIdx + $rowspan; $r++) {
+                            for ($c = $cIdx; $c < $cIdx + $colspan; $c++) {
+                                if ($r === $rIdx && $c === $cIdx) {
+                                    continue;
+                                }
+                                $skip[$r][$c] = true;
+                            }
+                        }
+
+                        $cells[] = [
+                            'entry' => $entry,
+                            'rowspan' => $rowspan,
+                            'colspan' => $colspan,
+                        ];
+                    } else {
+                        $cells[] = [
+                            'entry' => null,
+                            'rowspan' => 1,
+                            'colspan' => 1,
+                        ];
+                    }
+                }
+
+                $rows[] = [
+                    'slot' => $slot,
+                    'cells' => $cells,
+                ];
+            }
+
+            $grid[] = [
+                'day' => $day,
+                'rows' => $rows,
+            ];
+        }
+
+        return [
+            'days' => $days,
+            'cols' => $cols,
+            'slots' => $orderedSlots,
+            'rowsByDay' => $grid,
+        ];
     }
 
     /**

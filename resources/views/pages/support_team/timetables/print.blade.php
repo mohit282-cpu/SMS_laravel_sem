@@ -43,8 +43,15 @@
                     <strong><span style="color: #000; font-size: 15px;"><i>{{ ucwords($s['address']) }}</i></span></strong><br/>
                     <strong><span style="color: #000; text-decoration: underline; font-size: 15px;"><i>{{ config('app.url') }}</i></span></strong>
                     <br /> <br />
-                    <strong><span style="color: #000; font-size: 15px;"> TIMETABLE FOR {{ strtoupper($my_class->name. ' ('.$ttr->year.')' ) }}
+                    <strong><span style="color: #000; font-size: 15px;">
+                        {{ $ttr->isClzRoutine() ? ($ttr->department_name ?: 'CLZ ROUTINE') . ' - ' : 'TIMETABLE FOR ' }}{{ strtoupper($my_class->name. ' ('.$ttr->year.')' ) }}
                     </span></strong>
+                    @if($ttr->isClzRoutine() && ($ttr->class_start_date || $ttr->effective_date))
+                        <div style="margin-top: 6px; font-size: 13px; display: flex; justify-content: space-between;">
+                            <span>@if($ttr->class_start_date)Class start from {{ $ttr->class_start_date }}@endif</span>
+                            <span>@if($ttr->effective_date)Schedule effective from {{ $ttr->effective_date }}@endif</span>
+                        </div>
+                    @endif
                 </td>
             </tr>
         </table>
@@ -56,6 +63,9 @@
         </div>
 
         {{-- Tabulation Begins --}}
+        @if($ttr->isClzRoutine())
+            @include('pages.support_team.timetables.partials.clz_grid', ['clz_grid' => $clz_grid ?? [], 'my_class' => $my_class, 'isPrint' => true])
+        @else
         <table cellpadding="20" style="width:100%; border-collapse:collapse; border: 1px solid #000; margin: 10px auto;" border="1">
             <thead>
             <tr>
@@ -84,6 +94,7 @@
             @endforeach
             </tbody>
         </table>
+        @endif
     </div>
 </div>
 

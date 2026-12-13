@@ -25,12 +25,15 @@
                 @include('pages.support_team.timetables.subjects.edit')
             </div>
 
-            {{-- Live Weekly / Exam Routine Preview --}}
+            {{-- Live Weekly / Exam / CLZ Routine Preview --}}
             @if($time_slots->isNotEmpty() && $tts->isNotEmpty())
                 <div class="mt-4 pt-3 border-top">
                     <h6 class="font-weight-bold text-dark mb-2">
-                        <i class="icon-table2 mr-1 text-primary"></i> {{ __('Current Routine Overview') }}
+                        <i class="icon-table2 mr-1 text-primary"></i> {{ $ttr->isClzRoutine() ? __('Current CLZ Routine Overview') : __('Current Routine Overview') }}
                     </h6>
+                    @if($ttr->isClzRoutine())
+                        @include('pages.support_team.timetables.partials.clz_grid', ['clz_grid' => $clz_grid ?? [], 'my_class' => $my_class, 'isPrint' => false])
+                    @else
                     <div class="table-responsive">
                         <table class="table table-bordered table-sm text-center mb-0">
                             <thead class="thead-light">
@@ -60,6 +63,7 @@
                             </tbody>
                         </table>
                     </div>
+                    @endif
                 </div>
             @endif
         </div>
@@ -87,6 +91,18 @@
                 }
             });
         });
+
+        $('.clz-entry-type').on('change', function() {
+            var val = $(this).val();
+            var $form = $(this).closest('form');
+            if (val === 'subject') {
+                $form.find('.clz-subject-group').show().find('select').prop('required', true);
+                $form.find('.clz-custom-label-group').hide();
+            } else {
+                $form.find('.clz-subject-group').hide().find('select').prop('required', false);
+                $form.find('.clz-custom-label-group').show();
+            }
+        }).trigger('change');
     });
 </script>
 @endsection

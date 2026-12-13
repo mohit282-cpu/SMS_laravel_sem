@@ -42,6 +42,37 @@
                         </div>
                     </div>
 
+                    <div class="form-group row" id="routine-type-group" style="{{ $ttr->exam_id ? 'display:none;' : '' }}">
+                        <label for="routine_type" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Routine Type') }}</label>
+                        <div class="col-lg-9">
+                            <select class="select form-control" name="routine_type" id="routine_type">
+                                <option value="regular" {{ ($ttr->routine_type ?? 'regular') === 'regular' ? 'selected' : '' }}>{{ __('Standard Class Routine') }}</option>
+                                <option value="clz" {{ ($ttr->routine_type ?? 'regular') === 'clz' ? 'selected' : '' }}>{{ __('CLZ Routine (College / Section & Multi-Period)') }}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="clz-meta-group" style="{{ (!$ttr->exam_id && ($ttr->routine_type ?? 'regular') === 'clz') ? '' : 'display:none;' }}">
+                        <div class="form-group row">
+                            <label for="department_name" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Department') }}</label>
+                            <div class="col-lg-9">
+                                <input id="department_name" name="department_name" value="{{ $ttr->department_name }}" type="text" class="form-control" placeholder="{{ __('e.g. Department of Information Technology') }}">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="class_start_date" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Class Start From') }}</label>
+                            <div class="col-lg-9">
+                                <input id="class_start_date" name="class_start_date" value="{{ $ttr->class_start_date }}" type="text" class="form-control" placeholder="{{ __('e.g. 2083-08-14') }}">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="effective_date" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Schedule Effective From') }}</label>
+                            <div class="col-lg-9">
+                                <input id="effective_date" name="effective_date" value="{{ $ttr->effective_date }}" type="text" class="form-control" placeholder="{{ __('e.g. 2083-08-16') }}">
+                            </div>
+                        </div>
+                    </div>
+
 
                     <div class="text-right">
                         <button id="ajax-btn" type="submit" class="btn btn-primary">Submit form <i class="icon-paperplane ml-2"></i></button>
@@ -55,4 +86,26 @@
 
     {{--TimeTable Edit Ends--}}
 
+@endsection
+
+@section('scripts')
+<script>
+    $(function() {
+        function toggleClzFields() {
+            var hasExam = $('#exam_id').val() !== '';
+            if (hasExam) {
+                $('#routine-type-group').hide();
+                $('#clz-meta-group').hide();
+            } else {
+                $('#routine-type-group').show();
+                if ($('#routine_type').val() === 'clz') {
+                    $('#clz-meta-group').show();
+                } else {
+                    $('#clz-meta-group').hide();
+                }
+            }
+        }
+        $('#exam_id, #routine_type').on('change', toggleClzFields);
+    });
+</script>
 @endsection

@@ -14,7 +14,7 @@
                 </a>
             @endif
             @if(Qs::userIsTeamSA())
-                <a href="#add-tt" data-toggle="tab" class="btn btn-sm text-white" style="background: #1A3D63; border-color: #1A3D63; border-radius: 8px;">
+                                    <a href="#add-tt" class="btn btn-sm text-white tt-open-create-tab" style="background: #1A3D63; border-color: #1A3D63; border-radius: 8px;">
                     <i class="icon-plus2 mr-1" aria-hidden="true"></i> {{ __('New Timetable') }}
                 </a>
             @endif
@@ -131,7 +131,7 @@
                                 {{ __('Get started by creating weekly class routines or examination schedules for your classes.') }}
                             </p>
                             @if(Qs::userIsTeamSA())
-                                <a href="#add-tt" data-toggle="tab" class="btn text-white btn-sm" style="background: #1A3D63; border-color: #1A3D63; border-radius: 8px;">
+                                <a href="#add-tt" class="btn text-white btn-sm tt-open-create-tab" style="background: #1A3D63; border-color: #1A3D63; border-radius: 8px;">
                                     <i class="icon-plus2 mr-1" aria-hidden="true"></i>{{ __('Create First Timetable') }}
                                 </a>
                             @endif
@@ -167,6 +167,10 @@
                                             @if($ttr->exam_id)
                                                 <span class="badge badge-warning text-dark font-weight-semibold">
                                                     <i class="icon-file-text mr-1" aria-hidden="true"></i>{{ $ttr->exam->name ?? __('Exam Routine') }}
+                                                </span>
+                                            @elseif($ttr->isClzRoutine())
+                                                <span class="badge badge-info font-weight-semibold">
+                                                    <i class="icon-grid52 mr-1" aria-hidden="true"></i>{{ __('CLZ Routine') }}
                                                 </span>
                                             @else
                                                 <span class="badge badge-success font-weight-semibold">
@@ -275,6 +279,48 @@
                                                 </div>
                                             </div>
 
+                                            <div class="form-group row align-items-center" id="routine-type-group">
+                                                <label for="routine_type" class="col-lg-3 col-form-label font-weight-semibold">
+                                                    {{ __('Routine Type') }}
+                                                </label>
+                                                <div class="col-lg-9">
+                                                    <select class="select form-control" name="routine_type" id="routine_type">
+                                                        <option value="regular" {{ old('routine_type', 'regular') === 'regular' ? 'selected' : '' }}>{{ __('Standard Class Routine') }}</option>
+                                                        <option value="clz" {{ old('routine_type') === 'clz' ? 'selected' : '' }}>{{ __('CLZ Routine (College / Section & Multi-Period)') }}</option>
+                                                    </select>
+                                                    <small class="form-text text-muted">
+                                                        {{ __('Choose CLZ Routine for college-style schedules with section splits (A/B), multi-period labs, breaks, and LWC blocks.') }}
+                                                    </small>
+                                                </div>
+                                            </div>
+
+                                            <div id="clz-meta-group" style="display: none;">
+                                                <div class="form-group row align-items-center">
+                                                    <label for="department_name" class="col-lg-3 col-form-label font-weight-semibold">
+                                                        {{ __('Department') }}
+                                                    </label>
+                                                    <div class="col-lg-9">
+                                                        <input id="department_name" name="department_name" value="{{ old('department_name') }}" type="text" class="form-control" placeholder="{{ __('e.g. Department of Information Technology') }}">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row align-items-center">
+                                                    <label for="class_start_date" class="col-lg-3 col-form-label font-weight-semibold">
+                                                        {{ __('Class Start From') }}
+                                                    </label>
+                                                    <div class="col-lg-9">
+                                                        <input id="class_start_date" name="class_start_date" value="{{ old('class_start_date') }}" type="text" class="form-control" placeholder="{{ __('e.g. 2083-08-14') }}">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row align-items-center">
+                                                    <label for="effective_date" class="col-lg-3 col-form-label font-weight-semibold">
+                                                        {{ __('Schedule Effective From') }}
+                                                    </label>
+                                                    <div class="col-lg-9">
+                                                        <input id="effective_date" name="effective_date" value="{{ old('effective_date') }}" type="text" class="form-control" placeholder="{{ __('e.g. 2083-08-16') }}">
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                             <div class="text-right pt-3 border-top mt-4">
                                                 <button id="ajax-btn" type="submit" class="btn btn-primary px-4 font-weight-semibold">
                                                     {{ __('Create Timetable') }} <i class="icon-paperplane ml-2" aria-hidden="true"></i>
@@ -317,7 +363,7 @@
                                 <span class="text-muted font-size-xs">{{ __('Class-specific schedule records') }}</span>
                             </div>
                             @if(Qs::userIsTeamSA())
-                                <a href="#add-tt" data-toggle="tab" class="btn btn-sm btn-outline-primary">
+                                <a href="#add-tt" class="btn btn-sm btn-outline-primary tt-open-create-tab">
                                     <i class="icon-plus2 mr-1" aria-hidden="true"></i>{{ __('Add for :class', ['class' => $mc->name]) }}
                                 </a>
                             @endif
@@ -329,7 +375,7 @@
                                 <i class="icon-calendar-empty icon-2x text-muted mb-2 d-block" aria-hidden="true"></i>
                                 <p class="text-muted font-size-sm mb-2">{{ __('No timetables found for :class.', ['class' => $mc->name]) }}</p>
                                 @if(Qs::userIsTeamSA())
-                                    <a href="#add-tt" data-toggle="tab" class="btn btn-sm text-white" style="background: #1A3D63; border-color: #1A3D63; border-radius: 8px;">
+                                    <a href="#add-tt" class="btn btn-sm text-white tt-open-create-tab" style="background: #1A3D63; border-color: #1A3D63; border-radius: 8px;">
                                         <i class="icon-plus2 mr-1" aria-hidden="true"></i>{{ __('Create Timetable') }}
                                     </a>
                                 @endif
@@ -363,6 +409,10 @@
                                                 @if($ttr->exam_id)
                                                     <span class="badge badge-warning text-dark font-weight-semibold">
                                                         <i class="icon-file-text mr-1" aria-hidden="true"></i>{{ $ttr->exam->name ?? __('Exam Routine') }}
+                                                    </span>
+                                                @elseif($ttr->isClzRoutine())
+                                                    <span class="badge badge-info font-weight-semibold">
+                                                        <i class="icon-grid52 mr-1" aria-hidden="true"></i>{{ __('CLZ Routine') }}
                                                     </span>
                                                 @else
                                                     <span class="badge badge-success font-weight-semibold">
@@ -439,10 +489,41 @@
             $(this).closest('.nav-item.dropdown').find('.selected-text').text(selectedText);
         });
 
+        // Header/empty-state buttons: activate the real nav tab (Bootstrap tab
+        // toggles outside .nav-tabs crash in Tab._activate), then scroll to it.
+        $('.tt-open-create-tab').on('click', function(e) {
+            e.preventDefault();
+            var $tab = $('#tt-tabs a[href="#add-tt"]');
+            if ($tab.length) {
+                $tab.tab('show');
+            }
+            var $card = $('#tt-tabs').closest('.card');
+            if ($card.length) {
+                $('html, body').animate({ scrollTop: $card.offset().top - 20 }, 300);
+            }
+        });
+
         // Reset dropdown label when clicking "All Timetables" or "Create Timetable"
         $('a[href="#all-tt"], a[href="#add-tt"]').on('shown.bs.tab', function(e) {
             $('.nav-item.dropdown .selected-text').text('{{ __("Filter By Class") }}');
         });
+
+        function toggleClzFields() {
+            var hasExam = $('#exam_id').val() !== '';
+            if (hasExam) {
+                $('#routine-type-group').hide();
+                $('#clz-meta-group').hide();
+            } else {
+                $('#routine-type-group').show();
+                if ($('#routine_type').val() === 'clz') {
+                    $('#clz-meta-group').show();
+                } else {
+                    $('#clz-meta-group').hide();
+                }
+            }
+        }
+        $('#exam_id, #routine_type').on('change', toggleClzFields);
+        toggleClzFields();
     });
 </script>
 @endsection

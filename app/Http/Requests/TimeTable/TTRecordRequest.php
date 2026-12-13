@@ -18,17 +18,24 @@ class TTRecordRequest extends FormRequest
      */
     public function rules()
     {
-        if($this->method() === 'POST'){
-            return [
+        $common = [
+            'my_class_id' => 'required|exists:my_classes,id',
+            'exam_id' => 'nullable|exists:exams,id',
+            'routine_type' => 'nullable|in:regular,clz',
+            'department_name' => 'nullable|string|max:150',
+            'class_start_date' => 'nullable|string|max:50',
+            'effective_date' => 'nullable|string|max:50',
+        ];
+
+        if ($this->method() === 'POST') {
+            return array_merge($common, [
                 'name' => 'required|string|min:3|unique:time_table_records',
-                'my_class_id' => 'required',
-            ];
+            ]);
         }
 
-        return [
+        return array_merge($common, [
             'name' => 'required|string|min:3|unique:time_table_records,name,'.$this->ttr,
-            'my_class_id' => 'required',
-        ];
+        ]);
     }
 
     public function attributes()

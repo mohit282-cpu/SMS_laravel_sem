@@ -11,7 +11,10 @@ class TimeTableRepo
 
     public function getTimeTable($where)
     {
-        return TimeTable::with(['subject', 'time_slot'])->orderBy('timestamp_from')->where($where)->get();
+        return TimeTable::with(['subject.teacher', 'time_slot', 'end_time_slot', 'section'])
+            ->orderBy('timestamp_from')
+            ->where($where)
+            ->get();
     }
 
     public function create($data)

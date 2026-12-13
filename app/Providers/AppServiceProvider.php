@@ -13,6 +13,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // App UI is Bootstrap 4; Laravel 8 defaults to Tailwind pagination
+        // markup, which renders broken/duplicated controls on every list page.
+        \Illuminate\Pagination\Paginator::useBootstrap();
+
         if ($this->app->environment('production') || config('app.force_https', false)) {
             \Illuminate\Support\Facades\URL::forceScheme('https');
         }

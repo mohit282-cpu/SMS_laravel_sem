@@ -123,6 +123,56 @@
 
 @include('partials.mobile_dock')
 @include('partials.inc_bottom')
+<script>
+    // Header/empty-state "Create" buttons on list pages activate a tab pane
+    // further down via inline onclick "...tab('show')". Bootstrap switches
+    // the pane but leaves the viewport at the top, so the button looks dead.
+    // Smooth-scroll the activated pane's card into view (below the navbar).
+    // In-nav tab clicks are excluded so normal tab switching never jumps.
+    // Also guard a[data-toggle="tab"] placed outside a .nav: Bootstrap 4's
+    // Tab._activate crashes there, so route it through the real nav link.
+    (function () {
+        function scrollActivePaneIntoView() {
+            setTimeout(function () {
+                var pane = document.querySelector('.tab-pane.active');
+                if (!pane) return;
+                var card = pane.closest('.card') || pane;
+                var top = card.getBoundingClientRect().top + window.scrollY - 84;
+                top = Math.max(top, 0);
+                // NOTE: window.scrollTo is overridden app-wide by a custom
+                // selector helper, so animate via jQuery instead.
+                if (window.jQuery) {
+                    window.jQuery('html, body').animate({ scrollTop: top }, 300);
+                } else {
+                    document.documentElement.scrollTop = top;
+                }
+            }, 250);
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest) return;
+
+            var tabAnchor = e.target.closest('a[data-toggle="tab"]');
+            if (tabAnchor && !tabAnchor.closest('.nav, .list-group')) {
+                var href = tabAnchor.getAttribute('href') || '';
+                if (href.charAt(0) === '#') {
+                    var navLink = document.querySelector('.nav a[href="' + href + '"]');
+                    if (navLink && window.jQuery) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        window.jQuery(navLink).tab('show');
+                    }
+                }
+            }
+
+            var el = e.target.closest('[onclick]');
+            if (!el || el.closest('.nav, .list-group')) return;
+            var onclick = el.getAttribute('onclick') || '';
+            if (onclick.indexOf(".tab('show')") === -1 && onclick.indexOf('.tab("show")') === -1) return;
+            scrollActivePaneIntoView();
+        }, true);
+    })();
+</script>
 @yield('scripts')
 </body>
 </html>
