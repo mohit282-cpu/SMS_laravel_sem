@@ -126,7 +126,7 @@
                     <div class="col-md-4">
                         <div class="form-group">
                             <label class="font-weight-semibold">{{ __('Book Cover Image') }}</label>
-                            @if($book->cover_image)
+                            @if($book->cover_image && file_exists(storage_path('app/public/' . $book->cover_image)))
                                 <div class="mb-2">
                                     <img src="{{ asset('storage/' . $book->cover_image) }}" height="60" class="rounded border">
                                 </div>

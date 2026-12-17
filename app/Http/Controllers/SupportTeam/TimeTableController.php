@@ -67,7 +67,7 @@ class TimeTableController extends Controller
         if (Qs::userIsTeacher()) {
             $subjectIds = \App\Models\Subject::where('teacher_id', $user->id)->pluck('id');
             $tts = \App\Models\TimeTable::whereIn('subject_id', $subjectIds)
-                ->with(['subject', 'time_slot', 'tt_record.my_class'])
+                ->with(['subject', 'time_slot', 'end_time_slot', 'section', 'tt_record.my_class'])
                 ->get();
 
             return view('pages.support_team.timetables.teacher_timetable', compact('tts', 'user'));

@@ -46,7 +46,7 @@
     <header class="site-header">
         <div class="header-inner">
             <a href="{{ route('landing.home') }}" class="brand-block">
-                <img src="{{ !empty($settings['landing_logo']) ? Qs::versionedAsset($settings['landing_logo']) : Qs::getSchoolLogo() }}" alt="{{ $settings['system_name'] ?? 'Apex Model Secondary School' }} Crest" class="brand-crest">
+                <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? null) }}" alt="{{ $settings['system_name'] ?? 'Apex Model Secondary School' }} Crest" class="brand-crest">
                 <div class="brand-text-block">
                     <div class="brand-title">{{ $settings['system_name'] ?? 'Apex Model Secondary School' }}</div>
                     <span class="brand-subtitle">Estd. {{ !empty($settings['established_year']) ? $settings['established_year'] : '2052 B.S. (1995 A.D.)' }} • {{ !empty($settings['landing_location_tag']) ? $settings['landing_location_tag'] : 'Koshi Province' }}</span>
@@ -101,7 +101,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-brand">
-                        <img src="{{ !empty($settings['landing_logo']) ? Qs::versionedAsset($settings['landing_logo']) : Qs::getSchoolLogo() }}" alt="{{ $settings['system_name'] ?? 'Apex Model School' }} Logo">
+                        <img src="{{ Qs::getSchoolLogo($settings['landing_logo'] ?? null) }}" alt="{{ $settings['system_name'] ?? 'Apex Model School' }} Logo">
                         <h2>{{ $settings['system_name'] ?? 'Apex Model School' }}</h2>
                     </div>
                     <p class="footer-p prose-constrained-sm">{{ !empty($settings['landing_footer_bio']) ? $settings['landing_footer_bio'] : (($settings['system_name'] ?? 'Apex Model Secondary School') . ' (Estd. ' . (!empty($settings['established_year']) ? $settings['established_year'] : '2052 B.S.') . ') is committed to academic rigor, leadership formation, and character integrity approved by NEB and Ministry of Education, Nepal.') }}</p>

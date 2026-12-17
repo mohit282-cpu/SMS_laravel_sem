@@ -8,10 +8,12 @@
         {!! Qs::getPanelOptions() !!}
     </div>
 
-    <div class="card-body text-center py-5">
-        <i class="icon-calendar2 icon-3x text-muted mb-3 d-block"></i>
-        <h5 class="text-muted">{{ __('No timetable has been published for your class yet.') }}</h5>
-        <p class="text-muted">{{ __('Please check back later or contact your class teacher / school administrator.') }}</p>
+    <div class="card-body">
+        <div class="tt-empty-state">
+            <div class="tt-empty-icon"><i class="icon-calendar2"></i></div>
+            <h5>{{ __('No timetable published for your class yet') }}</h5>
+            <p>{{ __('Please check back later or contact your class teacher / school administrator.') }}</p>
+        </div>
     </div>
 </div>
 

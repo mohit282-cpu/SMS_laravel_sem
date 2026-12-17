@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet" type="text/css">
 
     <!-- Styles -->
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/app.bundle.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/sms-design-system.css') }}" rel="stylesheet">
 </head>
 <body>

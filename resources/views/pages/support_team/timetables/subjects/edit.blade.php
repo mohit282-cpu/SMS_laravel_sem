@@ -37,6 +37,8 @@
 
                                         <input name="ttr_id" value="{{ $ttr->id }}" type="hidden">
 
+                                        <div class="tt-form-section"><i class="icon-calendar mr-2"></i>{{ $ttr->exam_id ? __('Exam Date') : __('Day') }}</div>
+
                                         @if($ttr->exam_id)
                                             {{--EXAM DATE--}}
                                             <div class="form-group row">
@@ -70,6 +72,7 @@
 
                                         @endif
                                         @if($ttr->isClzRoutine())
+                                            <div class="tt-form-section"><i class="icon-grid52 mr-2"></i>{{ __('CLZ Routine Options') }}</div>
                                             <div class="form-group row">
                                                 <label for="edit-section-{{ $tt->id }}" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Section') }}</label>
                                                 <div class="col-lg-9">
@@ -100,6 +103,8 @@
                                                 </div>
                                             </div>
                                         @endif
+
+                                        <div class="tt-form-section"><i class="icon-book mr-2"></i>{{ __('Subject & Timing') }}</div>
 
                                         {{--SUBJECT--}}
                                         <div class="form-group row clz-subject-group">

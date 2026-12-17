@@ -34,6 +34,7 @@
                     @if($ttr->isClzRoutine())
                         @include('pages.support_team.timetables.partials.clz_grid', ['clz_grid' => $clz_grid ?? [], 'my_class' => $my_class, 'isPrint' => false])
                     @else
+                    <div class="tt-preview-grid">
                     <div class="table-responsive">
                         <table class="table table-bordered table-sm text-center mb-0">
                             <thead class="thead-light">
@@ -56,12 +57,13 @@
                                         <td class="text-left font-weight-semibold">{{ $gDay }}</td>
                                         @foreach($time_slots as $slot)
                                             @php $cell = $tts->where('ts_id', $slot->id)->where($dayCol, $gDay)->first(); @endphp
-                                            <td>{{ optional(optional($cell)->subject)->name ?? '—' }}</td>
+                                            <td class="align-middle" @if(optional(optional($cell)->subject)->color) style="background-color: {{ optional(optional($cell)->subject)->color }};" @endif>{{ optional(optional($cell)->subject)->name ?? '—' }}</td>
                                         @endforeach
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
+                    </div>
                     </div>
                     @endif
                 </div>
@@ -76,6 +78,24 @@
 @section('scripts')
 <script>
     $(function() {
+        var ttrId = {{ $ttr->id }};
+        var storageKey = 'tt_manage_tab_' + ttrId;
+        var $tabs = $('#tt-tabs, .nav-tabs-highlight');
+        var savedTab = localStorage.getItem(storageKey);
+
+        // Persist active tab on change (survives AJAX page reloads)
+        $tabs.on('shown.bs.tab', 'a[data-toggle="tab"]', function() {
+            localStorage.setItem(storageKey, this.hash);
+        });
+
+        // Restore saved tab after reload
+        if (savedTab) {
+            var $tab = $tabs.find('a[data-toggle="tab"][href="' + savedTab + '"]');
+            if ($tab.length) {
+                $tab.tab('show');
+            }
+        }
+
         $('#tt-select-school-days').on('click', function() {
             var $cbs = $('.tt-day-cb');
             var schoolDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];

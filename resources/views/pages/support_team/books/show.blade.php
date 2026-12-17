@@ -14,7 +14,7 @@
                 </div>
 
                 <div class="card-body text-center">
-                    @if($book->cover_image)
+                    @if($book->cover_image && file_exists(storage_path('app/public/' . $book->cover_image)))
                         <img src="{{ asset('storage/' . $book->cover_image) }}" class="img-fluid rounded mb-3 shadow" style="max-height: 240px;" alt="{{ $book->name }}">
                     @else
                         <div class="p-4 bg-light rounded mb-3 border">

@@ -515,7 +515,7 @@ class CertificateDocumentController extends Controller
         ]);
         $schoolAddress = implode(', ', $schoolAddressParts) ?: (Qs::getSetting('address') ?: '');
         $schoolPhone = $school?->phone ?? (Qs::getSetting('phone') ?: '');
-        $schoolLogo = asset(ltrim((string) (Qs::getSetting('logo') ?: 'global_assets/images/logo.png'), '/'));
+        $schoolLogo = Qs::getSchoolLogo();
 
         return view('pages.support_team.documents.admit_cards', compact(
             'exams', 'classes', 'sections', 'selectedExam', 'selectedClassId', 'selectedSectionId',
@@ -691,7 +691,7 @@ class CertificateDocumentController extends Controller
         }
 
         $school = SchoolProfile::current();
-        $schoolLogo = asset(ltrim((string) (Qs::getSetting('logo') ?: 'global_assets/images/logo.png'), '/'));
+        $schoolLogo = Qs::getSchoolLogo();
 
         $schoolAddressParts = array_filter([
             $school?->tole,

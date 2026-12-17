@@ -15,6 +15,7 @@
 
             <div class="card-body">
                 <div class="col-md-12">
+                    <div class="tt-form-section"><i class="icon-clock2 mr-2"></i>{{ __('Create New Time Slot') }}</div>
                     <form data-reload="page" class="ajax-store" method="post" action="{{ route('ts.store') }}">
                         @csrf
                         <input name="ttr_id" value="{{ $ttr->id }}" type="hidden">
@@ -51,6 +52,7 @@
 
             <div class="card-body">
                 <div class="col-md-12">
+                    <div class="tt-form-section"><i class="icon-copy2 mr-2"></i>{{ __('Reuse Existing Time Slots') }}</div>
                     <form method="post" action="{{ route('ts.use', $ttr->id) }}">
                         @csrf
 

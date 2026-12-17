@@ -8,6 +8,8 @@
         <form data-reload="page" class="ajax-store" method="post" action="{{ route('tt.store') }}">
             @csrf <input name="ttr_id" value="{{ $ttr->id }}" type="hidden">
 
+            <div class="tt-form-section"><i class="icon-calendar mr-2"></i>{{ $ttr->exam_id ? __('Exam Schedule') : __('Class Days') }}</div>
+
             @if($ttr->exam_id)
                 {{--EXAM DATE--}}
                 <div class="form-group row">
@@ -26,22 +28,24 @@
                     <div class="col-lg-9">
                         <div class="d-flex flex-wrap align-items-center justify-content-between mb-2">
                             <small class="text-muted">Check one or multiple days to assign this period at once.</small>
-                            <button type="button" id="tt-select-school-days" class="btn btn-sm btn-light border">Select Sun–Fri</button>
                         </div>
-                        <div class="border rounded p-2 bg-light d-flex flex-wrap" style="gap: 0.75rem 1.25rem;">
+                        <div class="tt-day-chips">
                             @foreach(Qs::getDaysOfTheWeek() as $dw)
-                                <div class="custom-control custom-checkbox">
-                                    <input type="checkbox" class="custom-control-input tt-day-cb" id="tt-day-{{ $loop->index }}" name="days[]" value="{{ $dw }}" {{ in_array($dw, (array) old('days', [])) ? 'checked' : '' }}>
-                                    <label class="custom-control-label font-weight-medium" for="tt-day-{{ $loop->index }}">{{ $dw }}</label>
-                                </div>
+                                <label class="tt-day-chip">
+                                    <input type="checkbox" name="days[]" value="{{ $dw }}" {{ in_array($dw, (array) old('days', [])) ? 'checked' : '' }}>
+                                    <span class="tt-day-chip-label">{{ $dw }}</span>
+                                </label>
                             @endforeach
                         </div>
+                        <button type="button" id="tt-select-school-days" class="btn btn-sm btn-light border mt-2">Select Sun–Fri</button>
                     </div>
                 </div>
 
             @endif
 
             @if($ttr->isClzRoutine())
+                <div class="tt-form-section"><i class="icon-grid52 mr-2"></i>{{ __('CLZ Routine Options') }}</div>
+
                 {{--SECTION--}}
                 <div class="form-group row">
                     <label for="section_id" class="col-lg-3 col-form-label font-weight-semibold">{{ __('Section') }}</label>
@@ -75,6 +79,8 @@
                     </div>
                 </div>
             @endif
+
+            <div class="tt-form-section"><i class="icon-book mr-2"></i>{{ __('Subject & Timing') }}</div>
 
             {{--SUBJECT--}}
             <div class="form-group row clz-subject-group">
@@ -153,8 +159,8 @@
             @endif
 
 
-            <div class="text-right">
-                <button type="submit" class="btn btn-primary">Submit form <i class="icon-paperplane ml-2"></i></button>
+            <div class="text-right pt-3 border-top mt-4">
+                <button type="submit" class="btn btn-primary px-4 font-weight-semibold">Submit form <i class="icon-paperplane ml-2"></i></button>
             </div>
         </form>
     </div>

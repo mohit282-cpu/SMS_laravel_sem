@@ -4,22 +4,29 @@
 
     <div class="card">
         <div class="card-header header-elements-inline">
-            <h2 class="card-title font-weight-bold mb-0" style="font-size: 1.15rem;">
-                <i class="icon-calendar mr-2" style="color: #1A3D63;"></i>{{ $ttr->name }}
-            </h2>
-            <div class="d-flex align-items-center flex-wrap gap-2">
-                <span class="badge badge-primary px-3 py-1 font-weight-semibold mr-2"><i class="icon-windows2 mr-1"></i>{{ $my_class->name }}</span>
-                <span class="badge badge-secondary px-3 py-1 font-weight-semibold">
-                    <i class="icon-calendar52 mr-1"></i>
-                    @if($ttr->exam_id)
-                        Exam TimeTable
-                    @elseif($ttr->isClzRoutine())
-                        CLZ Routine
-                    @else
-                        Class TimeTable
-                    @endif
-                    ({{ $ttr->year }})
-                </span>
+            <div class="d-flex align-items-center justify-content-between flex-wrap">
+                <h2 class="card-title font-weight-bold mb-0" style="font-size: 1.15rem;">
+                    <i class="icon-calendar mr-2" style="color: #1A3D63;"></i>{{ $ttr->name }}
+                </h2>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <span class="badge badge-primary px-3 py-1 font-weight-semibold mr-2"><i class="icon-windows2 mr-1"></i>{{ $my_class->name }}</span>
+                    <span class="badge badge-secondary px-3 py-1 font-weight-semibold">
+                        <i class="icon-calendar52 mr-1"></i>
+                        @if($ttr->exam_id)
+                            Exam TimeTable
+                        @elseif($ttr->isClzRoutine())
+                            CLZ Routine
+                        @else
+                            Class TimeTable
+                        @endif
+                        ({{ $ttr->year }})
+                    </span>
+                    <div class="d-flex flex-wrap gap-1">
+                        @if(Qs::userIsTeamSA())
+                            <a href="{{ route('ttr.manage', $ttr->id) }}" class="btn btn-sm btn-outline-secondary"><i class="icon-cog3 mr-1"></i>{{ __('Manage') }}</a>
+                        @endif
+                    </div>
+                </div>
             </div>
         </div>
             <div class="card-body">
@@ -64,9 +71,17 @@
                     </tbody>
                 </table>
                 @endif
-                {{--Print Button--}}
-                <div class="text-center mt-4">
-                    <a target="_blank" href="{{ route('ttr.print', $ttr->id) }}" class="btn btn-danger btn-lg"><i class="icon-printer mr-2"></i> Print Timetable</a>
+                {{--Actions--}}
+                <div class="tt-toolbar mt-4 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between">
+                    <div>
+                        @if(Qs::userIsTeamSA())
+                            <a href="{{ route('ttr.manage', $ttr->id) }}" class="btn btn-outline-primary mr-2"><i class="icon-cog3 mr-1"></i>{{ __('Manage Timetable') }}</a>
+                        @endif
+                        <a href="{{ route('tt.index') }}" class="btn btn-light border"><i class="icon-arrow-left5 mr-1"></i>{{ __('Back to Timetables') }}</a>
+                    </div>
+                    <div>
+                        <a target="_blank" href="{{ route('ttr.print', $ttr->id) }}" class="btn btn-danger btn-lg"><i class="icon-printer mr-2"></i>{{ __('Print Timetable') }}</a>
+                    </div>
                 </div>
             </div>
         </div>

@@ -129,7 +129,7 @@
                         $pDesc = !empty($settings["program_{$idx}_desc"]) ? $settings["program_{$idx}_desc"] : $def['desc'];
                         $pGrade = !empty($settings["program_{$idx}_grade"]) ? $settings["program_{$idx}_grade"] : $def['grade'];
                         $pImgPath = !empty($settings["program_{$idx}_image"]) ? $settings["program_{$idx}_image"] : $def['image'];
-                        $pImgSrc = str_starts_with($pImgPath, 'http') ? $pImgPath : asset($pImgPath);
+                        $pImgSrc = str_starts_with($pImgPath, 'http') ? $pImgPath : (file_exists(public_path($pImgPath)) ? asset($pImgPath) : asset($def['image']));
                     @endphp
                     <div class="stream-card scroll-anim" data-anim="{{ $def['anim'] }}">
                         <img src="{{ $pImgSrc }}" alt="{{ $pTitle }}" class="stream-card-img">
@@ -171,7 +171,7 @@
                         $fTitle = !empty($settings["facility_{$idx}_title"]) ? $settings["facility_{$idx}_title"] : $def['title'];
                         $fDesc = !empty($settings["facility_{$idx}_desc"]) ? $settings["facility_{$idx}_desc"] : $def['desc'];
                         $fImgPath = !empty($settings["facility_{$idx}_image"]) ? $settings["facility_{$idx}_image"] : $def['image'];
-                        $fImgSrc = str_starts_with($fImgPath, 'http') ? $fImgPath : asset($fImgPath);
+                        $fImgSrc = str_starts_with($fImgPath, 'http') ? $fImgPath : (file_exists(public_path($fImgPath)) ? asset($fImgPath) : asset($def['image']));
                     @endphp
                     <div class="facility-card scroll-anim" data-anim="{{ $def['anim'] }}">
                         <div class="facility-img-wrap">
@@ -192,9 +192,9 @@
     @if(($settings['show_leadership_section'] ?? '1') === '1')
     @php
         $principalImgPath = !empty($settings['principal_image']) ? $settings['principal_image'] : 'landing_assets/images/principal.jpg';
-        $principalImgSrc = str_starts_with($principalImgPath, 'http') ? $principalImgPath : asset($principalImgPath);
+        $principalImgSrc = str_starts_with($principalImgPath, 'http') ? $principalImgPath : (file_exists(public_path($principalImgPath)) ? asset($principalImgPath) : asset('landing_assets/images/principal.jpg'));
         $directorImgPath = !empty($settings['director_image']) ? $settings['director_image'] : 'landing_assets/images/director.jpg';
-        $directorImgSrc = str_starts_with($directorImgPath, 'http') ? $directorImgPath : asset($directorImgPath);
+        $directorImgSrc = str_starts_with($directorImgPath, 'http') ? $directorImgPath : (file_exists(public_path($directorImgPath)) ? asset($directorImgPath) : asset('landing_assets/images/director.jpg'));
     @endphp
     <section class="section">
         <div class="container">
